@@ -1,0 +1,135 @@
+name: CI
+
+# Pull requests: check only.
+# master: check -> release (tag + draft notes) -> build with that version -> publish website.zip -> verify.
+# GitHub has no access to the hosting account. The server fetches published releases itself,
+# see scripts/server-fetch-release.sh.
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # Angular 12's webpack needs this on Node 17 and later. Remove with the Angular upgrade.
+  NODE_OPTIONS: --openssl-legacy-provider
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build:prod
+      # The server must accept the real package, so a new kind of file fails here and not after the release.
+      - run: cd dist && zip -qr ../website.zip .
+      - run: bash scripts/server-fetch-release.test.sh website.zip
+      - run: npm install --prefix "$RUNNER_TEMP/walk" playwright-core@1.66.1
+      - run: NODE_PATH="$RUNNER_TEMP/walk/node_modules" node scripts/browser-walk.js dist
+
+  release:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      version: ${{ steps.released.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+      # The tag is the only record of the version, so nothing is pushed to protected master.
+      - run: >-
+          npx --yes
+          -p semantic-release@24.2.9
+          -p conventional-changelog-conventionalcommits@9.3.1
+          semantic-release
+        env:
+          NODE_OPTIONS: ''
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Empty when this commit released nothing. Reading the tag also covers a re-run of this job.
+      - id: released
+        run: echo "version=$(git tag --points-at HEAD --list 'v*' | head -n 1 | cut -c2-)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: release
+    # Commits that release nothing publish nothing.
+    if: needs.release.outputs.version != ''
+    runs-on: ubuntu-latest
+    env:
+      VERSION: ${{ needs.release.outputs.version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: node scripts/set-version.js "$VERSION" "$GITHUB_SHA"
+      - run: npm run build:prod
+      - run: npm install --prefix "$RUNNER_TEMP/walk" playwright-core@1.66.1
+      - run: NODE_PATH="$RUNNER_TEMP/walk/node_modules" node scripts/browser-walk.js dist "$VERSION"
+      - run: cd dist && zip -qr ../website.zip .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: website
+          path: website.zip
+
+  publish:
+    needs: [release, build]
+    runs-on: ubuntu-latest
+    # No npm here: third-party packages never run next to this write permission.
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v${{ needs.release.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: website
+      # The release stays a draft, invisible to the server, until the file is attached.
+      - run: gh release upload "$TAG" website.zip --clobber
+      - run: gh release edit "$TAG" --draft=false --latest
+
+  verify:
+    needs: [release, build, publish]
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: website
+      # Missing files answer 200 with index.html, so compare content, not status codes.
+      - name: Wait for the server to install the release
+        run: |
+          main=$(unzip -p website.zip index.html | grep -oE 'main\.[0-9a-f]+\.js' | head -n 1)
+          test -n "$main"
+          for attempt in $(seq 20); do
+            live=$(curl -sS --max-time 30 "https://www.apartmentsdubrovnik-center.com/?check=$GITHUB_RUN_ID-$attempt" || true)
+            if grep -qF "$main" <<< "$live"; then echo "Live: $main"; exit 0; fi
+            sleep 60
+          done
+          echo "::error::The live site does not show this release after 20 minutes. See ~/site-releases/log on the server."
+          exit 1

@@ -1,31 +1,31 @@
-# Idemo100put
+# Apartments Dubrovnik Center
 
-This project was generated with [angular-cli](https://github.com/angular/angular-cli) version 1.0.0-beta.28.3.
+Website for https://www.apartmentsdubrovnik-center.com, built with Angular and hosted on cPanel.
 
-## Development server
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+## Development
 
-## Code scaffolding
+- Node version is in `.nvmrc`. On Node 17 or later set `NODE_OPTIONS=--openssl-legacy-provider`.
+- `npm ci`, then `npm start` (development server), `npm test` (unit tests), `npm run build:prod` (build into `dist/`).
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive/pipe/service/class/module`.
+## Releasing
 
-## Build
+Merging to `master` publishes the website. GitHub tests, builds and publishes a release with `website.zip`;
+the server looks for a new release every 5 minutes and installs it. GitHub holds no key to the server.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `-prod` flag for a production build.
+- The version comes from commit messages ([Conventional Commits](https://www.conventionalcommits.org)):
+  `fix:` patch, `feat:` minor, `feat!:` major. `docs:`, `test:`, `ci:` and plain `chore:` publish nothing.
+- The footer shows the live version and commit.
+- The CI run fails if the live site does not show the new version within 20 minutes.
+- **Roll back:** on GitHub, edit the older release and tick "Set as the latest release".
 
-## Running unit tests
+## The server side
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+`scripts/server-fetch-release.sh` is installed by hand, outside `public_html`, and releases never update it.
+It accepts only website files and never touches `api/`, `.well-known/`, `cgi-bin/` or `.htaccess`.
+A release with a new kind of file is rejected until the script's allowed list is updated on the server too.
 
-## Running end-to-end tests
+- Location: `~/site-releases/fetch-release.sh`; history in `~/site-releases/log`
+- cPanel > Cron Jobs: `*/5 * * * * /bin/bash $HOME/site-releases/fetch-release.sh`
+- **Stop automatic updates:** delete that cron job.
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
-Before running the tests make sure you are serving the app via `ng serve`.
-
-## Deploying to GitHub Pages
-
-Run `ng github-pages:deploy` to deploy to GitHub Pages.
-
-## Further help
-
-To get more help on the `angular-cli` use `ng help` or go check out the [Angular-CLI README](https://github.com/angular/angular-cli/blob/master/README.md).
+The mail script (`api/`) and its settings live on the server only and are never in this repository.
