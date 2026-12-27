@@ -17,69 +17,69 @@ export class PricelistComponent implements OnInit {
     {
       apartmentShortName: 'lavanda',
       monthlyPrice: {
-        jan: 50,
-        feb: 50,
-        mar: 50,
-        apr: 50,
-        may: 80,
-        jun: 80,
-        jul: 95,
-        aug: 95,
-        sep: 80,
-        oct: 80,
-        nov: 50,
-        dec: 50
+        jan: 90,
+        feb: 90,
+        mar: 90,
+        apr: 100,
+        may: 150,
+        jun: 150,
+        jul: 170,
+        aug: 170,
+        sep: 150,
+        oct: 150,
+        nov: 90,
+        dec: 90
       }
     },
     {
       apartmentShortName: 'old-port',
       monthlyPrice: {
-        jan: 50,
-        feb: 50,
-        mar: 50,
-        apr: 50,
-        may: 80,
-        jun: 80,
-        jul: 95,
-        aug: 95,
-        sep: 80,
-        oct: 80,
-        nov: 50,
-        dec: 50
+        jan: 90,
+        feb: 90,
+        mar: 90,
+        apr: 100,
+        may: 150,
+        jun: 150,
+        jul: 170,
+        aug: 170,
+        sep: 150,
+        oct: 150,
+        nov: 90,
+        dec: 90
       }
     },
     {
       apartmentShortName: 'old-town',
       monthlyPrice: {
-        jan: 60,
-        feb: 60,
-        mar: 60,
-        apr: 60,
-        may: 100,
-        jun: 100,
-        jul: 110,
-        aug: 110,
-        sep: 100,
-        oct: 100,
-        nov: 60,
-        dec: 60
+        jan: 80,
+        feb: 80,
+        mar: 80,
+        apr: 100,
+        may: 135,
+        jun: 135,
+        jul: 150,
+        aug: 150,
+        sep: 135,
+        oct: 135,
+        nov: 80,
+        dec: 80
       }
     },
     {
       apartmentShortName: 'love-and-hope',
       monthlyPrice: {
-        jan: 80,
-        feb: 80,
-        mar: 80,
-        apr: 80,
-        may: 150,
-        jun: 150,
-        jul: 165,
-        aug: 165,
-        sep: 150,
-        oct: 150,
-        nov: 80,
-        dec: 80
+        jan: 110,
+        feb: 110,
+        mar: 110,
+        apr: 140,
+        may: 180,
+        jun: 180,
+        jul: 200,
+        aug: 200,
+        sep: 180,
+        oct: 180,
+        nov: 110,
+        dec: 110
       }
     }
   ];

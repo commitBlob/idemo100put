@@ -7,8 +7,7 @@ export const apartmentsData: ApartmentDetails[] = [
     description: '<p>The apartment is situated in the most beautiful part of the city – Ploče, and it has a breathtaking view of the Old Town' +
       ', as well as the endless sea with Island Lokrum.</p><p>Thanks to its great location Ploče Gate can be reached within 10 minutes on foot, ' +
       'while another entrance to the Old Town, Pile Gate is only 1.4 km away.</p><p>The nearest coffee shop and grocery store is 300 metres away,' +
-      ' while ATM’s, restaurants, and different beaches can be reached within 500 metres. The apartment features free parking in front of the house' +
-      ' in the residential neighbourhood.</p><p>We can also help you organize transfer from and to the Dubrovnik Airport if necessary.</p>',
+      ' while ATM’s, restaurants, and different beaches can be reached within 500 metres.</p><p>We can also help you organize transfer from and to the Dubrovnik Airport if necessary.</p>',
     address: 'Dubrovačkog odreda 16, 20000 Dubrovnik, Croatia',
     language: 'eng',
     facilities: {
@@ -27,8 +26,7 @@ export const apartmentsData: ApartmentDetails[] = [
     name: 'Love & Hope',
     description: '<p>Apartman se nalazi u najljepšem dijelu Dubrovnika - Ploče, sa pogledom na Stari Glad, otok Lokrum, ' +
       'i kristalno cisto more.</p><p>Apartman je udaljen od Starog Grada svega 10 minuta pješačenja, Najbliža butiga je ' +
-      'udaljena svega 300 metara, dok su razni restorani i plaže udaljeni 500 metara.</p><p>Apartman ima besplatan parking' +
-      ' u stambenoj četvrti.</p>',
+      'udaljena svega 300 metara, dok su razni restorani i plaže udaljeni 500 metara.</p>',
     address: 'Dubrovačkog odreda 16, 20000 Dubrovnik, Croatia',
     language: 'cro',
     facilities: {
