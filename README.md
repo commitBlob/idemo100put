@@ -12,8 +12,21 @@ Website for https://www.apartmentsdubrovnik-center.com, built with Angular and h
 Merging to `master` publishes the website. GitHub tests, builds and publishes a release with `website.zip`;
 the server looks for a new release every 5 minutes and installs it. GitHub holds no key to the server.
 
-- The version comes from commit messages ([Conventional Commits](https://www.conventionalcommits.org)):
-  `fix:` patch, `feat:` minor, `feat!:` major. `docs:`, `test:`, `ci:` and plain `chore:` publish nothing.
+Versioning is fully automated with [semantic-release](https://github.com/semantic-release/semantic-release), the same
+way as in [folioAngular](https://github.com/commitBlob/folioAngular). Each release commits its version to `package.json`.
+Use [Conventional Commits](https://www.conventionalcommits.org/):
+
+| Commit message                             | Release |
+| ------------------------------------------ | ------- |
+| `fix: ...` / `perf: ...`                   | patch   |
+| `chore(deps): ...` / `chore(upgrade): ...` | patch, listed under "Dependency Upgrades" in the notes |
+| `feat: ...`                                | minor. Angular upgrades are features: `feat(upgrade): ...` |
+| `feat!: ...` / `BREAKING CHANGE:` footer   | major   |
+
+Other types (plain `chore:`, `docs:`, `test:`, `ci:`, `refactor:`) publish nothing.
+
+- The release job pushes the version to protected `master` with the `RELEASE_PAT` secret, kept in the `release`
+  environment (`master` only). When that token expires, releases stop until it is replaced.
 - The footer shows the live version and commit.
 - The CI run fails if the live site does not show the new version within 20 minutes.
 - **Roll back:** on GitHub, edit the older release and tick "Set as the latest release".
