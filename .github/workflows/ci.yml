@@ -10,6 +10,10 @@ on:
   pull_request:
     branches: [master]
 
+# The app builds on the Node in .nvmrc. The release and browser-check tools need a newer one.
+env:
+  TOOLS_NODE_VERSION: 22.24.0
+
 permissions:
   contents: read
 
@@ -30,11 +34,16 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: node docs/wiki/lint.js
       - run: npm test
       - run: npm run build:prod
       # The server must accept the real package, so a new kind of file fails here and not after the release.
       - run: cd dist && zip -qr ../website.zip .
       - run: bash scripts/server-fetch-release.test.sh website.zip
+      # The app builds on the Node in .nvmrc; playwright-core needs Node 20 or later.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.TOOLS_NODE_VERSION }}
       - run: npm install --prefix "$RUNNER_TEMP/walk" playwright-core@1.66.1
       - run: NODE_PATH="$RUNNER_TEMP/walk/node_modules" node scripts/browser-walk.js dist
 
@@ -57,9 +66,10 @@ jobs:
           # master is protected (PR + code-owner review), so the default GITHUB_TOKEN cannot push the version bump.
           # RELEASE_PAT must be an admin's token that may bypass branch protection (enforce_admins is off).
           token: ${{ secrets.RELEASE_PAT }}
+      # semantic-release needs Node 20.8 or later, newer than the Node in .nvmrc that builds the app.
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version-file: .nvmrc
+          node-version: ${{ env.TOOLS_NODE_VERSION }}
       - run: >-
           npx --yes
           -p semantic-release@24.2.9
@@ -96,6 +106,10 @@ jobs:
       - run: npm ci
       - run: node scripts/stamp-footer.js "$GITHUB_SHA"
       - run: npm run build:prod
+      # The app builds on the Node in .nvmrc; playwright-core needs Node 20 or later.
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: ${{ env.TOOLS_NODE_VERSION }}
       - run: npm install --prefix "$RUNNER_TEMP/walk" playwright-core@1.66.1
       - run: NODE_PATH="$RUNNER_TEMP/walk/node_modules" node scripts/browser-walk.js dist "$VERSION"
       - run: cd dist && zip -qr ../website.zip .

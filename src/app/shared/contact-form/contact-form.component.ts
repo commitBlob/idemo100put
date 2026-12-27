@@ -1,6 +1,6 @@
 // Core
 import { Component, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
-import { FormBuilder, FormGroup, FormGroupDirective, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, FormGroupDirective, Validators } from '@angular/forms';
 import 'rxjs/add/operator/debounceTime';
 
 // App specific
@@ -19,7 +19,7 @@ import * as moment from 'moment/moment';
 })
 export class ContactFormComponent implements OnInit {
 
-  contactForm: FormGroup;
+  contactForm: UntypedFormGroup;
 
   apartmentDetails = [
     {
@@ -45,7 +45,7 @@ export class ContactFormComponent implements OnInit {
 
   @ViewChild(FormGroupDirective) private formDirective: FormGroupDirective;
 
-  constructor(private formBuilder: FormBuilder,
+  constructor(private formBuilder: UntypedFormBuilder,
               private contactFormService: ContactFormService,
               private dialogService: DialogsService,
               private viewContainerRef: ViewContainerRef,
