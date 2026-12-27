@@ -28,10 +28,6 @@ import { LabelsModule } from '../labels/labels.module';
   providers: [
     DialogsService,
   ],
-  entryComponents: [
-    ConfirmDialogComponent,
-    GalleryDialogComponent,
-  ],
 })
 export class DialogsModule {
 }
