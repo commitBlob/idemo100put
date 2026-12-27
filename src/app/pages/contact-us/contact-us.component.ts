@@ -37,8 +37,8 @@ export class ContactUsComponent implements OnInit, OnDestroy {
     const contactUsText: Content[] = [
       {
         language: 'cro',
-        header: 'Pišite Nam',
-        content: 'Za sve upite molimo vas kontaktirajte nas koristeći kontakt formu ili pošaljite upit na email ' +
+        header: 'Pišite nam',
+        content: 'Za sve upite kontaktirajte nas putem obrasca u nastavku ili pošaljite upit na ' +
           '<a href="mailto:bakara.is@net.hr">bakara.is@net.hr</a>'
       },
       {

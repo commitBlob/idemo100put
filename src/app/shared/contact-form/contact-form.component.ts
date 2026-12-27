@@ -1,11 +1,13 @@
 // Core
-import { Component, OnInit, ViewContainerRef } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { FormBuilder, FormGroup, FormGroupDirective, Validators } from '@angular/forms';
 import 'rxjs/add/operator/debounceTime';
 
 // App specific
 import { ContactFormService } from './contact-form-service/contact-form.service';
 import { DialogsService } from '../dialogs/dialogs.service';
+import { getLabel } from '../labels/labels.data';
+import { LanguagesService } from '../languages/languages.service';
 import { Contact } from './contact-form';
 
 // Moment
@@ -38,32 +40,17 @@ export class ContactFormComponent implements OnInit {
   // tslint:disable-next-line
   emailRegex = /^(([^<>()\[\]\\.,;:\s@']+(\.[^<>()\[\]\\.,;:\s@']+)*)|('.+'))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
-  private emailValidationMessages = {
-    required: 'Please enter your email address.',
-    pattern: 'Please enter a valid email address.'
-  };
-  emailError: string;
+  // Label key of the message shown under each field
+  errorKeys: { [controlName: string]: string } = {};
+  sending = false;
 
-  private nameValidationMessages = {
-    required: 'Please enter your name.',
-    minlength: 'Minimum name length is 2 characters.',
-    maxlength: 'Maximum name length is 30 characters.'
-  };
-  nameError: string;
-
-  private bodyValidationMessages = {
-    required: 'Please enter your message.',
-    minlength: 'Minimum message length is 2 characters.',
-    maxlength: 'Maximum message length is 500 characters.'
-  };
-  bodyMessageError: string;
-
-  contact: Contact = new Contact();
+  @ViewChild(FormGroupDirective) private formDirective: FormGroupDirective;
 
   constructor(private formBuilder: FormBuilder,
               private contactFormService: ContactFormService,
               private dialogService: DialogsService,
-              private viewContainerRef: ViewContainerRef) {}
+              private viewContainerRef: ViewContainerRef,
+              private languagesService: LanguagesService) {}
 
   ngOnInit(): void {
     this.contactForm = this.formBuilder.group({
@@ -73,64 +60,62 @@ export class ContactFormComponent implements OnInit {
       message: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(500)]],
       apartment: '',
       bookingStart: '',
-      bookingEnd: ''
+      bookingEnd: '',
+      website: ''
     });
 
-    const emailControl = this.contactForm.get('email');
-    emailControl.valueChanges.debounceTime(800).subscribe( val => this.setEmailMessage(emailControl));
-
-    const nameControl = this.contactForm.get('contactName');
-    nameControl.valueChanges.debounceTime(800).subscribe(val => this.setNameMessage(nameControl));
-
-    const bodyMessageControl = this.contactForm.get('message');
-    bodyMessageControl.valueChanges.debounceTime(800).subscribe( val => this.setBodyMessages(bodyMessageControl))
+    ['email', 'contactName', 'message'].forEach(name => {
+      this.contactForm.get(name).valueChanges.debounceTime(800).subscribe(() => this.setErrorKey(name));
+    });
   }
 
   save() {
-
-    if (this.contactForm.valid) {
-      const formObject: Contact = {
-        apartment: this.contactForm.value.apartment,
-        bookingEnd: this.contactForm.value.bookingEnd,
-        bookingStart: this.contactForm.value.bookingStart,
-        contactName: this.contactForm.value.contactName,
-        email: this.contactForm.value.email,
-        message: this.contactForm.value.message,
-        subject: this.contactForm.value.subject
-      };
-
-      this.contactFormService.submitForm(formObject).subscribe(
-        (res) => {
-          this.messageDialog(res['header'], res['message']);
-        },
-        (error) => this.messageDialog(error['header'], error['message'])
-      );
+    if (!this.contactForm.valid || this.sending) {
+      return;
     }
+
+    const formObject: Contact = {
+      apartment: this.contactForm.value.apartment,
+      bookingEnd: this.formatDate(this.contactForm.value.bookingEnd),
+      bookingStart: this.formatDate(this.contactForm.value.bookingStart),
+      contactName: this.contactForm.value.contactName,
+      email: this.contactForm.value.email,
+      message: this.contactForm.value.message,
+      subject: this.contactForm.value.subject,
+      website: this.contactForm.value.website
+    };
+
+    this.sending = true;
+    this.contactFormService.submitForm(formObject).subscribe(
+      () => {
+        this.sending = false;
+        this.formDirective.resetForm({ subject: '', apartment: '', bookingStart: '', bookingEnd: '', website: '' });
+        this.messageDialog(this.label('contact.sent.title'), this.label('contact.sent.text'));
+      },
+      () => {
+        // Keep what the visitor typed, so that they can try again
+        this.sending = false;
+        this.messageDialog(this.label('contact.failed.title'), this.label('contact.failed.text'));
+      }
+    );
   }
 
-  setEmailMessage(c: AbstractControl): void {
-    this.emailError = '';
-    if ((c.touched || c.dirty) && c.errors) {
-      this.emailError = Object.keys(c.errors).map(key => this.emailValidationMessages[key]).join(' ');
-    }
-  }
-
-  setNameMessage(c: AbstractControl): void {
-    this.nameError = '';
-    if ((c.touched || c.dirty) && c.errors) {
-      this.nameError = Object.keys(c.errors).map(key => this.nameValidationMessages[key]).join(' ');
-    }
-  }
-
-  setBodyMessages(c: AbstractControl): void {
-    this.bodyMessageError = '';
-    if ((c.touched || c.dirty) && c.errors) {
-      this.bodyMessageError = Object.keys(c.errors).map(key => this.bodyValidationMessages[key]).join(' ');
-    }
+  setErrorKey(name: string): void {
+    const control = this.contactForm.get(name);
+    const error = (control.touched || control.dirty) && control.errors && Object.keys(control.errors)[0];
+    this.errorKeys[name] = error ? `contact.${name}.${error}` : '';
   }
 
   messageDialog(title: string, message: string) {
-      this.dialogService.confirm(title, message, this.viewContainerRef)
+    this.dialogService.confirm(title, message, this.viewContainerRef);
   }
 
+  // Send the day the visitor picked. A full timestamp is converted to UTC, which can be the day before.
+  private formatDate(date: moment.Moment): string {
+    return date ? date.format('YYYY-MM-DD') : '';
+  }
+
+  private label(key: string): string {
+    return getLabel(key, this.languagesService.languageSelected);
+  }
 }

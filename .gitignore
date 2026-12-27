@@ -4,6 +4,10 @@
 server/
 server.js
 
+# Production mail script and its settings live on the server only
+/api
+contactform.php
+
 # compiled output
 /dist
 /tmp

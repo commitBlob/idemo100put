@@ -45,7 +45,8 @@ export class CroatiaFactsComponent implements OnInit, OnDestroy {
       {
         header: 'O Hrvatskoj',
         language: 'cro',
-        content: ''
+        content: 'Prije nego što se pridružite sve većem broju posjetitelja koji su zavoljeli hrvatsku kulturu, hranu, ' +
+          'obalu i ljude, dobro je znati nekoliko korisnih činjenica o Hrvatskoj.'
       }
     ];
     this.croatiaFactsContent = croFactsText.find(pageContent => pageContent.language === language);

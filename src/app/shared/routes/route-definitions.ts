@@ -18,7 +18,7 @@ export const appRoutes: Routes = [
   { path: '', redirectTo: 'welcome', pathMatch: 'full' },
   { path: 'welcome', component: LandingPageComponent },
   { path: 'about-us', component: AboutUsComponent },
-  { path: 'apartments', component: ApartmentComponent },
+  { path: 'apartments', redirectTo: 'welcome', pathMatch: 'full' },
   { path: 'apartments/:apartmentName', component: ApartmentComponent },
   { path: 'policy', component: ApartmentsPolicyComponent },
   { path: 'contact-us', component: ContactUsComponent },

@@ -6,6 +6,7 @@ export class Contact {
     public message = '',
     public apartment?: string,
     public bookingStart?: string,
-    public bookingEnd?: string
+    public bookingEnd?: string,
+    public website?: string
   ) {}
 }

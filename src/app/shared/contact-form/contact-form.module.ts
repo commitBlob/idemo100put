@@ -6,9 +6,11 @@ import { NgModule } from '@angular/core';
 // App specific
 import { ContactFormComponent } from './contact-form.component';
 import { MaterialModule } from '../../materialModule';
+import { LabelsModule } from '../labels/labels.module';
 
 @NgModule({
   imports: [
+    LabelsModule,
     CommonModule,
     FormsModule,
     MaterialModule,

@@ -1,50 +1,42 @@
 // Core
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 // App specific
+import { LocalisedChartDirective } from '../../localised-chart';
+
 declare const google: any;
 
 @Component({
   selector: 'app-rainfall-chart',
   templateUrl: './rainfall-line-chart.component.html'
 })
-export class RainfallLineChartComponent implements OnInit {
-
-  ngOnInit() {
-    google.charts.load('current', {'packages': ['corechart']});
-    google.charts.setOnLoadCallback(this.drawChart);
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onWindowResize(event: any) {
-    this.drawChart();
-  }
+export class RainfallLineChartComponent extends LocalisedChartDirective {
 
   drawChart() {
     const data = new google.visualization.arrayToDataTable([
-      ['Month', 'Rainfall'],
-      ['Jan', {v: 95, f: '95mm'}],
-      ['Feb', {v: 89, f: '89mm'}],
-      ['Mar', {v: 97, f: '97mm'}],
-      ['Apr', {v: 90, f: '90mm'}],
-      ['May', {v: 76, f: '76mm'}],
-      ['Jun', {v: 48, f: '48mm'}],
-      ['Jul', {v: 24, f: '24mm'}],
-      ['Aug', {v: 58, f: '58mm'}],
-      ['Sep', {v: 78, f: '78mm'}],
-      ['Oct', {v: 110, f: '110mm'}],
-      ['Nov', {v: 142, f: '142mm'}],
-      ['Dec', {v: 125, f: '125mm'}],
+      [this.label('chart.month'), this.label('chart.rainfall.series')],
+      [this.label('month.jan'), {v: 95, f: '95mm'}],
+      [this.label('month.feb'), {v: 89, f: '89mm'}],
+      [this.label('month.mar'), {v: 97, f: '97mm'}],
+      [this.label('month.apr'), {v: 90, f: '90mm'}],
+      [this.label('month.may'), {v: 76, f: '76mm'}],
+      [this.label('month.jun'), {v: 48, f: '48mm'}],
+      [this.label('month.jul'), {v: 24, f: '24mm'}],
+      [this.label('month.aug'), {v: 58, f: '58mm'}],
+      [this.label('month.sep'), {v: 78, f: '78mm'}],
+      [this.label('month.oct'), {v: 110, f: '110mm'}],
+      [this.label('month.nov'), {v: 142, f: '142mm'}],
+      [this.label('month.dec'), {v: 125, f: '125mm'}],
     ]);
 
     const options = {
-      title: 'Average Precipitation ',
+      title: this.label('chart.rainfall.title'),
       legend: 'none',
       hAxis: {
-        title: 'Month',
+        title: this.label('chart.month'),
       },
       vAxis: {
-        title: 'Rainfall in mm',
+        title: this.label('chart.rainfall.axis'),
       },
       pointSize: 4,
     };

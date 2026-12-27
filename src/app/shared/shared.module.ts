@@ -21,12 +21,12 @@ import { DialogsService } from './dialogs/dialogs.service';
 import { DistancePipe } from './distance.pipe';
 import { FooterModule } from './footer/footer.module';
 import { GoogleMapsModule } from './google-maps/google-maps.module';
+import { LabelsModule } from './labels/labels.module';
 import { LanguagesModule } from './languages/languages.module';
 import { LanguagesService } from './languages/languages.service';
 import { LogoModule } from './logo/logo.module';
 import { MarkersService } from './google-maps/markers/markers.service';
 import { PricelistModule } from './pricelist/pricelist.module';
-import { PricelistService } from './pricelist/pricelist.service';
 import { TabsNavigationModule } from './tabs_navigation/tabs_navigation.module';
 import { WordBreakPipe } from './word_break.pipe';
 import { GoogleColumnModule } from './google-charts/google-column-chart/google-column.module';
@@ -64,6 +64,7 @@ import { MaterialModule } from '../materialModule';
     DubrovnikFactsWeRecommendModule,
     DuFactsInterestingModule,
     DuFactsUsefulModule,
+    LabelsModule,
     LanguagesModule,
     LogoModule,
     FooterModule,
@@ -99,7 +100,6 @@ export class SharedModule {
         GalleryService,
         LanguagesService,
         MarkersService,
-        PricelistService,
         ThingsToDoService,
         CroatiaFactsWordsService
     ],

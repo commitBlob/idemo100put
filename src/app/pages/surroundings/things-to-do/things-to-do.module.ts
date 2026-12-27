@@ -4,9 +4,11 @@ import { NgModule } from '@angular/core';
 
 // App specific
 import { ThingsToDoComponent } from './things-to-do.component';
+import { LabelsModule } from '../../../shared/labels/labels.module';
 
 @NgModule({
   imports: [
+    LabelsModule,
     CommonModule
   ],
   declarations: [

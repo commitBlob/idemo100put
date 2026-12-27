@@ -1,11 +1,11 @@
 <div class="content">
   <div *ngIf="apartmentsData">
-    <h2 class="apartment_name">Apartment {{apartmentsData.name}}</h2>
+    <h2 class="apartment_name">{{'apartment.title' | label}} {{apartmentsData.name}}</h2>
     <p class="location_details"><i class="material-icons location_icon">place</i>{{apartmentsData.address}}</p>
     <app-gallery-list [apartmentShortName]="apartmentName"></app-gallery-list>
     <div class="apartment_description" [innerHTML]="apartmentsData.description"></div>
     <div class="warning_block" *ngIf="apartmentsData.note">
-      <p class="warning_message">Note: {{apartmentsData.note}}</p>
+      <p class="warning_message">{{'apartment.note' | label}}: {{apartmentsData.note}}</p>
       <i class="material-icons dismiss_icon" (click)="closeBlock($event)">close</i>
     </div>
     <div class="pricelist_container">
@@ -13,7 +13,7 @@
     </div>
     <hr class="apartment_details_hr"/>
     <div class="facilities_container">
-      <h3>Facilities</h3>
+      <h3>{{'apartment.facilities' | label}}</h3>
       <div *ngFor="let facility of generateArray(apartmentsData.facilities)" class="facilities_card">
         <div class="facilities_icon_container" [ngClass]="{'red_container': facility.key === 'smoke_free'}">
           <i class="material-icons facilities_icon">{{facility.key}}</i>
@@ -25,7 +25,7 @@
     </div>
     <hr class="apartment_details_hr"/>
     <div *ngIf="nearbyPlaces" class="nearby_places_container">
-      <h3>Nearby Places</h3>
+      <h3>{{'apartment.nearbyPlaces' | label}}</h3>
       <div *ngFor="let place of nearbyPlaces" class="nearby_place_card">
         <div *ngIf="language === 'eng'; then english else croatian"></div>
           <ng-template #english>
@@ -56,7 +56,7 @@
     <div class="inquiries_container">
       <div *ngIf="language === 'eng'; then inqEng else inqCro"></div>
       <ng-template #inqEng>
-        <h3>Have inquiry?</h3>
+        <h3>Have an inquiry?</h3>
         <p>
           <a (click)="goToContactPage()" class="contact_us">Contact Us</a>
         </p>

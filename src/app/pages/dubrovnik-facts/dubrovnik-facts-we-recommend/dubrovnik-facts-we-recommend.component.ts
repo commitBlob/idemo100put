@@ -76,7 +76,7 @@ export class DubrovnikFactsWeRecommendComponent implements OnInit, OnDestroy {
       },
       {
         image: `${GlobalVariables.imagesPath}/recommendations/city_walls.png`,
-        header: 'Gradske Zidine',
+        header: 'Gradske zidine',
         content: 'Dubrovnik',
         language: 'cro'
       },
@@ -88,7 +88,7 @@ export class DubrovnikFactsWeRecommendComponent implements OnInit, OnDestroy {
       },
       {
         image: `${GlobalVariables.imagesPath}/recommendations/peljesac.png`,
-        header: 'Wine Tours',
+        header: 'Vinske ture',
         content: 'Pelješac',
         language: 'cro'
       }

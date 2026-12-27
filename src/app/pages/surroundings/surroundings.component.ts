@@ -38,7 +38,7 @@ export class SurroundingsComponent implements OnInit, OnDestroy {
     const languagesContent: Content[] = [
       {
         header: 'Surroundings',
-        content: '<p>Spending your holidays in the place like Dubrovnik, where you can glaze down on the charmingly ' +
+        content: '<p>Spending your holidays in a place like Dubrovnik, where you can gaze down on the charmingly ' +
           'captivating orange-roofed Old Town surrounded by mesmerising blue sea, ' +
           'while looking up you can be fascinated by beautiful mountains, you might feel like you ' +
           'want to stay here forever.</p><p>While Dubrovnik, indeed, has a lot to offer, visiting some ' +
@@ -48,10 +48,10 @@ export class SurroundingsComponent implements OnInit, OnDestroy {
       },
       {
         header: 'Okolica',
-        content: '<p>Dubrovnik, biser Mediterana, predivni Grad, jednom riječi poseban; Mnoge ostavlja bez riječi, ' +
-          'zahvaljujući svojoj mističnosti, predivnom okruženju, čarobnom Starom Gradu i bogatoj povijesti. Poželili ' +
-          'bih ste da možete ostati ovdje zauvijek.</p><p>Dok Dubrovnik uisitinu ima mnogo za ponudit, okolica vas ' +
-          'sigurno neće razočarati.</p><p>Izaberite nešto po vlastitom interesu, u ponudi ima nešto za svakoga.</p>',
+        content: '<p>Dubrovnik, biser Mediterana, predivni Grad, jednom riječi poseban. Mnoge ostavlja bez riječi, ' +
+          'zahvaljujući svojoj mističnosti, predivnom okruženju, čarobnom Starom Gradu i bogatoj povijesti. Poželjet ' +
+          'ćete ostati ovdje zauvijek.</p><p>Dubrovnik uistinu ima mnogo za ponuditi, ali ni okolica vas ' +
+          'sigurno neće razočarati.</p><p>Odaberite prema vlastitom interesu, u ponudi ima nešto za svakoga.</p>',
         language: 'cro'
       }
     ]

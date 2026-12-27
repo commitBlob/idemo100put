@@ -12,7 +12,8 @@ export const LocData: LocationData[] = [
   {
     language: 'cro',
     header: 'Lokacije Apartmana',
-    contentData: 'Nasi apartmani se nalaze na atraktivnim lokacijama Dubrovnika. Svaka lokacija ima svoje cari. ' +
-    'Bilo da zelite pogled na Dubrovnik koji oduzima dah, ili boravak u staroj gradskoj jezrgi, ili plazu nadohvat ruke...'
+    contentData: 'Naši apartmani nalaze se na atraktivnim lokacijama u Dubrovniku i svaka ima svoje čari. ' +
+    'Bilo da želite pogled na Dubrovnik koji oduzima dah, boravak u staroj gradskoj jezgri ili plažu nadohvat ruke, ' +
+    'imamo pravo mjesto za vas. Pogledajte kartu u nastavku ili nam javite svoje želje kako bismo vam pronašli najbolji smještaj.'
   }
 ];

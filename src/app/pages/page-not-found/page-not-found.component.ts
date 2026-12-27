@@ -2,6 +2,9 @@
 import { Component, HostListener, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
+// App specific
+import { LanguagesService } from '../../shared/languages/languages.service';
+
 @Component({
   selector: 'app-404',
   templateUrl: './page-not-found.component.html',
@@ -16,7 +19,7 @@ export class PageNotFoundComponent implements OnInit {
     moveDiv.style.left = (xPos  * 0.002) + '%';
   }
 
-  constructor(private router: Router) {
+  constructor(private router: Router, public languagesService: LanguagesService) {
   }
 
   navigateBack() {

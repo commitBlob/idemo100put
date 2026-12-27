@@ -3,9 +3,12 @@ import { NgModule } from '@angular/core';
 
 // App specific
 import { FooterComponent } from './footer.component';
+import { LabelsModule } from '../labels/labels.module';
 
 @NgModule({
-  imports: [],
+  imports: [
+    LabelsModule
+  ],
   declarations: [
     FooterComponent
   ],

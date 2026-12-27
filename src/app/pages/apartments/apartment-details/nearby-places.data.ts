@@ -4,7 +4,7 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   {
     apartmentName: 'lavanda',
     placeName: 'Dubrovnik Airport',
-    imeLokacije: 'Aerodrom Dubrovnik',
+    imeLokacije: 'Zračna luka Dubrovnik',
     distance: 22600,
     icon: 'local_airport'
   },
@@ -18,7 +18,7 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   {
     apartmentName: 'lavanda',
     placeName: 'Beach',
-    imeLokacije: 'Banje plaža',
+    imeLokacije: 'Plaža Banje',
     distance: 50,
     icon: 'beach_access'
   },
@@ -66,8 +66,8 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   },
   {
     apartmentName: 'lavanda',
-    placeName: 'Caffe bar',
-    imeLokacije: 'Kafana',
+    placeName: 'Café bar',
+    imeLokacije: 'Kafić',
     distance: 50,
     icon: 'local_bar'
   },
@@ -81,7 +81,7 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   {
     apartmentName: 'old-port',
     placeName: 'Dubrovnik Airport',
-    imeLokacije: 'Aerodrom Dubrovnik',
+    imeLokacije: 'Zračna luka Dubrovnik',
     distance: 22600,
     icon: 'local_airport'
   },
@@ -95,7 +95,7 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   {
     apartmentName: 'old-port',
     placeName: 'Beach',
-    imeLokacije: 'Banje plaža',
+    imeLokacije: 'Plaža Banje',
     distance: 50,
     icon: 'beach_access'
   },
@@ -143,8 +143,8 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   },
   {
     apartmentName: 'old-port',
-    placeName: 'Caffe bar',
-    imeLokacije: 'Kafana',
+    placeName: 'Café bar',
+    imeLokacije: 'Kafić',
     distance: 50,
     icon: 'local_bar'
   },
@@ -158,7 +158,7 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   {
     apartmentName: 'love-and-hope',
     placeName: 'Dubrovnik Airport',
-    imeLokacije: 'Aerodrom Dubrovnik',
+    imeLokacije: 'Zračna luka Dubrovnik',
     distance: 21800,
     icon: 'local_airport'
   },
@@ -172,7 +172,7 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   {
     apartmentName: 'love-and-hope',
     placeName: 'Beach',
-    imeLokacije: 'Banje plaža',
+    imeLokacije: 'Plaža Banje',
     distance: 450,
     icon: 'beach_access'
   },
@@ -220,8 +220,8 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   },
   {
     apartmentName: 'love-and-hope',
-    placeName: 'Caffe bar',
-    imeLokacije: 'Kafana',
+    placeName: 'Café bar',
+    imeLokacije: 'Kafić',
     distance: 300,
     icon: 'local_bar'
   },
@@ -235,7 +235,7 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   {
     apartmentName: 'old-town',
     placeName: 'Dubrovnik Airport',
-    imeLokacije: 'Aerodrom Dubrovnik',
+    imeLokacije: 'Zračna luka Dubrovnik',
     distance: 21400,
     icon: 'local_airport'
   },
@@ -249,14 +249,14 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   {
     apartmentName: 'old-town',
     placeName: 'Beach',
-    imeLokacije: 'Banje plaža',
+    imeLokacije: 'Plaža Banje',
     distance: 900,
     icon: 'beach_access'
   },
   {
     apartmentName: 'old-town',
     placeName: 'Cliffs Beach Buža',
-    imeLokacije: 'Buža Stijene',
+    imeLokacije: 'Stijene Buža',
     distance: 150,
     icon: 'beach_access'
   },
@@ -304,8 +304,8 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   },
   {
     apartmentName: 'old-town',
-    placeName: 'Caffe bar',
-    imeLokacije: 'Kafana',
+    placeName: 'Café bar',
+    imeLokacije: 'Kafić',
     distance: 150,
     icon: 'local_bar'
   },
@@ -319,28 +319,28 @@ export const nearbyPlacesData: NearbyPlaces[] = [
   {
     apartmentName: 'old-town',
     placeName: 'Dubrovnik main bus station',
-    imeLokacije: 'Autobusni Kolodvor',
+    imeLokacije: 'Autobusni kolodvor',
     distance: 3500,
     icon: 'directions_bus'
   },
   {
     apartmentName: 'love-and-hope',
     placeName: 'Dubrovnik main bus station',
-    imeLokacije: 'Autobusni Kolodvor',
+    imeLokacije: 'Autobusni kolodvor',
     distance: 6000,
     icon: 'directions_bus'
   },
   {
     apartmentName: 'old-port',
     placeName: 'Dubrovnik main bus station',
-    imeLokacije: 'Autobusni Kolodvor',
+    imeLokacije: 'Autobusni kolodvor',
     distance: 4400,
     icon: 'directions_bus'
   },
   {
     apartmentName: 'lavanda',
     placeName: 'Dubrovnik main bus station',
-    imeLokacije: 'Autobusni Kolodvor',
+    imeLokacije: 'Autobusni kolodvor',
     distance: 4400,
     icon: 'directions_bus'
   }

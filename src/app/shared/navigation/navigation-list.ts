@@ -4,7 +4,7 @@ import { NavLinks } from './navigation-links.interface';
 
 export const GlobalNavigation: NavLinks[] = [
   {
-    linkName: 'Home',
+    linkName: 'nav.home',
     linkPath: 'welcome',
     linkIcon: 'home'
   },
@@ -14,17 +14,17 @@ export const GlobalNavigation: NavLinks[] = [
   //   linkIcon: 'people',
   // },
   {
-    linkName: 'Croatia Facts',
+    linkName: 'nav.croatiaFacts',
     linkPath: 'cro-facts',
     linkIcon: 'assistant_photo',
   },
   {
-    linkName: 'Dubrovnik Facts',
+    linkName: 'nav.dubrovnikFacts',
     linkPath: 'du-facts',
     linkIcon: 'local_activity',
   },
   {
-    linkName: 'Location',
+    linkName: 'nav.location',
     linkPath: 'location',
     linkIcon: 'place',
   },
@@ -34,12 +34,12 @@ export const GlobalNavigation: NavLinks[] = [
   //   linkIcon: 'content_paste',
   // },
   {
-    linkName: 'Surroundings',
+    linkName: 'nav.surroundings',
     linkPath: 'surroundings',
     linkIcon: 'landscape',
   },
   {
-    linkName: 'Contact Us',
+    linkName: 'nav.contactUs',
     linkPath: 'contact-us',
     linkIcon: 'chat',
   }

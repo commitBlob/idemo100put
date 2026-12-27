@@ -32,6 +32,9 @@ export class ApartmentComponent implements OnInit, OnDestroy {
 
     this.sub = this.route.params.subscribe(params => {
       this.apartmentName = params['apartmentName'];
+      if (!apartmentsData.some(apartment => apartment.shortName === this.apartmentName)) {
+        this.router.navigate(['four-oh-four'], { skipLocationChange: true });
+      }
     });
 
     this.langSubscription = languageService.subjectSourceAnnounced$.subscribe(
