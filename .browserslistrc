@@ -1,9 +1,8 @@
-# Browsers the build supports. Without this file Angular assumes only the newest versions,
-# and guests also book from older phones.
-Chrome >= 70
-Edge >= 79
-Firefox >= 68
+# Browsers the build supports: releases from about 2021 on.
+# Without this file Angular picks its own, newer set, and guests also book from older phones.
+Chrome >= 100
+Edge >= 100
 Firefox ESR
-Safari >= 12.1
-iOS >= 12.2
-Samsung >= 10
+Safari >= 15
+iOS >= 15
+Samsung >= 16
