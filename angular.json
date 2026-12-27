@@ -113,7 +113,6 @@
       }
     }
   },
-  "defaultProject": "angular-cli-starter",
   "schematics": {
     "@schematics/angular:component": {
       "prefix": "app",
