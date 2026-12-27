@@ -1,38 +1,38 @@
-<form (ngSubmit)="save(); myNgForm.resetForm()" [formGroup]="contactForm" #myNgForm="ngForm">
+<form (ngSubmit)="save()" [formGroup]="contactForm">
   <!-- User name and email group -->
   <div class="form-group">
     <mat-form-field class="flexer">
-      <input matInput placeholder="Your Name" align="start" [type]="'text'" id="userNameId" formControlName="contactName">
-      <mat-hint class="errors" *ngIf="nameError">
-        {{nameError}}
+      <input matInput [placeholder]="'contact.name' | label" align="start" [type]="'text'" id="userNameId" formControlName="contactName">
+      <mat-hint class="errors" *ngIf="errorKeys.contactName">
+        {{errorKeys.contactName | label}}
       </mat-hint>
     </mat-form-field>
     <mat-form-field class="flexer">
-      <input matInput placeholder="Your Email" [type]="'email'" id="emailId" formControlName="email">
-      <mat-hint class="errors" *ngIf="emailError">
-        {{emailError}}
+      <input matInput [placeholder]="'contact.email' | label" [type]="'email'" id="emailId" formControlName="email">
+      <mat-hint class="errors" *ngIf="errorKeys.email">
+        {{errorKeys.email | label}}
       </mat-hint>
     </mat-form-field>
   </div>
   <!-- Subject Group -->
   <div class="form-group">
     <mat-form-field class="app-input-subject">
-      <input matInput placeholder="Subject" [type]="'text'" formControlName="subject">
+      <input matInput [placeholder]="'contact.subject' | label" [type]="'text'" formControlName="subject">
     </mat-form-field>
   </div>
   <!-- Message group -->
   <div class="form-group">
     <mat-form-field class="app-textarea">
-      <textarea matInput placeholder="Your Message" [type]="'text'" rows="6" formControlName="message"></textarea>
-      <mat-hint class="errors" *ngIf="bodyMessageError">
-        {{bodyMessageError}}
+      <textarea matInput [placeholder]="'contact.message' | label" [type]="'text'" rows="6" formControlName="message"></textarea>
+      <mat-hint class="errors" *ngIf="errorKeys.message">
+        {{errorKeys.message | label}}
       </mat-hint>
     </mat-form-field>
   </div>
   <!-- Select list group -->
   <div class="form-group">
     <mat-form-field class="app-selectlist">
-      <mat-select placeholder="Select Apartment" formControlName="apartment">
+      <mat-select [placeholder]="'contact.apartment' | label" formControlName="apartment">
         <mat-option value="{{apartment.name}}" *ngFor="let apartment of apartmentDetails">
           {{apartment.name}}
         </mat-option>
@@ -40,14 +40,14 @@
     </mat-form-field>
   </div>
   <!-- Date Selector group -->
-  <div class="form-group" *ngIf="contactForm.value.apartment !== ''">
+  <div class="form-group" *ngIf="contactForm.value.apartment">
     <mat-form-field class="flexer">
-      <input matInput [matDatepicker]="datepickerStart" placeholder="Booking Start" [min]="minDate" formControlName="bookingStart">
+      <input matInput [matDatepicker]="datepickerStart" [placeholder]="'contact.bookingStart' | label" [min]="minDate" formControlName="bookingStart">
       <mat-datepicker-toggle matSuffix [for]="datepickerStart"></mat-datepicker-toggle>
       <mat-datepicker #datepickerStart></mat-datepicker>
     </mat-form-field>
     <mat-form-field class="flexer">
-      <input matInput [matDatepicker]="datepickerEnd" placeholder="Booking End" [min]="minDate" formControlName="bookingEnd">
+      <input matInput [matDatepicker]="datepickerEnd" [placeholder]="'contact.bookingEnd' | label" [min]="minDate" formControlName="bookingEnd">
       <mat-datepicker-toggle matSuffix [for]="datepickerEnd"></mat-datepicker-toggle>
       <mat-datepicker #datepickerEnd></mat-datepicker>
     </mat-form-field>
@@ -55,8 +55,8 @@
 
   <!-- Button container -->
   <div class="button-container">
-    <button class="app-button--" [disabled]="!contactForm.valid">
-      Submit
+    <button class="app-button--" [disabled]="!contactForm.valid || sending">
+      {{'contact.submit' | label}}
       <svg data-name="plane_icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 316.46 158.23">
         <defs></defs>
         <title>plane</title>

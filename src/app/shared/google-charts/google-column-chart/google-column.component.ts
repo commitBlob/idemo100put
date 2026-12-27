@@ -1,60 +1,49 @@
 // Core
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
 
 // App specific
+import { LocalisedChartDirective } from '../localised-chart';
+
 declare const google: any;
 
 @Component({
   selector: 'app-column-chart',
   templateUrl: './google-column.component.html'
 })
-export class GoogleColumnComponent implements OnInit {
-
-  constructor() {
-  }
-
-  @HostListener('window:resize', ['$event'])
-  onWindowResize(event: any) {
-    this.drawChart();
-  }
-
-  ngOnInit() {
-    google.charts.load('current', {'packages': ['corechart']});
-    google.charts.setOnLoadCallback(this.drawChart);
-  }
+export class GoogleColumnComponent extends LocalisedChartDirective {
 
   drawChart() {
 
     const data = new google.visualization.arrayToDataTable([
-      ['Month of the Year', 'Visitors Level', { role: 'style' }],
-        [{v: 'Jan'}, {v: 1, f: 'Low'}, '#34aadc'],
-        [{v: 'Feb'}, {v: 1, f: 'Low'}, '#34aadc'],
-        [{v: 'Mar'}, {v: 1, f: 'Low'}, '#34aadc'],
-        [{v: 'Apr'}, {v: 2, f: 'Average'}, '#4cd964'],
-        [{v: 'May'}, {v: 3, f: 'Above Average'}, '#fc0'],
-        [{v: 'Jun'}, {v: 4, f: 'High'}, '#ff3b30'],
-        [{v: 'Jul'}, {v: 4, f: 'High'}, '#ff3b30'],
-        [{v: 'Aug'}, {v: 4, f: 'High'}, '#ff3b30'],
-        [{v: 'Sep'}, {v: 3, f: 'Above Average'}, '#fc0'],
-        [{v: 'Oct'}, {v: 2, f: 'Average'}, '#4cd964'],
-        [{v: 'Nov'}, {v: 1, f: 'Low'}, '#34aadc'],
-        [{v: 'Dec'}, {v: 2, f: 'Average'}, '#4cd964'],
+      [this.label('chart.month'), this.label('chart.visitors.axis'), { role: 'style' }],
+        [{v: this.label('month.jan')}, {v: 1, f: this.label('chart.level.1')}, '#34aadc'],
+        [{v: this.label('month.feb')}, {v: 1, f: this.label('chart.level.1')}, '#34aadc'],
+        [{v: this.label('month.mar')}, {v: 1, f: this.label('chart.level.1')}, '#34aadc'],
+        [{v: this.label('month.apr')}, {v: 2, f: this.label('chart.level.2')}, '#4cd964'],
+        [{v: this.label('month.may')}, {v: 3, f: this.label('chart.level.3')}, '#fc0'],
+        [{v: this.label('month.jun')}, {v: 4, f: this.label('chart.level.4')}, '#ff3b30'],
+        [{v: this.label('month.jul')}, {v: 4, f: this.label('chart.level.4')}, '#ff3b30'],
+        [{v: this.label('month.aug')}, {v: 4, f: this.label('chart.level.4')}, '#ff3b30'],
+        [{v: this.label('month.sep')}, {v: 3, f: this.label('chart.level.3')}, '#fc0'],
+        [{v: this.label('month.oct')}, {v: 2, f: this.label('chart.level.2')}, '#4cd964'],
+        [{v: this.label('month.nov')}, {v: 1, f: this.label('chart.level.1')}, '#34aadc'],
+        [{v: this.label('month.dec')}, {v: 2, f: this.label('chart.level.2')}, '#4cd964'],
     ]);
 
     const options = {
-      title: 'Visitors Amount Throughout the Year',
+      title: this.label('chart.visitors.title'),
       hAxis: {
-        title: 'Month',
+        title: this.label('chart.month'),
 
       },
       vAxis: {
-        title: 'Visitors Amount',
+        title: this.label('chart.visitors.axis'),
         ticks: [
-          {v: 0, f: 'None'},
-          {v: 1, f: 'Low'},
-          {v: 2, f: 'Average'},
-          {v: 3, f: 'Above Average'},
-          {v: 4, f: 'High'}]
+          {v: 0, f: this.label('chart.level.0')},
+          {v: 1, f: this.label('chart.level.1')},
+          {v: 2, f: this.label('chart.level.2')},
+          {v: 3, f: this.label('chart.level.3')},
+          {v: 4, f: this.label('chart.level.4')}]
       },
       legend: 'none'
     };

@@ -33,6 +33,9 @@ export class ThingsToDoDetailsComponent implements OnInit, OnDestroy {
               private router: Router) {
     this.sub = this.route.params.subscribe(params => {
       this.attraction = params['activity'];
+      if (!todoContent.some(toDo => toDo.shortName === this.attraction)) {
+        this.router.navigate(['four-oh-four'], { skipLocationChange: true });
+      }
     });
 
     this.langSubscription = languageService.subjectSourceAnnounced$.subscribe(

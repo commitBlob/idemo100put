@@ -19,6 +19,7 @@ export class DuFactsInterestingComponent implements OnInit, OnDestroy {
 
   duFactsInterestingContent: Content[];
   langSubscription: Subscription;
+  private rotation: Subscription;
   language: String;
 
   activeFactIndex: number;
@@ -42,12 +43,12 @@ export class DuFactsInterestingComponent implements OnInit, OnDestroy {
         header: 'Weather'
       },
       {
-        content: 'Stari Grad je okruzen 2 kilometra dugim zidinama i 7 tvrdjava. Vecina znamenitosti u Gradu je sagradjena u baroknom stilu.',
+        content: 'Stari Grad okružen je 2 kilometra dugim zidinama sa 7 tvrđava. Većina znamenitosti u Gradu sagrađena je u baroknom stilu.',
         language: 'cro',
         header: 'Povijest'
       },
       {
-        content: 'The city is surrounded by 2 kilometres of ancient walls and fortifications. Most of its buildings are built' +
+        content: 'The city is surrounded by 2 kilometres of ancient walls and fortifications. Most of its buildings are built ' +
           'using the Baroque style architectural designs.',
         language: 'eng',
         header: 'History'
@@ -63,7 +64,7 @@ export class DuFactsInterestingComponent implements OnInit, OnDestroy {
         header: 'TV and Series'
       },
       {
-        content: 'In 1979, UNESCO added the city of Dubrovnik to the list of World Heritage Centers.',
+        content: 'In 1979, UNESCO added the city of Dubrovnik to the list of World Heritage Sites.',
         language: 'eng',
         header: 'Culture'
       },
@@ -73,24 +74,24 @@ export class DuFactsInterestingComponent implements OnInit, OnDestroy {
         header: 'History'
       },
       {
-        content: 'Najstarija apoteka u Europi nalazi se u franjevackom samostanu, i datira iz 15. stoljeca.',
+        content: 'Najstarija ljekarna u Europi nalazi se u franjevačkom samostanu i datira iz 15. stoljeća.',
         language: 'cro',
         header: 'Povijest'
       },
       {
-        content: 'Grad je obasjan suncem u prosijeku 7.2 sati dnevno, sto je 2630 suncanih sati godisnje!',
+        content: 'Grad je obasjan suncem u prosjeku 7,2 sata dnevno, što je oko 2630 sunčanih sati godišnje!',
         language: 'cro',
         header: 'Vrijeme'
       },
       {
-        content: 'Dubrovnik je bio glavni grad Dubrovacke Republike, daleko poznate po diplomaciji, pomorstvu, i trgovini.',
+        content: 'Dubrovnik je bio glavni grad Dubrovačke Republike, nadaleko poznate po diplomaciji, pomorstvu i trgovini.',
         language: 'cro',
         header: 'Povijest'
       },
       {
-        content: 'Dubrovnik je poznat kao Kraljev Grudobran u poznatoj TV seriji Igre Prestolja',
+        content: 'Dubrovnik je poznat kao Kraljev Grudobran iz popularne TV serije Igra prijestolja.',
         language: 'cro',
-        header: 'TV i Serije'
+        header: 'TV i serije'
       }
     ];
     this.duFactsInterestingContent = duFacts.filter(record => record.language === language);
@@ -142,7 +143,7 @@ export class DuFactsInterestingComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.languageService.getLanguage();
     // set interval to 8 seconds
-    IntervalObservable.create(8000)
+    this.rotation = IntervalObservable.create(8000)
       .subscribe(() => {
         this.next();
       });
@@ -150,5 +151,6 @@ export class DuFactsInterestingComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     this.langSubscription.unsubscribe();
+    this.rotation.unsubscribe();
   }
 }

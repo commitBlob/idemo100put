@@ -51,7 +51,7 @@ export class GalleryListComponent implements OnInit {
   generatePaths(): void {
     const collection = this.imageCollections.find((collectionData) => collectionData.name === this.apartmentShortName);
     const counter = collection.count;
-    for (let i = 1; i < counter; i++ ) {
+    for (let i = 1; i <= counter; i++ ) {
       this.galleryData.push(`${collection.path}/${i}.jpg`);
     }
   }

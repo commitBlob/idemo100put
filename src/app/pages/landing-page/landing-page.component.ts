@@ -65,15 +65,15 @@ export class LandingPageComponent implements OnInit, OnDestroy {
           '<p>Booking with us can give you a peace of mind, as we will provide you with all the necessary information about ' +
           'available activities, must-see tourist attractions, the best viewing spots, all the local hidden gems, and we aim to be ' +
           'available any time of the day should you need our assistance. We can recommend you restaurants and bars, provide you with day ' +
-          'trip ideas, or present you with airport transfer options, should you need help with anything.  </p>',
+          'trip ideas, or present you with airport transfer options, should you need help with anything.</p>',
         language: 'eng'
       },
       {
-        header: 'Dobro Nam Dosli!',
-        content: '<p>Dobrodosli na nasu web stranicu. </p><p>Na ovoj web stranici vam nudimo privatni smejstaj u nasim apartmanima, ' +
-          'na lokacijama u Starom Gradu i najljepsem dijelu Dubrovnika – Pločama.</p><p>Mi se takodjer brinemo o vasoj prtljazi, dolasku, ' +
-          'odlasku. S nama mozete i organizirat transfer do apartmana. Na usluzi smo vam 24 sata dnevnom. Prilikom vaseg dolaska preporucavamo ' +
-          'lokacije, znamenitosti, i aktivnosti koje ne smijete propustiti.</p>',
+        header: 'Dobro nam došli!',
+        content: '<p>Dobrodošli na našu web stranicu.</p><p>Nudimo vam privatni smještaj u našim apartmanima, ' +
+          'na lokacijama u Starom Gradu i u najljepšem dijelu Dubrovnika – Pločama.</p><p>Brinemo se i o vašoj prtljazi, dolasku ' +
+          'i odlasku, a s nama možete organizirati i prijevoz do apartmana. Na usluzi smo vam 24 sata dnevno. Prilikom dolaska ' +
+          'preporučit ćemo vam lokacije, znamenitosti i aktivnosti koje ne smijete propustiti.</p>',
         language: 'cro'
       }
     ];

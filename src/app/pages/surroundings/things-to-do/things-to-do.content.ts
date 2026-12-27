@@ -13,8 +13,8 @@ export const todoContent: ThingsToDo[] = [
       'a popular tourist destination well worth a visit.</p> <p>The island\'s main hub is its large ' +
       'medieval Benedictine monastery, which houses a restaurant and a display on the island\'s ' +
       'history, as well as the famous TV show Game of Thrones, which was partly filmed in Dubrovnik. ' +
-      'This is your chance to pose imperiously in on the Iron Throne.</p> <p>Lokrum is only a ' +
-      '15-minutes ferry ride from Dubrovnik\'s Old Harbour. Boats leave roughly every hour during ' +
+      'This is your chance to pose imperiously on the Iron Throne.</p> <p>Lokrum is only a ' +
+      '15-minute ferry ride from Dubrovnik\'s Old Harbour. Boats leave roughly every hour during ' +
       'summer, and every half an hour in July and August. The public boat ticket price includes the ' +
       'entrance fee to the nature reserve (Lokrum island).  Please note, that overnight stay and ' +
       'smoking is not permitted on the island.</p>',
@@ -26,16 +26,16 @@ export const todoContent: ThingsToDo[] = [
     language: 'cro',
     header: 'Otok Lokrum',
     subHeader: 'Posebni rezervat šumske vegetacije',
-    shortDescription: 'Lokrum je idealno mjesto za pobijeći od gužve i odmorit dušu.',
+    shortDescription: 'Lokrum je idealno mjesto za bijeg od gužve i odmor duše.',
     content: '<p>Lokrum je maleni šumoviti otok udaljen svega 15 minuta vožnje od stare Gradske luke.</p>' +
-      ' <p>Idealno je mjesto za pobijeći od urbanog Dubrovnika. Lokrum je također popularno mjesto za ' +
+      ' <p>Idealno je mjesto za bijeg od urbanog Dubrovnika. Lokrum je također popularno mjesto za ' +
       'kupanje premda su plaže stijenovite. Na Lokrumu se može okupati u slanom jezeru poznatom kao Mrtvo ' +
-      'More. Na otoku se također nalazi benediktinski samostan, restoran, i muzej o povijesti lokruma ali ' +
-      'i TV serije Igre Prijestolja koje su snimane u Dubrovniku. Na Lokrumu ćete imat priliku sjediti na ' +
-      'Željeznom Prijestolju koje je korišteno prilikom snimanja. Na Lokrum se nalazi i Botanićki vrt a ' +
+      'More. Na otoku se također nalazi benediktinski samostan, restoran, i muzej o povijesti Lokruma ali ' +
+      'i TV serije Igra prijestolja koja je snimana u Dubrovniku. Na Lokrumu ćete imati priliku sjediti na ' +
+      'Željeznom prijestolju koje je korišteno prilikom snimanja. Na Lokrumu se nalazi i Botanički vrt a ' +
       'ulazna karta je uključena u brodsku kartu.</p> <p>Tijekom srpnja i kolovoza brod za Lokrum polazi ' +
       'svakih 30 minuta, dok tijekom ostalih mjeseci turističke sezone polazi svaki sat. Pušenje na Lokrumu' +
-      ' je zabranjeno kao i kampiranje i nočenje.</p>',
+      ' je zabranjeno kao i kampiranje i noćenje.</p>',
     shortName: 'lokrum',
     image: `${GlobalVariables.imagesPath}/things_to_do/lokrum.png`,
     visible: true
@@ -65,7 +65,7 @@ export const todoContent: ThingsToDo[] = [
     subHeader: 'Da nije Cavtata ne bi bilo Dubrovnika',
     shortDescription: 'Šarmantan i ugodan gradić, bogat prirodnim ljepotama, povijesnim nasljeđem, i ' +
       'širokom turističkom ponudom.',
-    content: '<p>Cavtat je gradić uldajen 19km jugositočno od Dubrovnika, smješten na poluotoku Rat.</p>' +
+    content: '<p>Cavtat je gradić udaljen 19 km jugoistočno od Dubrovnika, smješten na poluotoku Rat.</p>' +
       ' <p>U njegovoj skladnoj arhitekturi lako je nazrijeti stoljetnu prirodnu, duhovnu i materijalnu ' +
       'pripadnost Dubrovačkoj Republici.</p> <p>Rijetka su mjesta poput Cavtata koja na tako malom ' +
       'prostoru pružaju posjetitelju tako mnogo. Prirodne ljepote, bogato kulturno i povijesno nasljeđe,' +
@@ -86,12 +86,12 @@ export const todoContent: ThingsToDo[] = [
     shortDescription: 'Vino, sol, ekstra djevičansko maslinovo ulje, i kamenice istinski su užitak za gurmane. ' +
       'Mirisi i okusi Mediterana su dio naše tradicije.',
     content: '<p>Okićen stijenovitim planinama, raskošnim dolinama, idiličnim uvalama, i izvrsnim vinima, ' +
-      'Pelješac je nepropustiv jednodnevni izlet.</p> <p>Ston i Mali Ston smješteni su 50km sjeverozapadno ' +
+      'Pelješac je jednodnevni izlet.</p> <p>Ston i Mali Ston smješteni su 50 km sjeverozapadno ' +
       'od Dubrovnika na mjestu gdje se Pelješki poluotok povezuje s kopnom. Zbog svoje pozicije i gospodarske ' +
-      'važnosti za Dubrovnik (i tada Dubrovačku Republiku) 1333. su opasani zidinama dugim 5,5km. Postavši ' +
+      'važnosti za Dubrovnik (i tada Dubrovačku Republiku) 1333. su opasani zidinama dugim 5,5 km, postavši ' +
       'jedna od najdužih utvrda u Europi.</p> <p>Posjetiti Pelješac, a ne vidjeti poznate vinograde i vinske ' +
       'ceste, i probati vrhunska vina, kao što su Dingač i Postup, bio bi veliki propust.</p> <p>Malostonske ' +
-      'kamenice i vrhunsko maslinovo ulje su delicije koje bi svaki ljubitelj hrane i garstronomije trebao provati.</p>',
+      'kamenice i vrhunsko maslinovo ulje su delicije koje bi svaki ljubitelj hrane i gastronomije trebao provati.</p>',
     shortName: 'peljesac',
     image: `${GlobalVariables.imagesPath}/things_to_do/peljesac.png`,
     visible: true
@@ -140,7 +140,7 @@ export const todoContent: ThingsToDo[] = [
       'ostatak je obilježen poljima, vinogradima i malim selima. Zapadni vrh sadrži Nacionalni park Mljet, gdje su bujna ' +
       'vegetacija, borove šume i spektakularna morska jezera iznimno slikovita. To je netaknuta oaza mira koja je, prema ' +
       'legendi, osvojila Odiseja sedam godina.</p>',
-    shortName: '',
+    shortName: 'mljet',
     image: `${GlobalVariables.imagesPath}/things_to_do/mljet.png`,
     visible: true
   },
@@ -155,7 +155,7 @@ export const todoContent: ThingsToDo[] = [
       'to call the island Korkyra Melaina (Black Korčula).</p><p>Traditions are still alive on Korčula, with age-old religious' +
       ' ceremonies, folk music and dances still being performed to the delight of an ever-growing influx of tourists. Moreška ' +
       'is a must-see performance of sword dance.</p><p>Arguably, the best of all Croatian white wines are produced from pošip' +
-      ' grapes, which are only grown here.</p><p>It is also to believe, that one of the greatest explorers, Marco Polo was born in Korčula.</p>',
+      ' grapes, which are only grown here.</p><p>It is also believed that one of the greatest explorers, Marco Polo, was born in Korčula.</p>',
     shortName: 'korcula',
     image: `${GlobalVariables.imagesPath}/things_to_do/korcula.png`,
     visible: true
@@ -170,8 +170,8 @@ export const todoContent: ThingsToDo[] = [
       'veličini jadranski otok koji se proteže duž gotovo 47 km. Gusta šuma navela je izvorne grčke doseljenike da nazovu ' +
       'otok Korkyra Melaina (crna Korčula). </p><p>Tradicija je i dalje živa na Korčuli, sa starim vjerskim obredima, ' +
       'narodnom glazbom i plesovima koji se još uvijek izvode na užitak sve većeg priljeva turista. </p><p>Vjerojatno ' +
-      'najbolje od svih hrvatskih bijelih vina proizvodi se od grožđa Pošipa koje se ovdje uzgaja. </p><p>Također treba ' +
-      'vjerovati da je na Korčuli rođen Marko Polo, jedan od najvećih istraživača.</p>',
+      'najbolje od svih hrvatskih bijelih vina proizvodi se od grožđa pošip koje se ovdje uzgaja. </p><p>Također se ' +
+      'vjeruje da je na Korčuli rođen Marko Polo, jedan od najvećih istraživača.</p>',
     shortName: 'korcula',
     image: `${GlobalVariables.imagesPath}/things_to_do/korcula.png`,
     visible: true
@@ -185,10 +185,10 @@ export const todoContent: ThingsToDo[] = [
     content: '<p>A day trip to one of the islands in this archipelago northwest of Dubrovnik makes a perfect escape from the ' +
       'summer crowds. Only the three largest – Koločep, Lopud and Šipan – are permanently inhabited.</p><p>The islands get ' +
       'their name from the Greek word <i>elafos</i>, meaning deer, due to the large deer population the islands were home ' +
-      'to in ancient times. The islands are also famous for the most skilful mariners caming from here.</p><p>All the islands' +
+      'to in ancient times. The islands are also famous for the most skilful mariners coming from here.</p><p>All the islands' +
       ' are unique, some have sandy beaches, one is completely uninhabited, while another one treasures a blue cave, but ' +
       'they all have one thing in common - exceptional beauty.</p><hr /> <p class="small_header">For timetable please visit ' +
-      'folowing link <a href="http://www.jadrolinija.hr/en/sailing-schedule/" target="_blank">Jadrolinija Sailing Schedule</a></p>',
+      'the following link <a href="http://www.jadrolinija.hr/en/sailing-schedule/" target="_blank">Jadrolinija Sailing Schedule</a></p>',
     shortName: 'elafiti',
     image: `${GlobalVariables.imagesPath}/things_to_do/elafiti.png`,
     visible: true
@@ -202,7 +202,7 @@ export const todoContent: ThingsToDo[] = [
     content: '<p>Jednodnevni izlet na jedan od otoka ovog arhipelaga sjeverozapadno od Dubrovnika je savršen bijeg od ljetnih ' +
       'gužva.</p><p>Samo su tri najveća - Koločep, Lopud i Šipan - trajno nastanjeni.</p><p>Otoci su dobili svoje ime od ' +
       'grčke riječi <i> elafos </i>, što znači jelen. U davna vremena otoci su imali veliku populaciju jelena.</p><p>Elafiti ' +
-      'su posebno poznati po najsposobnijim pomorcima koji potijeću odavde.</p><p>Svi otoci imaju jednu zajedničku stvar - ' +
+      'su posebno poznati po najsposobnijim pomorcima koji potječu odavde.</p><p>Svi otoci imaju jednu zajedničku stvar - ' +
       'iznimnu ljepotu.</p>',
     shortName: 'elafiti',
     image: `${GlobalVariables.imagesPath}/things_to_do/elafiti.png`,
@@ -229,11 +229,11 @@ export const todoContent: ThingsToDo[] = [
   {
     language: 'cro',
     header: 'Konavle',
-    subHeader: 'Zlatna dolina dubrovnika',
+    subHeader: 'Zlatna dolina Dubrovnika',
     shortDescription: 'Konavle je područje s posebnim prirodnim ljepotama i kontrastima: planine i doline, zelenih brežuljaka i golog kamena.',
     content: '<p>U skrivenom kutu između BiH i Crnogorske granice, istočno od Cavtata i južno od planina, smještena je plodna ' +
       'poljoprivredna regija Konavle.</p><p>Riječ Konavle potječe od latinske riječi "canale", "canalis" u lokalnom dijalektu ' +
-      '"konali" ili "kanali" što znaći vijadukt koji je Rimljanima vodio vodu od Vodovađe do Epidauruma, današnjeg Cavtata</p><p>' +
+      '"konali" ili "kanali" što znači vijadukt koji je Rimljanima vodio vodu od Vodovađe do Epidauruma, današnjeg Cavtata.</p><p>' +
       'U povijesti Konavle je bilo od posebne važnosti za Dubrovačku Republiku, ne samo zbog poljoprivrede, stočarstva i pomorstva,' +
       ' već i zbog svoje strateške vrijednosti. </p><p>Oni koji žele doživjeti autentičnost Konavala i Konavljanina i oni koji ' +
       'žele doživjeti idilični seoski život u Konavlima sigurno će pronaći mnoge značajke ruralnog turizma koje će im omogućiti, ' +
@@ -263,8 +263,8 @@ export const todoContent: ThingsToDo[] = [
     language: 'cro',
     header: 'Mostar',
     subHeader: 'Gdje se istočni i zapadni svijet susreću',
-    shortDescription: 'Svijetski poznati Stari Most glavna je atrakcija. Ali Mostar ima još stvari za ponudit...',
-    content: '<p>U sutonu, svijetlja brojnih restorana i mlinica obasjavaju grad.</p><p>Gdje se Kujundžiluk (zlatna ulica) ' +
+    shortDescription: 'Svijetski poznati Stari Most glavna je atrakcija. Ali Mostar ima još toga za ponuditi...',
+    content: '<p>U sutonu, svjetla brojnih restorana i mlinica obasjavaju grad.</p><p>Gdje se Kujundžiluk (zlatna ulica) ' +
       'okitila brojnim prodavačima nakita i raznih metala, a najpoznatiji most na Balkanu oblikuje veličanstveni kameni luk ' +
       'spajajući istok sa zapadom.</p><p>Sukob zapadnih i istočnih svjetova jedan je od najzanimljivijih obilježja grada, ' +
       'koje se mora doživjeti šetajući uskim gradskim uličicama.</p>',

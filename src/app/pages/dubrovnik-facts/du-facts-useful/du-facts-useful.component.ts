@@ -37,7 +37,7 @@ export class DuFactsUsefulComponent implements OnInit, OnDestroy {
         content: 'https://www.airport-dubrovnik.hr/en'
       },
       {
-        header: 'Zračna Luka Dubrovnik',
+        header: 'Zračna luka Dubrovnik',
         language: 'cro',
         content: 'https://www.airport-dubrovnik.hr/'
       },
@@ -47,7 +47,7 @@ export class DuFactsUsefulComponent implements OnInit, OnDestroy {
         content: 'https://www.libertasdubrovnik.hr/city-timetable/'
       },
       {
-        header: 'Libertas Gradski Vozni Red',
+        header: 'Libertas - gradski vozni red',
         language: 'cro',
         content: 'https://www.libertasdubrovnik.hr/gradski-raspored/'
       },
@@ -67,12 +67,12 @@ export class DuFactsUsefulComponent implements OnInit, OnDestroy {
         content: 'https://www.dubrovnik-festival.hr/en/'
       },
       {
-        header: 'Dubrovačke Ljetne Igre',
+        header: 'Dubrovačke ljetne igre',
         language: 'cro',
         content: 'https://www.dubrovnik-festival.hr/'
       },
       {
-        header: 'Hrvatska Turistička Zajednica',
+        header: 'Hrvatska turistička zajednica',
         language: 'cro',
         content: 'https://www.htz.hr/hr-HR'
       },
@@ -82,17 +82,7 @@ export class DuFactsUsefulComponent implements OnInit, OnDestroy {
         content: 'https://www.htz.hr/en-GB'
       },
       {
-        header: 'Koronavirus Upute',
-        language: 'cro',
-        content: 'https://croatia.hr/hr-HR/koronavirus-covid-19-pitanja-i-odgovori'
-      },
-      {
-        header: 'Covid-19 and Travel Information',
-        language: 'eng',
-        content: 'https://croatia.hr/en-GB/coronavirus-2019-ncov-q-and-a'
-      },
-      {
-        header: 'Dubrovačka Kartica',
+        header: 'Dubrovačka kartica',
         language: 'cro',
         content: 'http://www.dubrovnikcard.com/language/hr/'
       },
