@@ -4,7 +4,7 @@ Website for https://www.apartmentsdubrovnik-center.com, built with Angular and h
 
 ## Development
 
-- Angular 13. The Node version is in `.nvmrc`.
+- Angular 13. The Node version that builds the app is in `.nvmrc`; CI uses Node 22 for the release and browser-check tools.
 - `npm ci`, then `npm start` (development server), `npm test` (unit tests), `npm run lint`, `npm run build:prod` (build into `dist/`).
 
 ## Releasing
