@@ -1,7 +1,6 @@
 // Core
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { Subscription } from 'rxjs';
-import { IntervalObservable } from 'rxjs/observable/IntervalObservable';
+import { interval, Subscription } from 'rxjs';
 
 // App specific
 import { ContentService } from '../../../shared/content-service/content.service';
@@ -143,7 +142,7 @@ export class DuFactsInterestingComponent implements OnInit, OnDestroy {
   ngOnInit() {
     this.languageService.getLanguage();
     // set interval to 8 seconds
-    this.rotation = IntervalObservable.create(8000)
+    this.rotation = interval(8000)
       .subscribe(() => {
         this.next();
       });
