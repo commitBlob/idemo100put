@@ -17,7 +17,7 @@ export class DubrovnikFactsWeRecommendComponent implements OnInit, OnDestroy {
 
   weRecommendContent: Content[] = [];
   langSubscription: Subscription;
-  language: String;
+  language: string;
 
   constructor(private languageService: LanguagesService) {
     this.langSubscription = languageService.subjectSourceAnnounced$.subscribe(
@@ -27,7 +27,7 @@ export class DubrovnikFactsWeRecommendComponent implements OnInit, OnDestroy {
           this.getContent(this.language);
         }
       }
-    )
+    );
   }
 
   getContent(language): void {

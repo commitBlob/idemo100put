@@ -11,7 +11,7 @@ export class GalleryDialogComponent {
   imagesArray: Array<string>;
   imageIndex: number;
 
-  constructor (public dialogRef: MatDialogRef<GalleryDialogComponent>) {
+  constructor(public dialogRef: MatDialogRef<GalleryDialogComponent>) {
 
   }
 }

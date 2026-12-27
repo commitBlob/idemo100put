@@ -15,7 +15,7 @@ import { Cards } from './cards.interface';
 })
 export class CardsComponent implements OnInit {
   cards: Cards[];
-  language: String;
+  language: string;
   langSubscription: Subscription;
 
   constructor(private languageService: LanguagesService,
@@ -41,7 +41,7 @@ export class CardsComponent implements OnInit {
   getCards(language) {
     this.cardsService.getCards(language).subscribe(
       (data) => {
-        this.cards = <Cards[]>data;
+        this.cards = data as Cards[];
       }
     );
   }

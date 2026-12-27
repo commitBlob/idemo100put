@@ -15,7 +15,7 @@ export class ApartmentsPolicyComponent implements OnInit, OnDestroy {
 
   apartmentsPolicyContent: Content;
   langSubscription: Subscription;
-  language: String;
+  language: string;
 
   constructor(
     private languageService: LanguagesService,
@@ -47,7 +47,7 @@ export class ApartmentsPolicyComponent implements OnInit, OnDestroy {
         header: 'Kućna Pravila'
       }
     ];
-    this.apartmentsPolicyContent = policyContent.find((content) => { return content.language === language});
+    this.apartmentsPolicyContent = policyContent.find((content) => content.language === language);
   }
 
   public ngOnDestroy(): void {

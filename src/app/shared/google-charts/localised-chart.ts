@@ -21,7 +21,7 @@ export abstract class LocalisedChartDirective implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.langSubscription = this.languagesService.subjectSourceAnnounced$.subscribe(() => this.redraw());
-    google.charts.load('current', {'packages': ['corechart']});
+    google.charts.load('current', {packages: ['corechart']});
     google.charts.setOnLoadCallback(() => {
       this.ready = true;
       this.redraw();

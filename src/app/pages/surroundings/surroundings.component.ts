@@ -15,7 +15,7 @@ export class SurroundingsComponent implements OnInit, OnDestroy {
 
   surroundingsContent: Content;
   langSubscription: Subscription;
-  language: String;
+  language: string;
 
   constructor(
     private languageService: LanguagesService
@@ -54,8 +54,8 @@ export class SurroundingsComponent implements OnInit, OnDestroy {
           'sigurno neće razočarati.</p><p>Odaberite prema vlastitom interesu, u ponudi ima nešto za svakoga.</p>',
         language: 'cro'
       }
-    ]
-    this.surroundingsContent = languagesContent.find((text) => { return text.language === language});
+    ];
+    this.surroundingsContent = languagesContent.find((text) => text.language === language);
   }
 
   public ngOnDestroy() {

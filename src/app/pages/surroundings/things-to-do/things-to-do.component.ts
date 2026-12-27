@@ -19,7 +19,7 @@ export class ThingsToDoComponent implements OnInit, OnDestroy {
 
   toDoContent: ThingsToDo[] = [];
   langSubscription: Subscription;
-  language: String;
+  language: string;
 
   constructor( private languageService: LanguagesService,
                private thingsToDoService: ThingsToDoService,

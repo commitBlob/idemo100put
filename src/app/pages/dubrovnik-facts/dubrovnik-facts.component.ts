@@ -15,7 +15,7 @@ export class DubrovnikFactsComponent implements OnInit, OnDestroy {
 
   dubrovnikFactsContent: Content;
   langSubscription: Subscription;
-  language: String;
+  language: string;
   mode: any;
   displayColumnChart: boolean = true;
   displayBarChart: boolean = false;
@@ -63,7 +63,7 @@ export class DubrovnikFactsComponent implements OnInit, OnDestroy {
         language: 'cro',
         header: 'O Dubrovniku'
       }
-    ]
+    ];
     this.dubrovnikFactsContent = duText.find(record => record.language === language);
   }
 

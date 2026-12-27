@@ -17,7 +17,7 @@ export class DuFactsBusiestMonthsComponent implements OnInit, OnDestroy {
 
   duFactsBusiestMonthsContent: Content[];
   langSubscription: Subscription;
-  language: String;
+  language: string;
 
   constructor(private contentService: ContentService,
               private languageService: LanguagesService) {

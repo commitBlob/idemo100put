@@ -14,7 +14,7 @@ import { Content } from '../../shared/content-service/content.interface';
 })
 export class AboutUsComponent implements OnInit, OnDestroy {
   public aboutUsContent: Content[];
-  public language: String;
+  public language: string;
   public langSubscription: Subscription;
 
   constructor(private _languageService: LanguagesService, private  _contentService: ContentService) {
@@ -36,7 +36,7 @@ export class AboutUsComponent implements OnInit, OnDestroy {
   public getContent(language) {
     this._contentService.getAboutUsContent(language).subscribe(
       (content) => {
-        this.aboutUsContent = <Content[]>content;
+        this.aboutUsContent = content as Content[];
       }
     );
   }

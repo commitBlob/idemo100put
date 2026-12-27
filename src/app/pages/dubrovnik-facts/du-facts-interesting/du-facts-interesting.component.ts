@@ -19,7 +19,7 @@ export class DuFactsInterestingComponent implements OnInit, OnDestroy {
   duFactsInterestingContent: Content[];
   langSubscription: Subscription;
   private rotation: Subscription;
-  language: String;
+  language: string;
 
   activeFactIndex: number;
 

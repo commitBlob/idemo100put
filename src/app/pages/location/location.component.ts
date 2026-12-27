@@ -17,7 +17,7 @@ export class LocationComponent implements OnInit, OnDestroy {
   locationContent: LocationData[] = [];
   tempContent: any;
   langSubscription: Subscription;
-  language: String;
+  language: string;
 
   constructor(
     private languageService: LanguagesService,

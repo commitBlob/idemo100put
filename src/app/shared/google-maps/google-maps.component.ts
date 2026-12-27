@@ -68,7 +68,7 @@ export class GoogleMapsComponent implements OnInit, OnDestroy {
     if (this.mapsReady()) {
       this.initMap();
     }
-  }
+  };
 
   private mapsReady(): boolean {
     return !!((window as any).google && (window as any).google.maps);
@@ -99,13 +99,11 @@ export class GoogleMapsComponent implements OnInit, OnDestroy {
         tittle: element.title,
         label: element.label
       });
-      google.maps.event.addListener(marker, 'click', ((mar) => {
-        return () => {
+      google.maps.event.addListener(marker, 'click', ((mar) => () => {
           infoWindow.setContent(element.description);
           infoWindow.open(this.map, mar);
           closeInfoWindow();
-        }
-      })(marker));
+        })(marker));
     });
     marker.setMap(this.map);
   }

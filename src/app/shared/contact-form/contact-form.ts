@@ -1,5 +1,5 @@
 export class Contact {
-  constructor (
+  constructor(
     public contactName = '',
     public email = '',
     public subject = '',
