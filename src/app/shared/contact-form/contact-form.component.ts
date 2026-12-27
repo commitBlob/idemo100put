@@ -60,7 +60,8 @@ export class ContactFormComponent implements OnInit {
       message: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(500)]],
       apartment: '',
       bookingStart: '',
-      bookingEnd: ''
+      bookingEnd: '',
+      website: ''
     });
 
     ['email', 'contactName', 'message'].forEach(name => {
@@ -75,20 +76,21 @@ export class ContactFormComponent implements OnInit {
 
     const formObject: Contact = {
       apartment: this.contactForm.value.apartment,
-      bookingEnd: this.contactForm.value.bookingEnd,
-      bookingStart: this.contactForm.value.bookingStart,
+      bookingEnd: this.formatDate(this.contactForm.value.bookingEnd),
+      bookingStart: this.formatDate(this.contactForm.value.bookingStart),
       contactName: this.contactForm.value.contactName,
       email: this.contactForm.value.email,
       message: this.contactForm.value.message,
-      subject: this.contactForm.value.subject
+      subject: this.contactForm.value.subject,
+      website: this.contactForm.value.website
     };
 
     this.sending = true;
     this.contactFormService.submitForm(formObject).subscribe(
-      (res) => {
+      () => {
         this.sending = false;
-        this.formDirective.resetForm({ subject: '', apartment: '', bookingStart: '', bookingEnd: '' });
-        this.messageDialog(res['header'], res['message']);
+        this.formDirective.resetForm({ subject: '', apartment: '', bookingStart: '', bookingEnd: '', website: '' });
+        this.messageDialog(this.label('contact.sent.title'), this.label('contact.sent.text'));
       },
       () => {
         // Keep what the visitor typed, so that they can try again
@@ -106,6 +108,11 @@ export class ContactFormComponent implements OnInit {
 
   messageDialog(title: string, message: string) {
     this.dialogService.confirm(title, message, this.viewContainerRef);
+  }
+
+  // Send the day the visitor picked. A full timestamp is converted to UTC, which can be the day before.
+  private formatDate(date: moment.Moment): string {
+    return date ? date.format('YYYY-MM-DD') : '';
   }
 
   private label(key: string): string {

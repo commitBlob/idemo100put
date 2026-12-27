@@ -53,6 +53,11 @@
     </mat-form-field>
   </div>
 
+  <!-- Trap for spam robots: people never see this field, and the mail script drops messages that fill it in -->
+  <div class="website_field" aria-hidden="true">
+    <input type="text" formControlName="website" aria-label="Website" tabindex="-1" autocomplete="off">
+  </div>
+
   <!-- Button container -->
   <div class="button-container">
     <button class="app-button--" [disabled]="!contactForm.valid || sending">

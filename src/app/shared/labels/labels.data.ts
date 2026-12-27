@@ -57,6 +57,11 @@ export const labels: { [key: string]: Label } = {
   'contact.message.required': { eng: 'Please enter your message.', cro: 'Molimo unesite svoju poruku.' },
   'contact.message.minlength': { eng: 'Minimum message length is 2 characters.', cro: 'Poruka mora imati najmanje 2 znaka.' },
   'contact.message.maxlength': { eng: 'Maximum message length is 500 characters.', cro: 'Poruka može imati najviše 500 znakova.' },
+  'contact.sent.title': { eng: 'Message sent', cro: 'Poruka je poslana' },
+  'contact.sent.text': {
+    eng: 'Thank you for your message. We will be in touch shortly.',
+    cro: 'Hvala na poruci. Javit ćemo vam se uskoro.'
+  },
   'contact.failed.title': { eng: 'Message not sent', cro: 'Poruka nije poslana' },
   'contact.failed.text': {
     eng: 'Something went wrong and we could not send your message. Please try again, or email us at bakara.is@net.hr.',

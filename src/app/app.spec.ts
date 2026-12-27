@@ -2,12 +2,16 @@ import { Location } from '@angular/common';
 import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
 import { NgZone } from '@angular/core';
 import { ComponentFixture, discardPeriodicTasks, fakeAsync as angularFakeAsync, TestBed, tick } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 
+import * as moment from 'moment/moment';
+
 import { AppComponent } from './app.component';
 import { AppModule } from './app.module';
+import { ContactFormComponent } from './shared/contact-form/contact-form.component';
 import { appRoutes } from './shared/routes/route-definitions';
 import { DialogsService } from './shared/dialogs/dialogs.service';
 import { LanguagesService } from './shared/languages/languages.service';
@@ -189,10 +193,23 @@ describe('Website pages', () => {
     it('sends the message to the PHP script and clears the form', angularFakeAsync(() => {
       const { confirm, request } = send();
       expect(JSON.parse(request.request.body).message).toBe('Is July free?');
-      request.flush({ header: 'Thanks', message: 'Message sent' });
+      request.flush({ header: 'From the server', message: 'OK' });
       render();
-      expect(confirm.calls.mostRecent().args.slice(0, 2)).toEqual(['Thanks', 'Message sent']);
+      expect(confirm.calls.mostRecent().args[0]).toBe('Message sent');
       expect(control('message').value).toBe('');
+      discardPeriodicTasks();
+    }));
+
+    it('sends the booking days exactly as picked', angularFakeAsync(() => {
+      open('/contact-us');
+      const form = fixture.debugElement.query(By.directive(ContactFormComponent)).componentInstance;
+      form.contactForm.patchValue({
+        contactName: 'Ana', email: 'ana@example.com', message: 'Hello', apartment: 'Lavanda',
+        bookingStart: moment([2027, 6, 10]), bookingEnd: moment([2027, 6, 17])
+      });
+      form.save();
+      const body = JSON.parse(TestBed.inject(HttpTestingController).expectOne('./api/contactform.php').request.body);
+      expect([body.bookingStart, body.bookingEnd]).toEqual(['2027-07-10', '2027-07-17']);
       discardPeriodicTasks();
     }));
 
