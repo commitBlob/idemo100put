@@ -1,0 +1,15 @@
+name: Host check
+
+# Does the host's firewall let a GitHub runner read the live site? The verify job in ci.yml needs that.
+on:
+  pull_request:
+    paths: ['.github/workflows/**']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS --max-time 30 https://www.apartmentsdubrovnik-center.com/ | grep -oE 'main\.[0-9a-f]+\.js' | head -n 1 | grep .
