@@ -1,7 +1,7 @@
 name: CI
 
 # Pull requests: check only.
-# master: check -> release (tag + draft notes) -> build with that version -> publish website.zip -> verify.
+# master: check -> release (version bump commit + tag + draft notes) -> build with that version -> publish website.zip -> verify.
 # GitHub has no access to the hosting account. The server fetches published releases itself,
 # see scripts/server-fetch-release.sh.
 on:
@@ -45,29 +45,40 @@ jobs:
     needs: check
     if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
+    # RELEASE_PAT lives in this environment, which is restricted to the master branch (repo settings > Environments).
+    environment: release
     permissions:
       contents: write
+      issues: write
+      pull-requests: write
     outputs:
       version: ${{ steps.released.outputs.version }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
+          # master is protected (PR + code-owner review), so the default GITHUB_TOKEN cannot push the version bump.
+          # RELEASE_PAT must be an admin's token that may bypass branch protection (enforce_admins is off).
+          token: ${{ secrets.RELEASE_PAT }}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
-      # The tag is the only record of the version, so nothing is pushed to protected master.
       - run: >-
           npx --yes
           -p semantic-release@24.2.9
+          -p @semantic-release/exec@6.0.3
+          -p @semantic-release/git@10.0.1
           -p conventional-changelog-conventionalcommits@9.3.1
           semantic-release
         env:
           NODE_OPTIONS: ''
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      # Empty when this commit released nothing. Reading the tag also covers a re-run of this job.
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
+      # The tag is on the version bump commit, whose parent is the commit that started this run.
+      # Empty when nothing was released. Reading the tag also covers a re-run of this job.
       - id: released
-        run: echo "version=$(git tag --points-at HEAD --list 'v*' | head -n 1 | cut -c2-)" >> "$GITHUB_OUTPUT"
+        run: |
+          version=$(git for-each-ref --format='%(parent) %(refname:short)' 'refs/tags/v*' | awk -v sha="$GITHUB_SHA" '$1 == sha { print substr($2, 2) }')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
 
   build:
     needs: release
@@ -79,13 +90,15 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
+          # The tagged commit, so package.json holds the released version.
+          ref: v${{ needs.release.outputs.version }}
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: node scripts/set-version.js "$VERSION" "$GITHUB_SHA"
+      - run: node scripts/stamp-footer.js "$GITHUB_SHA"
       - run: npm run build:prod
       - run: npm install --prefix "$RUNNER_TEMP/walk" playwright-core@1.66.1
       - run: NODE_PATH="$RUNNER_TEMP/walk/node_modules" node scripts/browser-walk.js dist "$VERSION"
