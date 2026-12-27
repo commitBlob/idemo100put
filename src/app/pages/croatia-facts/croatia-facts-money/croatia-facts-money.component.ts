@@ -16,7 +16,7 @@ export class CroatiaFactsMoneyComponent implements OnInit, OnDestroy {
 
   moneyContent: Content;
   langSubscription: Subscription;
-  language: String;
+  language: string;
 
   constructor(private languageService: LanguagesService) {
     this.langSubscription = languageService.subjectSourceAnnounced$.subscribe(

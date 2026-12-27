@@ -15,7 +15,7 @@ export class CroatiaFactsComponent implements OnInit, OnDestroy {
 
   croatiaFactsContent: Content;
   langSubscription: Subscription;
-  language: String;
+  language: string;
 
   constructor(
     private languageService: LanguagesService

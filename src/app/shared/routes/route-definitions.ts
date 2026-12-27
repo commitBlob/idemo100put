@@ -26,7 +26,7 @@ export const appRoutes: Routes = [
   { path: 'du-facts', component: DubrovnikFactsComponent },
   { path: 'location', component: LocationComponent },
   { path: 'surroundings', component: SurroundingsComponent },
-  { path: 'surroundings/:activity', component: ThingsToDoDetailsComponent} ,
+  { path: 'surroundings/:activity', component: ThingsToDoDetailsComponent},
   { path: 'four-oh-four', component: PageNotFoundComponent },
   { path: '**', component: PageNotFoundComponent },
 ];

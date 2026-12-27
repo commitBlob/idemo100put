@@ -13,7 +13,7 @@ import { LanguagesService } from '../../shared/languages/languages.service';
 })
 export class LandingPageComponent implements OnInit, OnDestroy {
   landingPageContent: any;
-  language: String;
+  language: string;
   langSubscription: Subscription;
   apartmentsData = [
     {
@@ -53,7 +53,7 @@ export class LandingPageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.languageService.getLanguage();
-    sessionStorage.setItem('apartmentsData', JSON.stringify(this.apartmentsData))
+    sessionStorage.setItem('apartmentsData', JSON.stringify(this.apartmentsData));
   }
 
   getContent(language): void {
@@ -77,7 +77,7 @@ export class LandingPageComponent implements OnInit, OnDestroy {
         language: 'cro'
       }
     ];
-    this.landingPageContent = languagesContent.find((content) => { return content.language === language});
+    this.landingPageContent = languagesContent.find((content) => content.language === language);
   }
 
   ngOnDestroy(): void {

@@ -20,7 +20,7 @@ export class ApartmentComponent implements OnInit, OnDestroy {
   apartmentName: string;
   private sub: any;
   langSubscription: Subscription;
-  language: String;
+  language: string;
   allApartments: ApartmentDetails[] = apartmentsData;
   apartmentsData: ApartmentDetails;
   nearbyPlaces: NearbyPlaces[];
@@ -66,9 +66,7 @@ export class ApartmentComponent implements OnInit, OnDestroy {
   }
 
   public generateArray(obj) {
-    return Object.keys(obj).map((key) => {
-      return {key: key, value: obj[key]}
-    });
+    return Object.keys(obj).map((key) => ({key, value: obj[key]}));
   }
 
   private closeBlock(event) {

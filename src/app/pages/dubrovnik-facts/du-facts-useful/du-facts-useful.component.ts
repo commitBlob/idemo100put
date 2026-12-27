@@ -16,7 +16,7 @@ export class DuFactsUsefulComponent implements OnInit, OnDestroy {
 
   duFactsUsefulContent: Content[];
   langSubscription: Subscription;
-  language: String;
+  language: string;
 
   constructor(private languageService: LanguagesService) {
     this.langSubscription = languageService.subjectSourceAnnounced$.subscribe(

@@ -16,7 +16,7 @@ export class ContactFormService {
     const headers = new HttpHeaders({
       'Content-Type': 'application/json'
     });
-    return this.http.post('./api/contactform.php', JSON.stringify(newSubmission), {headers: headers});
+    return this.http.post('./api/contactform.php', JSON.stringify(newSubmission), {headers});
   }
 
   /**

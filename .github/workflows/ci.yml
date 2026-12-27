@@ -17,10 +17,6 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  # Angular 12's webpack needs this on Node 17 and later. Remove with the Angular upgrade.
-  NODE_OPTIONS: --openssl-legacy-provider
-
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -33,6 +29,7 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm test
       - run: npm run build:prod
       # The server must accept the real package, so a new kind of file fails here and not after the release.
@@ -71,7 +68,6 @@ jobs:
           -p conventional-changelog-conventionalcommits@9.3.1
           semantic-release
         env:
-          NODE_OPTIONS: ''
           GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
       # The tag is on the version bump commit, whose parent is the commit that started this run.
       # Empty when nothing was released. Reading the tag also covers a re-run of this job.

@@ -101,7 +101,7 @@ describe('Website pages', () => {
 
   // Prices per night in euros: Jan-Mar and Nov-Dec, Apr, May-Jun and Sep-Oct, Jul-Aug
   const prices = {
-    'lavanda': [90, 100, 150, 170],
+    lavanda: [90, 100, 150, 170],
     'old-port': [90, 100, 150, 170],
     'old-town': [80, 100, 135, 150],
     'love-and-hope': [110, 140, 180, 200]

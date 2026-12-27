@@ -15,7 +15,7 @@ export class ContactUsComponent implements OnInit, OnDestroy {
 
   contactUsContent: Content;
   langSubscription: Subscription;
-  language: String;
+  language: string;
 
   constructor(private languageService: LanguagesService,
   ) {

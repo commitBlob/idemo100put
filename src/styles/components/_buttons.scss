@@ -73,7 +73,8 @@
   }
 }
 
-button[class*="disabled"], button[disabled] {
+// Only the site's own buttons: Angular Material's calendar days are buttons too
+.app-button--[disabled] {
   background-color: $gray-darker;
   color: $gray;
   pointer-events: none;

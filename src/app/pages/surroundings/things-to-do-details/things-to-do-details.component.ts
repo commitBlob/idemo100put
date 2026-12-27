@@ -21,7 +21,7 @@ export class ThingsToDoDetailsComponent implements OnInit, OnDestroy {
   attractionContent: ThingsToDo;
   sideTableContent;
   langSubscription: Subscription;
-  language: String;
+  language: string;
   attraction: string;
   bannerImage: string;
 
@@ -64,8 +64,8 @@ export class ThingsToDoDetailsComponent implements OnInit, OnDestroy {
     );
   }
 
-  generateArray(obj): Object {
-    return Object.keys(obj).map((key) => { return {key: key, value: obj[key]}});
+  generateArray(obj): { key: string; value: any }[] {
+    return Object.keys(obj).map((key) => ({key, value: obj[key]}));
   }
 
   navigateBack(): void {

@@ -13,5 +13,5 @@ export interface PricelistModel {
     oct: number;
     nov: number;
     dec: number;
-  }
+  };
 }

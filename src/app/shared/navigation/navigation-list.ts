@@ -43,4 +43,4 @@ export const GlobalNavigation: NavLinks[] = [
     linkPath: 'contact-us',
     linkIcon: 'chat',
   }
-]
+];

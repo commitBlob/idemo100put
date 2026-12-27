@@ -57,7 +57,7 @@ export class GoogleBarChartComponent implements OnInit {
   }
 
   ngOnInit() {
-    google.charts.load('current', {'packages': ['corechart']});
+    google.charts.load('current', {packages: ['corechart']});
     google.charts.setOnLoadCallback(this.drawChart);
   }
 }

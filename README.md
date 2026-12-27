@@ -4,8 +4,8 @@ Website for https://www.apartmentsdubrovnik-center.com, built with Angular and h
 
 ## Development
 
-- Node version is in `.nvmrc`. On Node 17 or later set `NODE_OPTIONS=--openssl-legacy-provider`.
-- `npm ci`, then `npm start` (development server), `npm test` (unit tests), `npm run build:prod` (build into `dist/`).
+- Angular 13. The Node version is in `.nvmrc`.
+- `npm ci`, then `npm start` (development server), `npm test` (unit tests), `npm run lint`, `npm run build:prod` (build into `dist/`).
 
 ## Releasing
 
