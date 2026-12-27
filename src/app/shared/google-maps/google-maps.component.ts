@@ -1,5 +1,5 @@
 // Core
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 
 // Models
 import { Markers } from './markers/markers.interface';
@@ -10,7 +10,7 @@ declare var google: any;
   selector: 'app-maps',
   templateUrl: './google-maps.component.html',
 })
-export class GoogleMapsComponent implements OnInit {
+export class GoogleMapsComponent implements OnInit, OnDestroy {
 
   private map: any;
   markers: Markers[] = [
@@ -52,7 +52,26 @@ export class GoogleMapsComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.initMap();
+    if (this.mapsReady()) {
+      this.initMap();
+    } else {
+      // The Google script loads on its own; the window's load event fires after it
+      window.addEventListener('load', this.initWhenLoaded);
+    }
+  }
+
+  ngOnDestroy(): void {
+    window.removeEventListener('load', this.initWhenLoaded);
+  }
+
+  private initWhenLoaded = () => {
+    if (this.mapsReady()) {
+      this.initMap();
+    }
+  }
+
+  private mapsReady(): boolean {
+    return !!((window as any).google && (window as any).google.maps);
   }
 
   initMap(): void {
