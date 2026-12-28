@@ -9,4 +9,10 @@ Material. Run `ng update` from a scratch install of the target CLI with `NG_DISA
 - 12 to 13: moved TSLint to ESLint first. Material 13 turned calendar cells into buttons, so a global
   disabled-button style broke the date picker. `.browserslistrc` became necessary.
 - 13 to 14: no manual code changes. The `@nrwl/cli` override went. `core-js` removed with the new browser floor.
-- 15 next: Material components are rebuilt (MDC). Expect visual differences; keep screenshot baselines.
+- 14 to 15: Sass no longer resolves `~`; use a relative path or a package name. `ng update @angular/material` only
+  switches to the `legacy-*` components; then run `ng generate @angular/material:mdc-migration`. MDC form fields need
+  `<mat-label>` for a floating label. The theme includes one mixin per component in use: add one when using another.
+  The form overrides in `src/styles/mainStyle.scss` name internal `mdc-*` classes, so look at the contact form first
+  after any Material upgrade.
+- 16 next (check by lookup): `rxjs-compat` and the old RxJS style are still here; Material 17 drops the `legacy-*`
+  components, which this site no longer uses.

@@ -2,7 +2,7 @@
 
 ## 2026-12-27: Angular 13 to 14
 
-Architecture page: `docs/architecture/angular-14.html`.
+Architecture page at the time: `angular-14.html` (since replaced).
 
 - Node 16.20.2 for the app (build byte-identical to Node 22 on Angular 13).
 - `ng update` core, CLI and Material 14; browser floor raised; `core-js` removed (scripts and styles 68 kB smaller).

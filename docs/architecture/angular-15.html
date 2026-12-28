@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Apartments site: Angular 15 architecture</title>
+<meta name="claude:search" content="Before and after picture of a small website's upgrade from Angular 14 to 15: versions, component library, styles, sizes and the build and release flow. A one-page technical reference.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#fbfaf8;--fg:#1d2026;--mut:#5d6470;--line:#d9d5ce;--card:#fff;--acc:#2d5f8a}
+@media (prefers-color-scheme:dark){:root{--bg:#15171b;--fg:#e8e6e1;--mut:#9aa1ac;--line:#353942;--card:#1d2026;--acc:#86b8e0}}
+body{margin:0;padding:24px 16px 48px;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:auto} h1{font-size:1.6rem;margin:0 0 4px} h2{font-size:1.15rem;margin:32px 0 10px} p{color:var(--mut);margin:0 0 8px}
+.scroll{overflow-x:auto} table{border-collapse:collapse;width:100%;min-width:520px} th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+.flow{list-style:none;padding:0;margin:0} .flow li{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:6px;padding:10px 12px}
+.flow li+li{margin-top:22px;position:relative} .flow li+li::before{content:"↓";position:absolute;top:-23px;left:14px;color:var(--mut)} .flow span{display:block;color:var(--mut)}
+</style>
+</head>
+<body><main>
+<h1>Angular 15 architecture</h1>
+<p>Apartments Dubrovnik Center website, 28 December 2026.</p>
+<h2>Before and after</h2>
+<div class="scroll"><table><thead><tr><th></th><th>Angular 14</th><th>Angular 15</th></tr></thead><tbody>
+<tr><th scope="row">Angular, CDK, Material</th><td>14.x</td><td>15.2</td></tr>
+<tr><th scope="row">TypeScript</th><td>4.6</td><td>4.9</td></tr>
+<tr><th scope="row">Node that builds the app</th><td>16.20.2</td><td>18.20.8</td></tr>
+<tr><th scope="row">Material components</th><td>original</td><td>rebuilt on Material Design Components (MDC)</td></tr>
+<tr><th scope="row">Theme</th><td>every component</td><td>only the components in use</td></tr>
+<tr><th scope="row">Stylesheet</th><td>110 kB</td><td>89 kB</td></tr>
+<tr><th scope="row">Main script</th><td>1,277 kB</td><td>1,350 kB</td></tr>
+<tr><th scope="row">Finding spec files</th><td>listed in test.ts</td><td>by the Karma builder</td></tr>
+<tr><th scope="row">Release flow</th><td>server pulls GitHub release</td><td>unchanged</td></tr>
+</tbody></table></div>
+<h2>From change to live site</h2>
+<ol class="flow"><li><b>Pull request</b><span>CI on Node 18: lint, wiki check, tests, build. Browser walk and release-script test on Node 22.</span></li><li><b>Merge to master</b><span>semantic-release (Node 22) tags a version for features, fixes and upgrades.</span></li><li><b>Build and publish</b><span>Node 18 builds website.zip and attaches it to the GitHub release.</span></li><li><b>Hosting server</b><span>Checks every five minutes, accepts only website files, installs index.html last.</span></li><li><b>Verify</b><span>CI waits until the live page names the new script file.</span></li></ol>
+<h2>At run time</h2>
+<ol class="flow"><li><b>Visitor's browser</b><span>Angular app; page texts and prices are inside the build.</span></li><li><b>Google</b><span>Maps, Charts and fonts load from Google.</span></li><li><b>api/contactform.php</b><span>The one server call: sends the enquiry e-mail. Kept outside the repository.</span></li></ol>
+<h2>Why it matters</h2>
+<p>The structure of the app did not change. The visible risk was the component rebuild: style overrides in mainStyle.scss keep the contact form looking as before. Those overrides name internal Material classes, so check the form first at the next upgrade. Node 18 is past its security support too.</p>
+</main></body></html>
