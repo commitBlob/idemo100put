@@ -248,15 +248,31 @@ describe('Website pages', () => {
       await pass(500);
     }));
 
-    it('moves through the Dubrovnik facts by swiping', closingPages(async () => {
+    it('swipes through the photos like a carousel, round both ends', closingPages(async () => {
+      await open('/apartments/lavanda');
+      const image = '.gallery_active_image img';
+      const photo = () => document.querySelector(image).getAttribute('src').split('/').pop();
+      await click('.image_container', 0);
+      await swipe(image, -120);
+      expect(photo(), 'back from the first photo is the last one').toBe('10.jpg');
+      await swipe(image, 120);
+      expect(photo(), 'on from the last photo is the first one').toBe('1.jpg');
+      TestBed.inject(MatDialog).closeAll();
+      await pass(500);
+    }));
+
+    it('swipes through the Dubrovnik facts like a carousel, round both ends', closingPages(async () => {
       const random = vi.spyOn(Math, 'random').mockReturnValue(0); // start from the first fact
       await open('/du-facts');
-      const heading = () => page().querySelector('.quote_header h3').textContent;
-      const first = heading();
+      const dots = () => Array.from(page().querySelectorAll('.interesting_facts_container .dot'));
+      const shown = () => dots().findIndex(dot => dot.classList.contains('active'));
+      expect(shown()).toBe(0);
       await swipe('.active_quote_container', -120);
-      expect(heading()).not.toBe(first);
+      expect(shown(), 'back from the first fact is the last one').toBe(dots().length - 1);
       await swipe('.active_quote_container', 120);
-      expect(heading()).toBe(first);
+      expect(shown(), 'on from the last fact is the first one').toBe(0);
+      await swipe('.active_quote_container', 120);
+      expect(shown()).toBe(1);
       random.mockRestore();
     }));
 

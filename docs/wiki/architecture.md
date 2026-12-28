@@ -24,5 +24,6 @@ files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/a
 - Dates are native `Date` with `date-fns` (`moment` is gone). `src/app/shared/date-adapter.ts` sets how typed dates
   are read (day first) and shown.
 - Swiping photos and facts is `shared/swipe/swipe.directive.ts` (touch and pen only; up and down still scrolls).
-  Right goes forward, left goes back. HammerJS is gone: it was imported without `HammerModule`, so swiping did nothing.
+  Right shows the next item, left the previous,
+  round both ends (the owner's choice). HammerJS is gone: it was imported without `HammerModule`, so swiping did nothing.
 - No `@angular/animations`: Material animates with CSS. Tests switch that off with `MATERIAL_ANIMATIONS`.
