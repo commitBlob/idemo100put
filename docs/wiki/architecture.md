@@ -3,7 +3,7 @@ files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/a
 ---
 # Architecture
 
-- Angular 21 single-page app on Zone.js (`provideZoneChangeDetection` in `main.ts`), NgModules (no standalone components), no lazy loading, Angular Material 20 (MDC).
+- Angular 22 single-page app on Zone.js (`provideZoneChangeDetection` in `main.ts`), NgModules (no standalone components), no lazy loading, Angular Material 22 (MDC). Components use `ChangeDetectionStrategy.Eager`; HTTP uses `fetch`.
 - Built by the `application` builder (esbuild). Unit tests are a separate, unoptimised build, so they do not exercise
   the production build. CI's browser walk does.
 - Templates use `@if` and `@for`. A loop over a list built on every check (`generateArray`) must track a key,

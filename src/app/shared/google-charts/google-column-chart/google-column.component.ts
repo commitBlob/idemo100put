@@ -1,5 +1,5 @@
 // Core
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 // App specific
 import { LocalisedChartDirective } from '../localised-chart';
@@ -9,6 +9,7 @@ declare const google: any;
 @Component({
   selector: 'app-column-chart',
   templateUrl: './google-column.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GoogleColumnComponent extends LocalisedChartDirective {

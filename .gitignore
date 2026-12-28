@@ -40,10 +40,6 @@ npm-debug.log
 testem.log
 /typings
 
-# e2e
-/e2e/*.js
-/e2e/*.map
-
 #System Files
 .DS_Store
 Thumbs.db
@@ -51,3 +47,7 @@ Thumbs.db
 # Screenshots Vitest saves when a browser test fails
 /.vitest-attachments
 __screenshots__/
+
+# Playwright
+/test-results
+/playwright-report

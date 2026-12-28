@@ -41,4 +41,11 @@ Material. Run `ng update` from a scratch install of the target CLI with `NG_DISA
   a selector and with similar templates warn about colliding IDs (NG0912). `@angular/animations` removed. Karma
   replaced by Vitest, which needs `@angular/build` builders, `zone.js` as the polyfill entry, no `typeRoots`, and
   tests without `fakeAsync`.
-- 22 next (check by lookup): TypeScript 6; `baseUrl` is deprecated.
+- 21 to 22: TypeScript 6.0, angular-eslint 22. Before the update, on 21: lint moved to flat config (`eslint.config.js`,
+  ESLint 10; angular-eslint 22 reads nothing else) and Playwright end-to-end tests replaced Protractor (22 removes its
+  builder). **Unset `NODE_PATH` or any global Prettier for `ng update`**, or it reformats every file it touches. The
+  migrations add `withXhr()`, `strictTemplates: false` and two suppressed diagnostics: all removed (HTTP now uses
+  `fetch`). TypeScript 6 is strict by default, so `tsconfig.json` says `"strict": false`, and `baseUrl` went.
+  angular-eslint dropped `no-conflicting-lifecycle`. Dev mode now warns NG0956 where a loop over a rebuilt list
+  tracks by identity.
+- 23 next (check by lookup): Node 22 support ends in April 2027; `platformBrowserDynamic` is deprecated.

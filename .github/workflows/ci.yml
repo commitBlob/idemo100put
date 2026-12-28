@@ -40,6 +40,16 @@ jobs:
           # Vitest drives the Chrome already on the runner instead of downloading its own.
           CHROME_BIN: /usr/bin/google-chrome
       - run: npm run build:prod
+      # Clicks, swipes and the enquiry form, on the build that ships. Google and fonts are stubbed out.
+      - run: npx playwright test
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: e2e-screenshots
+          path: test-results
+          if-no-files-found: ignore
       # The server must accept the real package, so a new kind of file fails here and not after the release.
       - run: cd dist && zip -qr ../website.zip .
       - run: bash scripts/server-fetch-release.test.sh website.zip

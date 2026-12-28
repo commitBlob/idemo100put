@@ -1,5 +1,5 @@
 // Core
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 
 // App specific
@@ -8,6 +8,7 @@ import { LanguagesService } from '../../shared/languages/languages.service';
 @Component({
   selector: 'app-404',
   templateUrl: './page-not-found.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PageNotFoundComponent implements OnInit {

@@ -1,5 +1,5 @@
 // Core
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 // Models
 import { Markers } from './markers/markers.interface';
@@ -9,6 +9,7 @@ declare var google: any;
 @Component({
   selector: 'app-maps',
   templateUrl: './google-maps.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class GoogleMapsComponent implements OnInit, OnDestroy {

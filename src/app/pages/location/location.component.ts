@@ -1,5 +1,5 @@
 // Core
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 // App specific
@@ -11,6 +11,7 @@ import { LocationData } from './location-data/location-data.interface';
 
 @Component({
   templateUrl: './location.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class LocationComponent implements OnInit, OnDestroy {

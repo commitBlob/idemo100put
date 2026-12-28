@@ -1,9 +1,10 @@
 ---
-files: [angular.json, src/app/app.spec.ts, src/styles/buttons.spec.ts, scripts/server-fetch-release.test.sh]
+files: [angular.json, src/app/app.spec.ts, src/styles/buttons.spec.ts, scripts/server-fetch-release.test.sh, playwright.config.js, e2e/fixtures.js]
 ---
 # Testing
 
-`npm run lint`, `npm test` (65 tests), `npm run build:prod`, then CI's browser walk and release-script test.
+`npm run lint`, `npm test` (65 tests), `npm run build:prod`, then CI's end-to-end tests, browser walk and
+release-script test.
 
 Unit tests run with Vitest (`@angular/build:unit-test`) in headless Chromium. `CHROME_BIN` points it at an installed
 Chrome; without it, run `npx playwright install chromium` once. A failed test saves screenshots, which git ignores.
@@ -12,12 +13,17 @@ Do not use `fakeAsync`: Vitest loads Angular's packages with native `async`/`awa
 navigation never finishes and pages stay empty. `app.spec.ts` uses Vitest's fake clock instead, and `closingPages`
 fails a test whose page leaves a timer running.
 
+End-to-end tests (`e2e/`, `npm run e2e`) drive the production build in Chrome: every page, the menu, both languages,
+the gallery with real touch swipes, and the enquiry form down to the request it sends. `e2e/fixtures.js` stubs Google
+Maps and Charts, blocks everything else outside the machine, and fails a test on any script error. So they say nothing
+about real maps and charts.
+
 `npm run build:prod` ends with `scripts/check-workflow-patterns.js`: the script names the workflows look for must
 match what was built. The host check still looked for `main.HASH.js` a whole upgrade after the build stopped writing it.
 
-The browser walk is the only repository gate that runs the production build. Unit tests are compiled differently and
-stayed green on Angular 20 while every page of the built site was broken. The walk also hovers the booking date
-picker and swipes the photos with real touches: unit tests cannot do either.
+The browser walk runs the production build with the real Google scripts, and again after the release build. Unit
+tests are compiled differently and stayed green on Angular 20 while every page of the built site was broken. The walk
+also hovers the booking date picker and swipes the photos with real touches: unit tests cannot do either.
 
 ## Extra gates for an upgrade (not kept in the repository)
 

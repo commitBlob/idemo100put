@@ -4,7 +4,7 @@
 |---|---|
 | Generated | 2026-12-27 |
 | Model | Claude (see the pull request session) |
-| Test suite | 65 unit tests (Vitest) and a release-script test |
+| Test suite | 65 unit tests (Vitest), 21 end-to-end tests (Playwright) and a release-script test |
 | Confidence ceiling | **High** (tests cover prices, form sending, pages and releases; much else rests on code alone) |
 
 ## Contents

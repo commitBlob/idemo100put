@@ -1,5 +1,5 @@
 // Core
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 // Models
 import { PricelistModel } from './pricelist.interface';
@@ -7,6 +7,7 @@ import { PricelistModel } from './pricelist.interface';
 @Component({
   selector: 'app-pricelist',
   templateUrl: './pricelist.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class PricelistComponent implements OnInit {

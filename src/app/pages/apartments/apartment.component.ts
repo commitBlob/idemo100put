@@ -1,5 +1,5 @@
 // Core
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 
@@ -15,6 +15,7 @@ import { nearbyPlacesData } from './apartment-details/nearby-places.data';
 
 @Component({
   templateUrl: './apartment.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ApartmentComponent implements OnInit, OnDestroy {
@@ -70,7 +71,7 @@ export class ApartmentComponent implements OnInit, OnDestroy {
     return Object.keys(obj).map((key) => ({key, value: obj[key]}));
   }
 
-  private closeBlock(event) {
+  closeBlock(event) {
     event.target.parentElement.classList.add('hide');
   }
 

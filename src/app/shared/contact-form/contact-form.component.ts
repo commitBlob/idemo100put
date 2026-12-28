@@ -1,5 +1,5 @@
 // Core
-import { Component, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, FormGroupDirective, Validators, ValidatorFn } from '@angular/forms';
 import { debounceTime } from 'rxjs/operators';
 
@@ -26,6 +26,7 @@ const stayOfAtLeastOneNight: ValidatorFn = group => {
 @Component({
   selector: 'app-contact-form',
   templateUrl: './contact-form.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class ContactFormComponent implements OnInit {
