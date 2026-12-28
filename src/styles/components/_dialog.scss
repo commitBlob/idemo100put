@@ -6,7 +6,9 @@
   }
 }
 
-button {
+// Only the site's own buttons and those of its dialogs: Angular Material builds the date picker from buttons too.
+.app-button--,
+.mat-mdc-dialog-container button {
   &:hover {
     background-color: $brand-secondary !important;
     color: $brand-primary-darker !important;
