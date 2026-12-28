@@ -137,3 +137,7 @@ Both reported by the owner; neither came from the upgrades.
   `@angular-devkit/build-angular` would leave 32 (measured on a copy of the lockfile, not done).
 - Not verified: real phones, older browsers; maps and charts (Google hosts blocked where the work was done).
 - Business rules: no rule affected.
+- Before merging, the built Angular 20 and 21 sites were compared on what screenshots had not touched: article pages,
+  live language change, gallery arrows and dots, menu, back buttons. No difference apart from the randomly chosen
+  fact. Those clicks are now unit tests (62 in all), each seen to fail with its feature broken.
+- Found in that comparison, older than this upgrade: swiping does not work (see [architecture](architecture.md)).

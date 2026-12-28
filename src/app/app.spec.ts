@@ -3,6 +3,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { NgZone } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MATERIAL_ANIMATIONS } from '@angular/material/core';
+import { MatDialog } from '@angular/material/dialog';
 import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
@@ -172,6 +173,73 @@ describe('Website pages', () => {
     await open('/welcome', 'cro');
     expect(fixture.nativeElement.querySelector('.navigation').textContent).toContain('Početna');
   }));
+
+  describe('clicks', () => {
+    async function click(selector: string, index = 0): Promise<void> {
+      (document.querySelectorAll(selector)[index] as HTMLElement).click();
+      await render();
+      TestBed.tick(); // dialogs live outside the fixture
+    }
+
+    const path = () => TestBed.inject(Location).path();
+
+    it('moves through the photos with the arrows and dots', closingPages(async () => {
+      await open('/apartments/lavanda');
+      const photo = () => document.querySelector('.gallery_active_image img').getAttribute('src').split('/').pop();
+      await click('.image_container', 1);
+      expect(photo()).toBe('2.jpg');
+      await click('.gallery_chevron_right');
+      expect(photo()).toBe('3.jpg');
+      await click('.gallery_chevron_left');
+      await click('.gallery_chevron_left');
+      expect(photo()).toBe('1.jpg');
+      await click('.gallery_chevron_left');
+      expect(photo()).toBe('10.jpg');
+      await click('.gallery_chevron_right');
+      expect(photo()).toBe('1.jpg');
+      await click('.dot', 5);
+      expect(photo()).toBe('6.jpg');
+      TestBed.inject(MatDialog).closeAll();
+      await pass(500);
+    }));
+
+    it('closes the note on an apartment page', closingPages(async () => {
+      await open('/apartments/love-and-hope');
+      const note = page().querySelector('.warning_block');
+      expect(getComputedStyle(note).animationName).toBe('none');
+      await click('.dismiss_icon');
+      expect(getComputedStyle(note).animationName).toBe('hide'); // fades the note out
+    }));
+
+    it('goes from an apartment to the contact page', closingPages(async () => {
+      await open('/apartments/lavanda');
+      await click('.contact_us');
+      expect(path()).toBe('/contact-us');
+    }));
+
+    it('goes from an article back to the cards', closingPages(async () => {
+      await open('/surroundings/lokrum');
+      await click('.article_container button.app-button--');
+      expect(path()).toBe('/surroundings');
+    }));
+
+    it('opens a page from the menu and closes the menu', closingPages(async () => {
+      await open('/welcome');
+      await click('.hamburger');
+      expect(fixture.nativeElement.classList).toContain('menu_open');
+      await click('.navigation_elements', 5);
+      expect(path()).toBe('/contact-us');
+      expect(fixture.nativeElement.classList).not.toContain('menu_open');
+    }));
+
+    it('changes the language with the flags, without reloading', closingPages(async () => {
+      await open('/welcome');
+      await click('app-lang img[alt="cro"]');
+      expect(page().textContent).toContain('Dobro nam došli!');
+      await click('app-lang img[alt="eng"]');
+      expect(page().textContent).toContain('Welcome!');
+    }));
+  });
 
   describe('contact form', () => {
     function control(name: string): HTMLInputElement {

@@ -3,7 +3,7 @@ files: [angular.json, src/app/app.spec.ts, src/styles/buttons.spec.ts, scripts/s
 ---
 # Testing
 
-`npm run lint`, `npm test` (56 tests), `npm run build:prod`, then CI's browser walk and release-script test.
+`npm run lint`, `npm test` (62 tests), `npm run build:prod`, then CI's browser walk and release-script test.
 
 Unit tests run with Vitest (`@angular/build:unit-test`) in headless Chromium. `CHROME_BIN` points it at an installed
 Chrome; without it, run `npx playwright install chromium` once. A failed test saves screenshots, which git ignores.

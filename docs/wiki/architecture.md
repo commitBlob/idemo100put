@@ -23,4 +23,7 @@ files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/a
 - The services return `of(throwError(...))` on an HTTP error, so subscribers receive an Observable as data (old bug).
 - Dates are native `Date` with `date-fns` (`moment` is gone). `src/app/shared/date-adapter.ts` sets how typed dates
   are read (day first) and shown.
+- **Swiping photos and facts does not work.** The templates listen for `swipeleft`/`swiperight` and `hammerjs` is
+  imported, but `HammerModule` is not, so Angular never attaches it (checked on the Angular 20 and 21 builds).
+  Arrows and dots work.
 - No `@angular/animations`: Material animates with CSS. Tests switch that off with `MATERIAL_ANIMATIONS`.
