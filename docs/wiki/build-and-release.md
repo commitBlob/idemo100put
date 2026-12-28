@@ -3,9 +3,9 @@ files: [.nvmrc, .browserslistrc, .github/workflows/ci.yml, .releaserc.json, scri
 ---
 # Build and release
 
-- `.nvmrc` (Node 18) builds, lints and tests the app. Node 18 no longer receives security fixes either; Angular 17
-  needs it at 18.13 or later, and Angular 18 allows 22.
-- `semantic-release` and `playwright-core` need Node 20 or later, so CI switches to Node 22 for those steps only.
+- `.nvmrc` (Node 22) builds, lints and tests the app. The built site was byte-identical on Node 18.20.8 and 22.24.0.
+- `semantic-release` and `playwright-core` need Node 20 or later. CI pins their Node (`TOOLS_NODE_VERSION`) apart from
+  `.nvmrc`, so the two can move separately.
 - Browsers: see `.browserslistrc` (releases from about 2021). Zone.js is the only polyfill.
 - Merging to `master` publishes the live site: `feat`, `fix`, `perf`, `chore(upgrade)` and `chore(deps)` release.
 - The server pulls releases itself; details and roll-back are in the root README.
