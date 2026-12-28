@@ -2,7 +2,7 @@
 
 ## 2026-12-27: Angular 13 to 14
 
-Architecture page: `docs/architecture/angular-14.html`.
+Architecture page at the time: `angular-14.html` (since replaced).
 
 - Node 16.20.2 for the app (build byte-identical to Node 22 on Angular 13).
 - `ng update` core, CLI and Material 14; browser floor raised; `core-js` removed (scripts and styles 68 kB smaller).
@@ -10,3 +10,19 @@ Architecture page: `docs/architecture/angular-14.html`.
   page text, addresses, form posts and console messages identical; mutation score 29.07% before and after.
 - Not verified: real old phones; maps and charts (Google hosts were blocked where the work was done).
 - Known gaps: `du-facts` error without charts; no privacy notice; see the business rules' open questions.
+
+## 2026-12-28: Angular 14 to 15
+
+Architecture page: `docs/architecture/angular-15.html`.
+
+- Node 18.20.8 (build byte-identical to Node 16 on Angular 14). TypeScript 4.9.
+- Material 15 with the new (MDC) components; theme limited to the components in use (stylesheet 110 kB to 89 kB,
+  main script 1,277 kB to 1,350 kB). Unused tabs, checkbox and tooltip modules removed.
+- One source fix: Sass `~` imports are no longer resolved.
+- Verified: lint, 47 tests, production build, clean `npm ci`, release-script test; page addresses and form posts
+  identical; mutation score 29.07% before, 29.11% after, no mutant newly surviving.
+- Screens against Angular 14: the core step alone was identical (worst 0.009%). After Material, 62 of 70 within 0.5%;
+  8 contact form states differ by 0.6% to 4.4% (text 1-2 px, dropdown position, focused button shade), accepted by
+  the owner.
+- Not verified: real phones; maps and charts (Google hosts were blocked where the work was done), so the browser
+  walk reported chart errors on Angular 14 and 15 alike.

@@ -1,7 +1,7 @@
 /**
  * Stamp a release version into package.json and package-lock.json, called by semantic-release (see .releaserc.json).
  * Text replace on the version lines instead of JSON.stringify / `npm version`, so nothing else in either file changes.
- * The v2 lockfile (npm 8, Node 16) holds the root version twice: at the top and under packages[""].
+ * The lockfile (version 2 or 3) holds the root version twice: at the top and under packages[""].
  * Usage: node scripts/set-version.js <semver>
  */
 const fs = require('fs');

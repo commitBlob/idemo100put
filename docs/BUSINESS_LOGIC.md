@@ -429,4 +429,4 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 | REL-BR-005 | `scripts/server-fetch-release.sh`, `scripts/server-fetch-release.test.sh` | roll-back test |
 | REL-BR-006 | `scripts/server-fetch-release.sh` | rejection handling |
 
-<!-- baseline: 252712f -->
+<!-- baseline: 2d0b642 -->
