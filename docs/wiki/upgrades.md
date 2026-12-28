@@ -16,6 +16,8 @@ Material. Run `ng update` from a scratch install of the target CLI with `NG_DISA
   after any Material upgrade.
 - 15 to 16: no source changes; Zone.js 0.13. angular-eslint 16 removed the `ng-cli-compat` presets, now copied into
   `tools/eslint/`. Screens unchanged; Material's stylesheet shrank.
-- 17 next (check by lookup): it needs Node 18.13 or later. The copied lint presets use rules that newer
-  `typescript-eslint` majors remove, so expect to move them to their replacements. `rxjs-compat` and the old RxJS
-  style are still here.
+- 16 to 17: TypeScript 5.4, Zone.js 0.14, angular-eslint 17 with `typescript-eslint` 7 (lint rules unchanged).
+  Only source edit: the spec dropped the deprecated `RouterTestingModule`. Angular 17 removes the styles of destroyed
+  components, so screenshots must also reach pages by navigating inside the app, not only by loading each address.
+- 18 next (check by lookup): it allows Node 22. The copied lint presets use rules that `typescript-eslint` 8 removes,
+  so expect to move them to their replacements. `rxjs-compat` and the old RxJS style are still here.
