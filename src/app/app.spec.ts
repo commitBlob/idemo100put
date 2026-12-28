@@ -1,5 +1,5 @@
 import { Location } from '@angular/common';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { NgZone } from '@angular/core';
 import { ComponentFixture, discardPeriodicTasks, fakeAsync as angularFakeAsync, TestBed, tick } from '@angular/core/testing';
 import { By } from '@angular/platform-browser';
@@ -29,7 +29,8 @@ describe('Website pages', () => {
     (window as any).google = fakeGoogle(drawnTitles);
 
     TestBed.configureTestingModule({
-      imports: [AppModule, HttpClientTestingModule, NoopAnimationsModule]
+      imports: [AppModule, NoopAnimationsModule],
+      providers: [provideHttpClientTesting()]
     });
     fixture = TestBed.createComponent(AppComponent);
     router = TestBed.inject(Router);
