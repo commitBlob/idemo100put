@@ -1,11 +1,13 @@
 ---
-files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/app/shared/languages/languages.service.ts, src/app/shared/labels/labels.data.ts, src/index.html, src/polyfills.ts]
+files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/app/shared/languages/languages.service.ts, src/app/shared/labels/labels.data.ts, src/index.html, src/main.ts]
 ---
 # Architecture
 
-- Angular 20 single-page app, NgModules (no standalone components), no lazy loading, Angular Material 20 (MDC).
-- Built by the `application` builder (esbuild); tests still go through Karma and webpack, so they do not exercise
+- Angular 21 single-page app on Zone.js (`provideZoneChangeDetection` in `main.ts`), NgModules (no standalone components), no lazy loading, Angular Material 20 (MDC).
+- Built by the `application` builder (esbuild). Unit tests are a separate, unoptimised build, so they do not exercise
   the production build. CI's browser walk does.
+- Templates use `@if` and `@for`. A loop over a list built on every check (`generateArray`) must track a key,
+  not the object, or its elements are rebuilt each time.
 - Content is in TypeScript files; there is no content server. Services that call `./api/...` for content are left over
   and unused or failing (About Us page).
 - The only server call that works is `POST ./api/contactform.php`. That script is not in the repository.
@@ -21,4 +23,4 @@ files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/a
 - The services return `of(throwError(...))` on an HTTP error, so subscribers receive an Observable as data (old bug).
 - Dates are native `Date` with `date-fns` (`moment` is gone). `src/app/shared/date-adapter.ts` sets how typed dates
   are read (day first) and shown.
-- `BrowserAnimationsModule` is deprecated since Angular 20.2 and still imported.
+- No `@angular/animations`: Material animates with CSS. Tests switch that off with `MATERIAL_ANIMATIONS`.

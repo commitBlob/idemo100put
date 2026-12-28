@@ -35,5 +35,10 @@ Material. Run `ng update` from a scratch install of the target CLI with `NG_DISA
   imports; deleting `prerendered-routes.json` (the server rejects `.json`); new script names in CI's live check.
   Read the build's "Ignoring this import" warnings, and walk the built site. `moment` was replaced by `date-fns` in
   the same pull request (the builder also leaves out `moment`'s locales).
-- 21 next (check by lookup): control flow (`*ngIf`, `*ngFor`) migration may be needed for lint; animations modules
-  and HammerJS are deprecated; Karma's days are numbered.
+- 20 to 21: TypeScript 5.9, angular-eslint 21, Zone.js kept at 0.15. The core migration converts every template to
+  `@if`/`@for` and writes `track item`: **give loops over freshly built lists a stable key**, or dev mode fails with
+  NG0100. TestBed is zoneless unless the builder or the test setup provides Zone change detection. Components without
+  a selector and with similar templates warn about colliding IDs (NG0912). `@angular/animations` removed. Karma
+  replaced by Vitest, which needs `@angular/build` builders, `zone.js` as the polyfill entry, no `typeRoots`, and
+  tests without `fakeAsync`.
+- 22 next (check by lookup): HammerJS is gone; TypeScript 6; `baseUrl` is deprecated.
