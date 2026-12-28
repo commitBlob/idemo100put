@@ -203,6 +203,63 @@ describe('Website pages', () => {
       await pass(500);
     }));
 
+    // A finger (or a mouse, or a pen) going down on an element and coming up elsewhere
+    async function swipe(selector: string, across: number, down = 0, pointerType = 'touch'): Promise<void> {
+      const element = document.querySelector(selector);
+      const send = (type: string, x: number, y: number) => element.dispatchEvent(
+        new PointerEvent(type, { bubbles: true, isPrimary: true, pointerId: 1, pointerType, clientX: x, clientY: y }));
+      send('pointerdown', 200, 200);
+      send('pointerup', 200 + across, 200 + down);
+      await render();
+      TestBed.tick();
+    }
+
+    it('moves through the photos by swiping', closingPages(async () => {
+      await open('/apartments/lavanda');
+      const image = '.gallery_active_image img';
+      const photo = () => document.querySelector(image).getAttribute('src').split('/').pop();
+      await click('.image_container', 1);
+      await swipe(image, 120);
+      expect(photo(), 'swipe right shows the next photo').toBe('3.jpg');
+      await swipe(image, -120);
+      expect(photo(), 'swipe left shows the previous photo').toBe('2.jpg');
+      await swipe('.gallery_chevron_right', 120);
+      expect(photo(), 'a swipe may start on an arrow').toBe('3.jpg');
+      await swipe('.gallery_chevron_left', -120);
+      expect(getComputedStyle(document.querySelector('.gallery_active_image')).touchAction,
+        'up and down still scrolls, pinching still zooms').toBe('pan-y pinch-zoom');
+      await swipe(image, -20);
+      expect(photo(), 'a tap that slips is not a swipe').toBe('2.jpg');
+      await swipe(image, -60, -200);
+      expect(photo(), 'scrolling up or down is not a swipe').toBe('2.jpg');
+      await swipe(image, -120, 0, 'mouse');
+      expect(photo(), 'dragging with a mouse is not a swipe').toBe('2.jpg');
+
+      const element = document.querySelector(image);
+      const finger = (type: string, id: number, x: number) => element.dispatchEvent(
+        new PointerEvent(type, { bubbles: true, isPrimary: id === 1, pointerId: id, pointerType: 'touch', clientX: x }));
+      finger('pointerdown', 1, 200);
+      finger('pointerdown', 2, 260);
+      finger('pointerup', 1, 60);
+      TestBed.tick();
+      expect(photo(), 'two fingers zoom, they do not swipe').toBe('2.jpg');
+
+      TestBed.inject(MatDialog).closeAll();
+      await pass(500);
+    }));
+
+    it('moves through the Dubrovnik facts by swiping', closingPages(async () => {
+      const random = vi.spyOn(Math, 'random').mockReturnValue(0); // start from the first fact
+      await open('/du-facts');
+      const heading = () => page().querySelector('.quote_header h3').textContent;
+      const first = heading();
+      await swipe('.active_quote_container', -120);
+      expect(heading()).not.toBe(first);
+      await swipe('.active_quote_container', 120);
+      expect(heading()).toBe(first);
+      random.mockRestore();
+    }));
+
     it('closes the note on an apartment page', closingPages(async () => {
       await open('/apartments/love-and-hope');
       const note = page().querySelector('.warning_block');

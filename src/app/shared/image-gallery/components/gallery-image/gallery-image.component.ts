@@ -53,15 +53,4 @@ export class GalleryImageComponent implements OnInit {
       this.activeImageIndex = imageIndex;
     }
   }
-
-  swipe(event): void {
-    switch (event) {
-      case 'swiperight':
-        this.next();
-        break;
-      case 'swipeleft':
-        this.previous();
-        break;
-    }
-  }
 }

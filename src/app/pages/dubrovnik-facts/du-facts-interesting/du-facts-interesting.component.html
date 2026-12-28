@@ -1,7 +1,7 @@
 <h3>{{'interesting.title' | label}}</h3>
 @if (duFactsInterestingContent) {
   <div class="interesting_facts_container">
-    <div class="active_quote_container" (swipeleft)="swipe($event.type)" (swiperight)="swipe($event.type)">
+    <div class="active_quote_container" appSwipe (swipeRight)="next()" (swipeLeft)="previous()">
       <div class="quote_header">
         <h3>{{duFactsInterestingContent[activeFactIndex].header}}</h3>
       </div>

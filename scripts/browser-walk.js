@@ -1,6 +1,6 @@
 /**
- * Open the main pages in a real browser and fail on script errors. Also hover the booking date picker.
- * Unit tests use an unoptimised build and cannot hover, so they miss what only the real page shows.
+ * Open the main pages in a real browser and fail on script errors. Also hover the booking date picker and swipe the
+ * photos. Unit tests use an unoptimised build and cannot hover or touch, so they miss what only the real page shows.
  *
  * Usage: node scripts/browser-walk.js <distDir | https://site> [expectedVersion]
  * Needs playwright-core (not a project dependency). BROWSER_CHANNEL picks the browser, default "chrome".
@@ -38,8 +38,8 @@ function serve(root) {
   let failed = false;
 
   // Each walk has its own tab and error list, so the walks can run side by side.
-  const walk = async steps => {
-    const page = await browser.newPage();
+  const walk = async (steps, options) => {
+    const page = await browser.newPage(options);
     let errors = [];
     page.on('pageerror', error => errors.push(error.message));
     // Angular reports errors to the console as "ERROR ...". Other console noise comes from Google and the network.
@@ -131,7 +131,36 @@ function serve(root) {
     await check();
     await report('date picker hover', problems);
   });
-  await Promise.all([timerAndMenu, datePickerHover, ...pages.map(openPage)]);
+  // Real touches, so the browser decides whether a gesture scrolls the page or reaches the photo.
+  const photoSwipe = walk(async (page, report) => {
+    const problems = [];
+    await page.goto(`${base}/apartments/lavanda`);
+    await page.click('.image_container >> nth=1');
+    const photo = page.locator('.gallery_active_image img');
+    await photo.waitFor();
+    await page.waitForTimeout(1000);
+    const touch = await page.context().newCDPSession(page);
+    const swipe = async direction => {
+      const box = await photo.boundingBox();
+      const y = box.y + box.height / 2;
+      const send = (type, x) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: x === undefined ? [] : [{ x, y }] });
+      await send('touchStart', box.x + box.width / 2);
+      for (let step = 1; step <= 6; step++) {
+        await send('touchMove', box.x + box.width / 2 + direction * step * box.width / 20);
+        await page.waitForTimeout(16);
+      }
+      await send('touchEnd');
+      await page.waitForTimeout(500);
+      return (await photo.getAttribute('src')).split('/').pop();
+    };
+    // Right goes forward, left goes back (starting on the second photo).
+    const after = [await swipe(1), await swipe(-1)];
+    if (after.join() !== '3.jpg,2.jpg') {
+      problems.push(`swiping the photos showed ${after.join(' then ')}, not 3.jpg then 2.jpg`);
+    }
+    await report('photo swipe', problems);
+  }, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await Promise.all([timerAndMenu, datePickerHover, photoSwipe, ...pages.map(openPage)]);
 
   await browser.close();
   if (server) {

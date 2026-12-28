@@ -4,7 +4,7 @@
 |---|---|
 | Generated | 2026-12-27 |
 | Model | Claude (see the pull request session) |
-| Test suite | 62 unit tests (Vitest) and a release-script test |
+| Test suite | 64 unit tests (Vitest) and a release-script test |
 | Confidence ceiling | **High** (tests cover prices, form sending, pages and releases; much else rests on code alone) |
 
 ## Contents
@@ -418,7 +418,7 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 | GUIDE-EC-001 | `src/app/shared/google-maps/google-maps.component.ts` | coordinates |
 | GUIDE-BR-003 | `src/app/shared/google-charts/localised-chart.ts`, `src/app/app.spec.ts` | chart redraw test |
 | GUIDE-BR-004 | `src/app/pages/dubrovnik-facts/du-facts-interesting/du-facts-interesting.component.ts` | timer |
-| GUIDE-LH-001 | `src/app/pages/dubrovnik-facts/du-facts-interesting/du-facts-interesting.component.ts`, `src/app/shared/image-gallery/components/gallery-image/gallery-image.component.ts` | swipe mapping |
+| GUIDE-LH-001 | `src/app/pages/dubrovnik-facts/du-facts-interesting/du-facts-interesting.component.ts`, `src/app/shared/image-gallery/components/gallery-image/gallery-image.component.ts`, `src/app/shared/swipe/swipe.directive.ts`, `src/app/app.spec.ts` | swipe mapping |
 | GUIDE-BR-005 | `src/app/pages/croatia-facts/croatia-facts-money/croatia-facts-money.component.ts`, `src/app/pages/croatia-facts/croatia-facts-visa/croatia-facts-visa.component.ts`, `src/app/app.spec.ts` | currency test |
 | GUIDE-LH-002 | `src/app/pages/dubrovnik-facts/du-facts-busiest-months/du-facts-busiest-months.component.ts`, `src/app/pages/croatia-facts/croatia-facts-words/croatia-facts-words.component.ts` | commented-out loading |
 | REL-BR-001 | `.github/workflows/ci.yml`, `.releaserc.json` | pipeline |

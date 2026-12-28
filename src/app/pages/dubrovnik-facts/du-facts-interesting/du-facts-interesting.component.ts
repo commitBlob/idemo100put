@@ -129,17 +129,6 @@ export class DuFactsInterestingComponent implements OnInit, OnDestroy {
     }
   }
 
-  swipe(event) {
-    switch (event) {
-      case 'swiperight':
-        this.next();
-        break;
-      case 'swipeleft':
-        this.previous();
-        break;
-    }
-  }
-
   ngOnInit() {
     this.languageService.getLanguage();
     // set interval to 8 seconds

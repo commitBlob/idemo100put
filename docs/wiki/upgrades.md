@@ -41,4 +41,4 @@ Material. Run `ng update` from a scratch install of the target CLI with `NG_DISA
   a selector and with similar templates warn about colliding IDs (NG0912). `@angular/animations` removed. Karma
   replaced by Vitest, which needs `@angular/build` builders, `zone.js` as the polyfill entry, no `typeRoots`, and
   tests without `fakeAsync`.
-- 22 next (check by lookup): HammerJS is gone; TypeScript 6; `baseUrl` is deprecated.
+- 22 next (check by lookup): TypeScript 6; `baseUrl` is deprecated.

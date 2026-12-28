@@ -18,9 +18,6 @@ import { ResponsiveService } from './shared/responsive-service/responsive.servic
 import { SharedModule } from './shared/shared.module';
 import { WindowRef } from './shared/responsive-service/window.service';
 
-// External
-import 'hammerjs';
-
 @NgModule({
   declarations: [
     AppComponent,

@@ -1,6 +1,6 @@
 <div class="gallery_container">
-  <div class="gallery_active_image">
-    <img [src]="activeImage" (swipeleft)="swipe($event.type)" (swiperight)="swipe($event.type)">
+  <div class="gallery_active_image" appSwipe (swipeRight)="next()" (swipeLeft)="previous()">
+    <img [src]="activeImage" draggable="false">
     <span class="gallery_chevron_left" (click)="previous()"><i class="material-icons chevron_large">chevron_left</i></span>
     <span class="gallery_chevron_right" (click)="next()"><i class="material-icons chevron_large">chevron_right</i></span>
   </div>

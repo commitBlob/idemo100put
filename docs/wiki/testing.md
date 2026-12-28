@@ -3,7 +3,7 @@ files: [angular.json, src/app/app.spec.ts, src/styles/buttons.spec.ts, scripts/s
 ---
 # Testing
 
-`npm run lint`, `npm test` (62 tests), `npm run build:prod`, then CI's browser walk and release-script test.
+`npm run lint`, `npm test` (64 tests), `npm run build:prod`, then CI's browser walk and release-script test.
 
 Unit tests run with Vitest (`@angular/build:unit-test`) in headless Chromium. `CHROME_BIN` points it at an installed
 Chrome; without it, run `npx playwright install chromium` once. A failed test saves screenshots, which git ignores.
@@ -17,7 +17,7 @@ match what was built. The host check still looked for `main.HASH.js` a whole upg
 
 The browser walk is the only repository gate that runs the production build. Unit tests are compiled differently and
 stayed green on Angular 20 while every page of the built site was broken. The walk also hovers the booking date
-picker: unit tests cannot hover.
+picker and swipes the photos with real touches: unit tests cannot do either.
 
 ## Extra gates for an upgrade (not kept in the repository)
 

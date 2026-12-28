@@ -141,3 +141,5 @@ Both reported by the owner; neither came from the upgrades.
   live language change, gallery arrows and dots, menu, back buttons. No difference apart from the randomly chosen
   fact. Those clicks are now unit tests (62 in all), each seen to fail with its feature broken.
 - Found in that comparison, older than this upgrade: swiping does not work (see [architecture](architecture.md)).
+- Swiping fixed in the same pull request: a small directive replaces HammerJS, in the direction the old code had.
+  Tests first: unit tests and a real-touch step in the browser walk failed before the fix. 64 tests. Main 973 to 952 kB.
