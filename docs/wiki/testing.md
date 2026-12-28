@@ -3,7 +3,7 @@ files: [karma.conf.js, src/test.ts, src/app/app.spec.ts, scripts/server-fetch-re
 ---
 # Testing
 
-`npm run lint`, `npm test` (47 tests), `npm run build:prod`, then CI's browser walk and release-script test.
+`npm run lint`, `npm test` (48 tests), `npm run build:prod`, then CI's browser walk and release-script test.
 
 The browser walk is the only repository gate that runs the production build. Unit tests are compiled differently and
 stayed green on Angular 20 while every page of the built site was broken.

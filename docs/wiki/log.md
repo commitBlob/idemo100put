@@ -100,10 +100,13 @@ No new picture; `docs/architecture/angular-15.html` still describes the structur
   after the build.
 - Google Fonts CSS is now copied into the built styles, so pages no longer wait for `fonts.googleapis.com`.
 - Verified: clean `npm ci`, lint (two new deprecation warnings for the animations modules), 47 tests, build,
-  release-script test with the real package, planted bugs 10 of 10, dev server pages and date picker.
+  release-script test with the real package, planted bugs 11 of 11, dev server pages and date picker.
 - Screens: 85 of 90 within 0.5% of Angular 19. Five differ by 1.0 to 5.2%: Material 20's own styling (select arrow
   turns when open, darker focused option and button). Text, addresses and form posts identical.
-- `npm audit --omit=dev`: 13 findings before, 1 after (an old `moment`).
+- `moment` replaced by `date-fns` (owner's choice: `moment` is in maintenance only). Typed dates are read day first,
+  with slashes, dots or dashes; a date typed without a year is no longer accepted. Screens, text and posted dates
+  unchanged by the swap. Main 1,043 to 1,026 kB.
+- `npm audit --omit=dev`: 13 findings before, 0 after.
 - Not done: full mutation run (the owner chose planted bugs).
 - Not verified: real phones, older browsers; maps and charts (Google hosts blocked where the work was done).
 - Business rules: no rule affected.

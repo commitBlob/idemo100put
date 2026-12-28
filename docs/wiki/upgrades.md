@@ -31,8 +31,9 @@ Material. Run `ng update` from a scratch install of the target CLI with `NG_DISA
 - 19 to 20: TypeScript 5.8, angular-eslint 20. Core and Material go in one commit. `moduleResolution` becomes
   `bundler`; an unclosed `<app-root>` in `index.html` now fails lint. The Material migration again deletes
   `mat.core-theme(...)`. Material's colours use `color-mix()`, so the browser floor rose. Moved to the `application`
-  builder, which needs: `outputPath.browser: ""`; default import of `moment` and an explicit locale; no `rxjs/add/...`
+  builder, which needs: `outputPath.browser: ""`; no `rxjs/add/...`
   imports; deleting `prerendered-routes.json` (the server rejects `.json`); new script names in CI's live check.
-  Read the build's "Ignoring this import" warnings, and walk the built site.
+  Read the build's "Ignoring this import" warnings, and walk the built site. `moment` was replaced by `date-fns` in
+  the same pull request (the builder also leaves out `moment`'s locales).
 - 21 next (check by lookup): control flow (`*ngIf`, `*ngFor`) migration may be needed for lint; animations modules
   and HammerJS are deprecated; Karma's days are numbered.

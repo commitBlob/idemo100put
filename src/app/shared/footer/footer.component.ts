@@ -1,8 +1,6 @@
 // Core
 import { Component } from '@angular/core';
 
-// Moment
-import moment from 'moment';
 
 // Release
 import { version } from '../../../environments/version';
@@ -18,6 +16,6 @@ export class FooterComponent {
   version = version;
 
   constructor() {
-    this.currentYear = moment().format('YYYY');
+    this.currentYear = new Date().getFullYear().toString();
   }
 }

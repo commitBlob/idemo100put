@@ -10,8 +10,8 @@ import { getLabel } from '../labels/labels.data';
 import { LanguagesService } from '../languages/languages.service';
 import { Contact } from './contact-form';
 
-// Moment
-import moment from 'moment';
+// Dates
+import { format } from 'date-fns/format';
 
 @Component({
   selector: 'app-contact-form',
@@ -36,7 +36,7 @@ export class ContactFormComponent implements OnInit {
       name: 'Old Port'
     }
   ];
-  minDate = moment();
+  minDate = new Date();
 
   emailRegex = /^(([^<>()\[\]\\.,;:\s@']+(\.[^<>()\[\]\\.,;:\s@']+)*)|('.+'))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
@@ -111,8 +111,8 @@ export class ContactFormComponent implements OnInit {
   }
 
   // Send the day the visitor picked. A full timestamp is converted to UTC, which can be the day before.
-  private formatDate(date: moment.Moment): string {
-    return date ? date.format('YYYY-MM-DD') : '';
+  private formatDate(date: Date | null): string {
+    return date ? format(date, 'yyyy-MM-dd') : '';
   }
 
   private label(key: string): string {

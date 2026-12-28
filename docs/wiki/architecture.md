@@ -16,5 +16,6 @@ files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/a
 - RxJS 6 with pipeable operators. Import operators, never `rxjs/add/...`: the build drops such imports and the
   operator is then missing at run time.
 - The services return `of(throwError(...))` on an HTTP error, so subscribers receive an Observable as data (old bug).
-- The date picker needs `import 'moment/locale/en-gb'` (in `materialModule.ts`); without it, US dates.
+- Dates are native `Date` with `date-fns` (`moment` is gone). `src/app/shared/date-adapter.ts` sets how typed dates
+  are read (day first) and shown.
 - `BrowserAnimationsModule` is deprecated since Angular 20.2 and still imported.
