@@ -13,6 +13,9 @@ files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/a
 - Google Maps and Google Charts load from Google in `index.html`. Code must cope with them arriving late or not at all.
   Known gap: leaving `du-facts` when the charts script never loaded throws (`unsubscribe` of undefined).
 - Forms use the `Untyped` classes written by the Angular 14 migration.
+- Angular Material builds the date picker from plain `<button>` elements: never style `button` site-wide.
+- Enquiry dates: departure must be after arrival (form validator in `contact-form.component.ts`). The mail script on
+  the server does not check this.
 - RxJS 6 with pipeable operators. Import operators, never `rxjs/add/...`: the build drops such imports and the
   operator is then missing at run time.
 - The services return `of(throwError(...))` on an HTTP error, so subscribers receive an Observable as data (old bug).

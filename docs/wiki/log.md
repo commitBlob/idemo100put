@@ -110,3 +110,14 @@ No new picture; `docs/architecture/angular-15.html` still describes the structur
 - Not done: full mutation run (the owner chose planted bugs).
 - Not verified: real phones, older browsers; maps and charts (Google hosts blocked where the work was done).
 - Business rules: no rule affected.
+
+## 2026-12-28: Date picker hover and departure before arrival
+
+Both reported by the owner; neither came from the upgrades.
+
+- A `button:hover` rule written for dialogs painted the calendar icon (off centre) and every calendar day, past ones
+  too, solid yellow. Scoped to the site's buttons and dialogs; highlight moved onto the icon and no longer clipped.
+- Departure could be before arrival. Now it must be a later day (owner's choice: at least one night), with a message
+  in both languages, and the departure calendar starts the day after arrival.
+- Guards: unit tests for the style rule and for the dates, and a hover step in CI's browser walk. Each was seen to
+  fail before its fix.

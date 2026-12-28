@@ -54,9 +54,12 @@
     </mat-form-field>
     <mat-form-field class="flexer">
       <mat-label>{{'contact.bookingEnd' | label}}</mat-label>
-      <input matInput [matDatepicker]="datepickerEnd" [min]="minDate" formControlName="bookingEnd">
+      <input matInput [matDatepicker]="datepickerEnd" [min]="earliestDeparture" formControlName="bookingEnd">
       <mat-datepicker-toggle matSuffix [for]="datepickerEnd"></mat-datepicker-toggle>
-      <mat-datepicker #datepickerEnd></mat-datepicker>
+      <mat-datepicker #datepickerEnd [startAt]="earliestDeparture"></mat-datepicker>
+      <mat-hint class="errors" *ngIf="contactForm.hasError('departureNotAfterArrival')">
+        {{'contact.bookingEnd.order' | label}}
+      </mat-hint>
     </mat-form-field>
   </div>
 

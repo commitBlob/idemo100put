@@ -234,6 +234,63 @@ describe('Website pages', () => {
       discardPeriodicTasks();
     }));
 
+    function chooseDates(start: Date, end: Date, language = 'eng') {
+      open('/contact-us', language);
+      const form = fixture.debugElement.query(By.directive(ContactFormComponent)).componentInstance;
+      form.contactForm.patchValue({ contactName: 'Ana', email: 'ana@example.com', message: 'Hello', apartment: 'Lavanda' });
+      render();
+      form.contactForm.patchValue({ bookingStart: start, bookingEnd: end });
+      render();
+      return form;
+    }
+
+    function submitButton(): HTMLButtonElement {
+      return page().querySelector('form button.app-button--');
+    }
+
+    const arrival = new Date(2027, 6, 10);
+    const refused = [['before arrival', new Date(2027, 6, 7)], ['on the arrival day', new Date(2027, 6, 10)]];
+    for (const [when, departure] of refused as [string, Date][]) {
+      it(`refuses a departure ${when} and says why`, angularFakeAsync(() => {
+        const form = chooseDates(arrival, departure);
+        expect(page().textContent).toContain('Departure must be after arrival.');
+        expect(submitButton().disabled).toBeTrue();
+        form.save();
+        TestBed.inject(HttpTestingController).expectNone('./api/contactform.php');
+        discardPeriodicTasks();
+      }));
+    }
+
+    it('accepts a departure the day after arrival', angularFakeAsync(() => {
+      chooseDates(arrival, new Date(2027, 6, 11));
+      expect(page().textContent).not.toContain('Departure must be after arrival.');
+      expect(submitButton().disabled).toBeFalse();
+      discardPeriodicTasks();
+    }));
+
+    it('refuses the dates when arrival is moved past departure', angularFakeAsync(() => {
+      const form = chooseDates(arrival, new Date(2027, 6, 17));
+      form.contactForm.patchValue({ bookingStart: new Date(2027, 6, 20) });
+      render();
+      expect(submitButton().disabled).toBeTrue();
+      expect(page().textContent).toContain('Departure must be after arrival.');
+      discardPeriodicTasks();
+    }));
+
+    it('greys out the arrival day and earlier in the departure calendar', angularFakeAsync(() => {
+      chooseDates(arrival, null);
+      const [start, end] = Array.from(page().querySelectorAll('input.mat-datepicker-input'));
+      expect(end.getAttribute('min')).toBe('2027-07-11');
+      expect(start.getAttribute('min')).not.toBe('2027-07-11');
+      discardPeriodicTasks();
+    }));
+
+    it('explains a wrong departure in Croatian too', angularFakeAsync(() => {
+      chooseDates(arrival, arrival, 'cro');
+      expect(page().textContent).toContain('Odlazak mora biti nakon dolaska.');
+      discardPeriodicTasks();
+    }));
+
     it('keeps the message and explains when sending fails', angularFakeAsync(() => {
       const { confirm, request } = send();
       request.flush('', { status: 500, statusText: 'Server error' });
