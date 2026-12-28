@@ -2,13 +2,15 @@
   <!-- User name and email group -->
   <div class="form-group">
     <mat-form-field class="flexer">
-      <input matInput [placeholder]="'contact.name' | label" align="start" [type]="'text'" id="userNameId" formControlName="contactName">
+      <mat-label>{{'contact.name' | label}}</mat-label>
+      <input matInput align="start" [type]="'text'" id="userNameId" formControlName="contactName">
       <mat-hint class="errors" *ngIf="errorKeys.contactName">
         {{errorKeys.contactName | label}}
       </mat-hint>
     </mat-form-field>
     <mat-form-field class="flexer">
-      <input matInput [placeholder]="'contact.email' | label" [type]="'email'" id="emailId" formControlName="email">
+      <mat-label>{{'contact.email' | label}}</mat-label>
+      <input matInput [type]="'email'" id="emailId" formControlName="email">
       <mat-hint class="errors" *ngIf="errorKeys.email">
         {{errorKeys.email | label}}
       </mat-hint>
@@ -17,13 +19,15 @@
   <!-- Subject Group -->
   <div class="form-group">
     <mat-form-field class="app-input-subject">
-      <input matInput [placeholder]="'contact.subject' | label" [type]="'text'" formControlName="subject">
+      <mat-label>{{'contact.subject' | label}}</mat-label>
+      <input matInput [type]="'text'" formControlName="subject">
     </mat-form-field>
   </div>
   <!-- Message group -->
   <div class="form-group">
     <mat-form-field class="app-textarea">
-      <textarea matInput [placeholder]="'contact.message' | label" [type]="'text'" rows="6" formControlName="message"></textarea>
+      <mat-label>{{'contact.message' | label}}</mat-label>
+      <textarea matInput [type]="'text'" rows="6" formControlName="message"></textarea>
       <mat-hint class="errors" *ngIf="errorKeys.message">
         {{errorKeys.message | label}}
       </mat-hint>
@@ -32,7 +36,8 @@
   <!-- Select list group -->
   <div class="form-group">
     <mat-form-field class="app-selectlist">
-      <mat-select [placeholder]="'contact.apartment' | label" formControlName="apartment">
+      <mat-label>{{'contact.apartment' | label}}</mat-label>
+      <mat-select formControlName="apartment">
         <mat-option value="{{apartment.name}}" *ngFor="let apartment of apartmentDetails">
           {{apartment.name}}
         </mat-option>
@@ -42,12 +47,14 @@
   <!-- Date Selector group -->
   <div class="form-group" *ngIf="contactForm.value.apartment">
     <mat-form-field class="flexer">
-      <input matInput [matDatepicker]="datepickerStart" [placeholder]="'contact.bookingStart' | label" [min]="minDate" formControlName="bookingStart">
+      <mat-label>{{'contact.bookingStart' | label}}</mat-label>
+      <input matInput [matDatepicker]="datepickerStart" [min]="minDate" formControlName="bookingStart">
       <mat-datepicker-toggle matSuffix [for]="datepickerStart"></mat-datepicker-toggle>
       <mat-datepicker #datepickerStart></mat-datepicker>
     </mat-form-field>
     <mat-form-field class="flexer">
-      <input matInput [matDatepicker]="datepickerEnd" [placeholder]="'contact.bookingEnd' | label" [min]="minDate" formControlName="bookingEnd">
+      <mat-label>{{'contact.bookingEnd' | label}}</mat-label>
+      <input matInput [matDatepicker]="datepickerEnd" [min]="minDate" formControlName="bookingEnd">
       <mat-datepicker-toggle matSuffix [for]="datepickerEnd"></mat-datepicker-toggle>
       <mat-datepicker #datepickerEnd></mat-datepicker>
     </mat-form-field>
