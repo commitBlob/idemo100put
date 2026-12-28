@@ -5,14 +5,12 @@ import { ComponentFixture, discardPeriodicTasks, fakeAsync as angularFakeAsync, 
 import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
 
 import * as moment from 'moment/moment';
 
 import { AppComponent } from './app.component';
 import { AppModule } from './app.module';
 import { ContactFormComponent } from './shared/contact-form/contact-form.component';
-import { appRoutes } from './shared/routes/route-definitions';
 import { DialogsService } from './shared/dialogs/dialogs.service';
 import { LanguagesService } from './shared/languages/languages.service';
 
@@ -31,7 +29,7 @@ describe('Website pages', () => {
     (window as any).google = fakeGoogle(drawnTitles);
 
     TestBed.configureTestingModule({
-      imports: [AppModule, HttpClientTestingModule, NoopAnimationsModule, RouterTestingModule.withRoutes(appRoutes)]
+      imports: [AppModule, HttpClientTestingModule, NoopAnimationsModule]
     });
     fixture = TestBed.createComponent(AppComponent);
     router = TestBed.inject(Router);
