@@ -3,7 +3,9 @@ files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/a
 ---
 # Architecture
 
-- Angular 19 single-page app, NgModules (no standalone components), no lazy loading, Angular Material 19 (MDC).
+- Angular 20 single-page app, NgModules (no standalone components), no lazy loading, Angular Material 20 (MDC).
+- Built by the `application` builder (esbuild); tests still go through Karma and webpack, so they do not exercise
+  the production build. CI's browser walk does.
 - Content is in TypeScript files; there is no content server. Services that call `./api/...` for content are left over
   and unused or failing (About Us page).
 - The only server call that works is `POST ./api/contactform.php`. That script is not in the repository.
@@ -11,4 +13,8 @@ files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/a
 - Google Maps and Google Charts load from Google in `index.html`. Code must cope with them arriving late or not at all.
   Known gap: leaving `du-facts` when the charts script never loaded throws (`unsubscribe` of undefined).
 - Forms use the `Untyped` classes written by the Angular 14 migration.
-- Old RxJS style (`rxjs/add/operator`, `rxjs-compat`) is still used; RxJS 7 would need it removed first.
+- RxJS 6 with pipeable operators. Import operators, never `rxjs/add/...`: the build drops such imports and the
+  operator is then missing at run time.
+- The services return `of(throwError(...))` on an HTTP error, so subscribers receive an Observable as data (old bug).
+- The date picker needs `import 'moment/locale/en-gb'` (in `materialModule.ts`); without it, US dates.
+- `BrowserAnimationsModule` is deprecated since Angular 20.2 and still imported.

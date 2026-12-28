@@ -6,6 +6,8 @@ files: [.nvmrc, .browserslistrc, .github/workflows/ci.yml, .releaserc.json, scri
 - `.nvmrc` (Node 22) builds, lints and tests the app. The built site was byte-identical on Node 18.20.8 and 22.24.0.
 - `semantic-release` and `playwright-core` need Node 20 or later. CI pins their Node (`TOOLS_NODE_VERSION`) apart from
   `.nvmrc`, so the two can move separately.
-- Browsers: see `.browserslistrc` (releases from about 2021). Zone.js is the only polyfill.
+- Browsers: see `.browserslistrc` (releases from about 2023). Zone.js is the only polyfill.
+- `build:prod` deletes `dist/prerendered-routes.json`: the server's script rejects `.json` files.
+- The build downloads Google Fonts CSS and copies it into the output, so it needs network access.
 - Merging to `master` publishes the live site: `feat`, `fix`, `perf`, `chore(upgrade)` and `chore(deps)` release.
 - The server pulls releases itself; details and roll-back are in the root README.
