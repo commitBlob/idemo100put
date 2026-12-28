@@ -1,21 +1,23 @@
-<div *ngIf="language === 'cro'; then weRecommendCro else weRecommendEng"></div>
-<ng-template #weRecommendCro>
+@if (language === 'cro') {
   <h3>Naša preporuka</h3>
-</ng-template>
-<ng-template #weRecommendEng>
+} @else {
   <h3>We Recommend</h3>
-</ng-template>
-<div *ngIf="weRecommendContent">
-  <div class="we_recommend_cards">
-    <div class="recommend_card" *ngFor="let item of weRecommendContent">
-      <div class="recommend_card_container">
-        <img [src]="item.image" [alt]="item.header + ' image'">
-        <div class="recommend_card_content">
-          <div class="corner_element"></div>
-          <h3>{{item.header}}</h3>
-          <p>{{item.content}}</p>
+}
+@if (weRecommendContent) {
+  <div>
+    <div class="we_recommend_cards">
+      @for (item of weRecommendContent; track item) {
+        <div class="recommend_card">
+          <div class="recommend_card_container">
+            <img [src]="item.image" [alt]="item.header + ' image'">
+            <div class="recommend_card_content">
+              <div class="corner_element"></div>
+              <h3>{{item.header}}</h3>
+              <p>{{item.content}}</p>
+            </div>
+          </div>
         </div>
-      </div>
+      }
     </div>
   </div>
-</div>
+}

@@ -6,9 +6,9 @@
   </div>
   <div class="gallery_images_list">
     <ul class="dot_list">
-    <ng-template ngFor let-image [ngForOf]="imagesArray" let-i="index">
-      <li class="dot" [id]="'dot-'+ i" (click)="imageSelected(i)" [ngClass]="{'active': activeImageIndex === i}"></li>
-    </ng-template>
+      @for (image of imagesArray; track image; let i = $index) {
+        <li class="dot" [id]="'dot-'+ i" (click)="imageSelected(i)" [ngClass]="{'active': activeImageIndex === i}"></li>
+      }
     </ul>
   </div>
 </div>

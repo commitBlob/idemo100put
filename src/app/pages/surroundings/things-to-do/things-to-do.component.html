@@ -1,14 +1,18 @@
-<div class="content" *ngIf="toDoContent">
-  <div class="module_card_wrap">
-    <div class="module_card" *ngFor="let data of toDoContent" (click)="cardTrigger(data.shortName)">
-      <div class="module_card_bottom">
-        <img [src]="data.image" [alt]="data.header + ' image'" class="module_card_img" />
-        <div>
-          <h3>{{data.header}}</h3>
-          <p>{{data.shortDescription}}</p>
+@if (toDoContent) {
+  <div class="content">
+    <div class="module_card_wrap">
+      @for (data of toDoContent; track data) {
+        <div class="module_card" (click)="cardTrigger(data.shortName)">
+          <div class="module_card_bottom">
+            <img [src]="data.image" [alt]="data.header + ' image'" class="module_card_img" />
+            <div>
+              <h3>{{data.header}}</h3>
+              <p>{{data.shortDescription}}</p>
+            </div>
+            <p class="find_out">{{'surroundings.more' | label}}</p>
+          </div>
         </div>
-        <p class="find_out">{{'surroundings.more' | label}}</p>
-      </div>
+      }
     </div>
   </div>
-</div>
+}

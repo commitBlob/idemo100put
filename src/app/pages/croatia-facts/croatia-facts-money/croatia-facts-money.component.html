@@ -1,15 +1,17 @@
-<div *ngIf="moneyContent">
-  <h3>{{moneyContent.header}}</h3>
-  <div [innerHTML]="moneyContent.content"></div>
-  <div class="currency_container">
-    <h4>{{'cards.title' | label}}</h4>
-    <div class="currency_card">
-      <div class="cards_usage_symbol_container">
-        <span class="currency_symbol material-icons">payment</span>
-      </div>
-      <div class="currency_text">
-        <p>{{'cards.text' | label}}</p>
+@if (moneyContent) {
+  <div>
+    <h3>{{moneyContent.header}}</h3>
+    <div [innerHTML]="moneyContent.content"></div>
+    <div class="currency_container">
+      <h4>{{'cards.title' | label}}</h4>
+      <div class="currency_card">
+        <div class="cards_usage_symbol_container">
+          <span class="currency_symbol material-icons">payment</span>
+        </div>
+        <div class="currency_text">
+          <p>{{'cards.text' | label}}</p>
+        </div>
       </div>
     </div>
   </div>
-</div>
+}
