@@ -37,3 +37,18 @@ No architectural change (same builder, test runner, deploy flow, Node and runtim
 - Verified: lint, 47 tests, production build, clean `npm ci`, release-script test; 70 screens against Angular 15
   (worst 0.011%); mutation score 29.11% before and after. Stylesheet 89 kB to 68 kB, main script 1,350 kB to 1,370 kB.
 - Not verified: real phones; maps and charts (Google hosts blocked), with the same chart errors on 15 and 16.
+
+## 2026-12-28: Angular 16 to 17, Jasmine 5
+
+No architectural change, so no new picture; `docs/architecture/angular-15.html` still describes the structure.
+
+- Angular and Material 17.3, TypeScript 5.4, Zone.js 0.14, angular-eslint 17; Node 18.20.8 unchanged. The only
+  source change for Angular: the spec dropped the deprecated `RouterTestingModule`.
+- Jasmine 2.6 to 5.1 with `karma-jasmine` 5.1; two assertions now use `withContext`.
+- Verified: lint, 47 tests, production build, clean `npm ci`; lint rules unchanged; mutation score 29.11% before and
+  after Angular 17, every mutant with the same result. Screens: 84 of 90 within 0.5% of Angular 16; 6 mobile contact
+  form states differ by up to 0.61% (field labels about 1 px higher), accepted by the owner.
+- After Jasmine 5: 10 of 10 planted bugs caught. No full mutation score on Jasmine 5 (the run was stopped as too slow).
+- Not verified: real phones; maps and charts (Google hosts blocked where the work was done).
+- Business rules: no rule affected (test set-up only).
+
