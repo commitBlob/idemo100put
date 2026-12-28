@@ -2,8 +2,8 @@ import { Location } from '@angular/common';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { NgZone } from '@angular/core';
 import { ComponentFixture, discardPeriodicTasks, fakeAsync as angularFakeAsync, TestBed, tick } from '@angular/core/testing';
+import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { By } from '@angular/platform-browser';
-import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Router } from '@angular/router';
 
 
@@ -28,8 +28,8 @@ describe('Website pages', () => {
     (window as any).google = fakeGoogle(drawnTitles);
 
     TestBed.configureTestingModule({
-      imports: [AppModule, NoopAnimationsModule],
-      providers: [provideHttpClientTesting()]
+      imports: [AppModule],
+      providers: [provideHttpClientTesting(), { provide: MATERIAL_ANIMATIONS, useValue: { animationsDisabled: true } }]
     });
     fixture = TestBed.createComponent(AppComponent);
     router = TestBed.inject(Router);
