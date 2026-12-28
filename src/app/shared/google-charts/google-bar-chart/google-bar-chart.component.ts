@@ -6,7 +6,8 @@ declare const google: any;
 
 @Component({
   selector: 'app-bar-chart',
-  templateUrl: './google-bar-chart.component.html'
+  templateUrl: './google-bar-chart.component.html',
+  standalone: false
 })
 export class GoogleBarChartComponent implements OnInit {
 

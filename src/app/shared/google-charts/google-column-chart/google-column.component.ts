@@ -8,7 +8,8 @@ declare const google: any;
 
 @Component({
   selector: 'app-column-chart',
-  templateUrl: './google-column.component.html'
+  templateUrl: './google-column.component.html',
+  standalone: false
 })
 export class GoogleColumnComponent extends LocalisedChartDirective {
 

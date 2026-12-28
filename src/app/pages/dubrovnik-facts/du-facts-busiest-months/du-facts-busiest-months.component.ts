@@ -11,7 +11,8 @@ import { Content } from '../../../shared/content-service/content.interface';
 
 @Component({
   selector: 'app-du-facts-busy',
-  templateUrl: './du-facts-busiest-months.component.html'
+  templateUrl: './du-facts-busiest-months.component.html',
+  standalone: false
 })
 export class DuFactsBusiestMonthsComponent implements OnInit, OnDestroy {
 

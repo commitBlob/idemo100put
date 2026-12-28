@@ -8,6 +8,7 @@ import { LanguagesService } from './languages.service';
 @Component({
   selector: 'app-lang',
   templateUrl: './languages.component.html',
+  standalone: false,
 })
 export class LanguagesComponent {
 

@@ -11,6 +11,7 @@ import { LocationData } from './location-data/location-data.interface';
 
 @Component({
   templateUrl: './location.component.html',
+  standalone: false,
 })
 export class LocationComponent implements OnInit, OnDestroy {
 

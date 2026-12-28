@@ -9,7 +9,8 @@ declare const google: any;
 
 @Component({
   selector: 'app-line-chart',
-  templateUrl: './google-line-chart.component.html'
+  templateUrl: './google-line-chart.component.html',
+  standalone: false
 })
 export class GoogleLineChartComponent extends LocalisedChartDirective {
 

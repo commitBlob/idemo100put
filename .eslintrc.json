@@ -17,6 +17,15 @@
       ],
       "rules": {
         "@angular-eslint/component-selector": "off",
+        // angular-eslint 19 removed no-host-metadata-property (still listed in tools/eslint); same ban, kept by hand.
+        "@angular-eslint/no-host-metadata-property": "off",
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "Decorator[expression.callee.name=/^(Component|Directive)$/] Property[key.name='host']",
+            "message": "Use @HostBinding or @HostListener instead of the host property."
+          }
+        ],
         "@angular-eslint/directive-selector": [
           "error",
           {

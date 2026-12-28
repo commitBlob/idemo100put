@@ -15,6 +15,7 @@ import { nearbyPlacesData } from './apartment-details/nearby-places.data';
 
 @Component({
   templateUrl: './apartment.component.html',
+  standalone: false,
 })
 export class ApartmentComponent implements OnInit, OnDestroy {
   apartmentName: string;

@@ -4,7 +4,8 @@ import { MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-gallery-dialog',
-  templateUrl: 'gallery-dialog.component.html'
+  templateUrl: 'gallery-dialog.component.html',
+  standalone: false
 })
 export class GalleryDialogComponent {
 

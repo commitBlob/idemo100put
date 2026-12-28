@@ -9,6 +9,7 @@ declare var google: any;
 @Component({
   selector: 'app-maps',
   templateUrl: './google-maps.component.html',
+  standalone: false,
 })
 export class GoogleMapsComponent implements OnInit, OnDestroy {
 

@@ -1,6 +1,6 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-@Pipe({name: 'distancePipe'})
+@Pipe({name: 'distancePipe', standalone: false})
 export class DistancePipe implements PipeTransform {
   transform(value: number): string {
     if (value >= 1000) {

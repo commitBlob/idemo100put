@@ -16,6 +16,7 @@ import * as moment from 'moment/moment';
 @Component({
   selector: 'app-contact-form',
   templateUrl: './contact-form.component.html',
+  standalone: false,
 })
 export class ContactFormComponent implements OnInit {
 

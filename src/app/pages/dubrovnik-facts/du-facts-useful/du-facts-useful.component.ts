@@ -10,7 +10,8 @@ import { Content } from '../../../shared/content-service/content.interface';
 
 @Component({
   selector: 'app-du-useful',
-  templateUrl: './du-facts-useful.component.html'
+  templateUrl: './du-facts-useful.component.html',
+  standalone: false
 })
 export class DuFactsUsefulComponent implements OnInit, OnDestroy {
 

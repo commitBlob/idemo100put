@@ -10,6 +10,7 @@ import { Content } from '../../shared/content-service/content.interface';
 
 @Component({
   templateUrl: './contact-us.component.html',
+  standalone: false,
 })
 export class ContactUsComponent implements OnInit, OnDestroy {
 
