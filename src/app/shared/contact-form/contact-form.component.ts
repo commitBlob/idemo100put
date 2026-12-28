@@ -1,6 +1,6 @@
 // Core
 import { Component, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
-import { UntypedFormBuilder, UntypedFormGroup, FormGroupDirective, Validators } from '@angular/forms';
+import { UntypedFormBuilder, UntypedFormGroup, FormGroupDirective, Validators, ValidatorFn } from '@angular/forms';
 import { debounceTime } from 'rxjs/operators';
 
 // App specific
@@ -11,7 +11,17 @@ import { LanguagesService } from '../languages/languages.service';
 import { Contact } from './contact-form';
 
 // Dates
+import { addDays } from 'date-fns/addDays';
+import { differenceInCalendarDays } from 'date-fns/differenceInCalendarDays';
 import { format } from 'date-fns/format';
+import { startOfToday } from 'date-fns/startOfToday';
+
+// Prices are per night, so departure has to be a later day than arrival.
+const stayOfAtLeastOneNight: ValidatorFn = group => {
+  const { bookingStart, bookingEnd } = group.value;
+  return bookingStart && bookingEnd && differenceInCalendarDays(bookingEnd, bookingStart) < 1
+    ? { departureNotAfterArrival: true } : null;
+};
 
 @Component({
   selector: 'app-contact-form',
@@ -37,6 +47,8 @@ export class ContactFormComponent implements OnInit {
     }
   ];
   minDate = new Date();
+  // First day the departure calendar offers: the day after arrival
+  earliestDeparture = this.minDate;
 
   emailRegex = /^(([^<>()\[\]\\.,;:\s@']+(\.[^<>()\[\]\\.,;:\s@']+)*)|('.+'))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
 
@@ -62,6 +74,10 @@ export class ContactFormComponent implements OnInit {
       bookingStart: '',
       bookingEnd: '',
       website: ''
+    }, { validators: stayOfAtLeastOneNight });
+
+    this.contactForm.get('bookingStart').valueChanges.subscribe((arrival: Date | null) => {
+      this.earliestDeparture = arrival && arrival >= startOfToday() ? addDays(arrival, 1) : this.minDate;
     });
 
     ['email', 'contactName', 'message'].forEach(name => {

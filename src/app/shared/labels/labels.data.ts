@@ -48,6 +48,7 @@ export const labels: { [key: string]: Label } = {
   'contact.apartment': { eng: 'Select Apartment', cro: 'Odaberite apartman' },
   'contact.bookingStart': { eng: 'Booking Start', cro: 'Datum dolaska' },
   'contact.bookingEnd': { eng: 'Booking End', cro: 'Datum odlaska' },
+  'contact.bookingEnd.order': { eng: 'Departure must be after arrival.', cro: 'Odlazak mora biti nakon dolaska.' },
   'contact.submit': { eng: 'Submit', cro: 'Pošalji' },
   'contact.email.required': { eng: 'Please enter your email address.', cro: 'Molimo unesite svoju email adresu.' },
   'contact.email.pattern': { eng: 'Please enter a valid email address.', cro: 'Molimo unesite ispravnu email adresu.' },

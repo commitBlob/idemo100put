@@ -104,6 +104,8 @@ $apartments-app-theme: mat.m2-define-light-theme((
   .mdc-text-field.mdc-text-field--filled {
     padding: 0;
     background-color: transparent;
+    // The calendar button is at the very edge, and its round highlight reaches a little past it.
+    overflow: visible;
   }
 
   .mat-mdc-form-field-focus-overlay {
@@ -153,6 +155,13 @@ $apartments-app-theme: mat.m2-define-light-theme((
       width: 14px;
       height: 14px;
       margin-top: 6px;
+    }
+
+    // The icon sits below the middle of the button, so move the round hover and focus highlight down onto it.
+    .mat-mdc-button-persistent-ripple,
+    .mat-mdc-button-ripple,
+    .mat-focus-indicator {
+      inset: 0 -5px -10px;
     }
 
     .mat-mdc-button-touch-target {

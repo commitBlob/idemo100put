@@ -1,6 +1,6 @@
 /**
- * Open the main pages in a real browser and fail on script errors.
- * Unit tests use an unoptimised build, so they miss errors that only the production build has.
+ * Open the main pages in a real browser and fail on script errors. Also hover the booking date picker.
+ * Unit tests use an unoptimised build and cannot hover, so they miss what only the real page shows.
  *
  * Usage: node scripts/browser-walk.js <distDir | https://site> [expectedVersion]
  * Needs playwright-core (not a project dependency). BROWSER_CHANNEL picks the browser, default "chrome".
@@ -48,7 +48,8 @@ function serve(root) {
         errors.push(message.text().split('\n')[0]);
       }
     });
-    await steps(page, async name => {
+    await steps(page, async (name, problems = []) => {
+      errors.push(...problems);
       const footer = await page.evaluate(() => (document.querySelector('.footer-wrapper') || {}).innerText || '');
       if (!footer) {
         errors.push('footer is missing');
@@ -77,7 +78,60 @@ function serve(root) {
       await report(`menu item ${index}`);
     }
   });
-  await Promise.all([timerAndMenu, ...pages.map(openPage)]);
+  // Hover styles need a real pointer. A site-wide button rule once painted the calendar icon and every day yellow.
+  const datePickerHover = walk(async (page, report) => {
+    const problems = [];
+    const background = element => element.evaluate(el => getComputedStyle(el).backgroundColor);
+    const centre = async element => {
+      const box = await element.boundingBox();
+      return [box.x + box.width / 2, box.y + box.height / 2];
+    };
+    await page.goto(`${base}/contact-us`);
+    await page.click('mat-select');
+    await page.click('mat-option >> nth=1');
+    // Wait for the list to close and the date fields to take their final place.
+    await page.waitForTimeout(1500);
+    const toggle = page.locator('mat-datepicker-toggle button').first();
+    // A parent that hides what overflows would cut the round highlight off. Look before hovering: the browser driver
+    // can scroll such a parent sideways to reach the button, which hides the cut.
+    const cut = await toggle.locator('.mat-mdc-button-persistent-ripple').evaluate(ripple => {
+      const box = ripple.getBoundingClientRect();
+      for (let parent = ripple.parentElement; parent; parent = parent.parentElement) {
+        const edge = parent.getBoundingClientRect();
+        if (getComputedStyle(parent).overflowX === 'hidden' && (box.left < edge.left - 0.5 || box.right > edge.right + 0.5)) {
+          return parent.className;
+        }
+      }
+      return '';
+    });
+    if (cut) {
+      problems.push(`calendar icon highlight is cut off by "${cut}"`);
+    }
+    await toggle.hover();
+    const highlight = await centre(toggle.locator('.mat-mdc-button-persistent-ripple'));
+    const icon = await centre(toggle.locator('svg'));
+    if (Math.hypot(highlight[0] - icon[0], highlight[1] - icon[1]) > 1) {
+      problems.push(`calendar icon highlight is off centre: ${highlight} against ${icon}`);
+    }
+    const hovered = [['calendar icon', toggle]];
+    const check = async () => {
+      for (const [name, element] of hovered.splice(0)) {
+        await element.hover({ force: true });
+        await page.waitForTimeout(500);
+        const colour = await background(element);
+        if (colour !== 'rgba(0, 0, 0, 0)') {
+          problems.push(`hovered ${name} has a solid background: ${colour}`);
+        }
+      }
+    };
+    await check();
+    await toggle.click();
+    hovered.push(['month arrow', page.locator('.mat-calendar-next-button')],
+      ['calendar day', page.locator('.mat-calendar-body-cell').last()]);
+    await check();
+    await report('date picker hover', problems);
+  });
+  await Promise.all([timerAndMenu, datePickerHover, ...pages.map(openPage)]);
 
   await browser.close();
   if (server) {

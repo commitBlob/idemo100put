@@ -4,7 +4,7 @@
 |---|---|
 | Generated | 2026-12-27 |
 | Model | Claude (see the pull request session) |
-| Test suite | 48 unit tests (Karma and Jasmine) and a release-script test |
+| Test suite | 56 unit tests (Karma and Jasmine) and a release-script test |
 | Confidence ceiling | **High** (tests cover prices, form sending, pages and releases; much else rests on code alone) |
 
 ## Contents
@@ -144,8 +144,8 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 **Status:** Active
                 
 **BOOK-EC-001**                
-**Rule:** Arrival and departure cannot be in the past, but departure may be earlier than, or the same day as, arrival.                
-**Why (inferred):** Inferred: oversight.                
+**Rule:** Arrival and departure cannot be in the past, and departure must be a later day than arrival (at least one night).                
+**Why (inferred):** Prices are per night. Decided by the owner on 2026-12-28.                
 **Confidence:** High                
 **Status:** Active
               
@@ -353,7 +353,6 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 
 | # | Question | Domain | Priority |
 |---|---|---|---|
-| OQ-1 | Should departure have to be after arrival, and is there a minimum stay? | BOOK | High |
 | OQ-2 | Who is responsible for guests' data, and how long are enquiries kept? | BOOK | High |
 | OQ-3 | Do the nightly prices include taxes and cleaning? | APT | Medium |
 | OQ-4 | Are the access warnings complete for all four apartments? | APT | Medium |
@@ -398,7 +397,7 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 | BOOK-BR-004 | `src/app/shared/contact-form/contact-form.component.ts` | validators |
 | BOOK-BR-005 | `src/app/shared/contact-form/contact-form.component.ts` | no validators |
 | BOOK-BR-006 | `src/app/shared/contact-form/contact-form.component.html` | conditional fields |
-| BOOK-EC-001 | `src/app/shared/contact-form/contact-form.component.html` | both pickers use today as the minimum |
+| BOOK-EC-001 | `src/app/shared/contact-form/contact-form.component.ts`, `src/app/app.spec.ts` | departure tests |
 | BOOK-BR-007 | `src/app/shared/contact-form/contact-form.component.ts`, `src/app/app.spec.ts` | booking-days test |
 | BOOK-BR-008 | `src/app/shared/contact-form/contact-form.component.ts`, `src/app/app.spec.ts` | send and failure tests |
 | BOOK-BR-009 | `src/app/shared/contact-form/contact-form.component.ts` | sending flag |
