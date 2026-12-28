@@ -1,7 +1,7 @@
 // Core
 import { Component, OnInit, ViewChild, ViewContainerRef } from '@angular/core';
 import { UntypedFormBuilder, UntypedFormGroup, FormGroupDirective, Validators } from '@angular/forms';
-import 'rxjs/add/operator/debounceTime';
+import { debounceTime } from 'rxjs/operators';
 
 // App specific
 import { ContactFormService } from './contact-form-service/contact-form.service';
@@ -11,7 +11,7 @@ import { LanguagesService } from '../languages/languages.service';
 import { Contact } from './contact-form';
 
 // Moment
-import * as moment from 'moment/moment';
+import moment from 'moment';
 
 @Component({
   selector: 'app-contact-form',
@@ -65,7 +65,7 @@ export class ContactFormComponent implements OnInit {
     });
 
     ['email', 'contactName', 'message'].forEach(name => {
-      this.contactForm.get(name).valueChanges.debounceTime(800).subscribe(() => this.setErrorKey(name));
+      this.contactForm.get(name).valueChanges.pipe(debounceTime(800)).subscribe(() => this.setErrorKey(name));
     });
   }
 

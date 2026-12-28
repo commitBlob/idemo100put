@@ -6,7 +6,7 @@ import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Router } from '@angular/router';
 
-import * as moment from 'moment/moment';
+import moment from 'moment';
 
 import { AppComponent } from './app.component';
 import { AppModule } from './app.module';

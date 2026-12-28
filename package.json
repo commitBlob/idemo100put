@@ -9,6 +9,7 @@
     "start": "ng serve --open --port 8888",
     "build": "ng build",
     "build:prod": "ng build --configuration production",
+    "postbuild:prod": "node -e \"require('fs').rmSync('dist/prerendered-routes.json', { force: true })\"",
     "serve-dev": "ng serve --open --port 4100",
     "test": "ng test --watch=false",
     "lint": "ng lint",
@@ -30,7 +31,6 @@
     "hammerjs": "^2.0.8",
     "moment": "^2.19.2",
     "rxjs": "^6.6.7",
-    "rxjs-compat": "^6.0.0-rc.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.1"
   },

@@ -2,7 +2,7 @@
 import { Component } from '@angular/core';
 
 // Moment
-import * as moment from 'moment/moment';
+import moment from 'moment';
 
 // Release
 import { version } from '../../../environments/version';

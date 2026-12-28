@@ -147,7 +147,7 @@ jobs:
       # Missing files answer 200 with index.html, so compare content, not status codes.
       - name: Wait for the server to install the release
         run: |
-          main=$(unzip -p website.zip index.html | grep -oE 'main\.[0-9a-f]+\.js' | head -n 1)
+          main=$(unzip -p website.zip index.html | grep -oE 'main-[A-Z0-9]+\.js' | head -n 1)
           test -n "$main"
           for attempt in $(seq 20); do
             live=$(curl -sS --max-time 30 "https://www.apartmentsdubrovnik-center.com/?check=$GITHUB_RUN_ID-$attempt" || true)

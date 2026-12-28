@@ -1,14 +1,11 @@
 // Core
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
-import 'rxjs/add/operator/map';
-import 'rxjs/add/operator/catch';
+import { Observable, of, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 // Models
 import { ThingsToDo } from './things-to-do.interface';
-import { of } from 'rxjs/internal/observable/of';
-import { _throw } from 'rxjs/observable/throw';
 
 @Injectable()
 export class ThingsToDoService {
@@ -16,19 +13,19 @@ export class ThingsToDoService {
   }
 
   getToDoList(language): Observable<any> {
-    return this.http.get('/api/thingstodo/' + language).catch(this.handleError);
+    return this.http.get('/api/thingstodo/' + language).pipe(catchError(this.handleError));
   }
 
   getActivity(language, activityName): Observable<any> {
-    return this.http.get('/api/thingstodo/' + activityName + '/' + language).catch(this.handleError);
+    return this.http.get('/api/thingstodo/' + activityName + '/' + language).pipe(catchError(this.handleError));
   }
 
   getBanner(activityShortName): Observable<any> {
-    return this.http.get('/api/activitybanner/' + activityShortName).catch(this.handleError);
+    return this.http.get('/api/activitybanner/' + activityShortName).pipe(catchError(this.handleError));
   }
 
   getSideTable(language, activityName): Observable<any> {
-    return this.http.get('/api/ttd-side/' + activityName + '/' + language).catch(this.handleError);
+    return this.http.get('/api/ttd-side/' + activityName + '/' + language).pipe(catchError(this.handleError));
   }
 
   /**
@@ -38,6 +35,6 @@ export class ThingsToDoService {
     const errMsg = (error.message) ? error.message :
       error.status ? `${error.status} - ${error.statusText}` : 'Server error';
     console.error(errMsg);
-    return of(_throw(errMsg));
+    return of(throwError(errMsg));
   }
 }
