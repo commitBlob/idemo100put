@@ -3,7 +3,7 @@ files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/a
 ---
 # Architecture
 
-- Angular 15 single-page app, NgModules (no standalone components), no lazy loading, Angular Material 15 (MDC).
+- Angular 16 single-page app, NgModules (no standalone components), no lazy loading, Angular Material 16 (MDC).
 - Content is in TypeScript files; there is no content server. Services that call `./api/...` for content are left over
   and unused or failing (About Us page).
 - The only server call that works is `POST ./api/contactform.php`. That script is not in the repository.
