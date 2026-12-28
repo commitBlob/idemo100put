@@ -87,7 +87,15 @@ $apartments-app-theme: mat.define-light-theme((
   density: 0
 ));
 
-@include mat.all-component-themes($apartments-app-theme);
+// Only the components the site uses, to keep the stylesheet small. Add the theme here when using another one.
+@include mat.core-theme($apartments-app-theme);
+@include mat.button-theme($apartments-app-theme);
+@include mat.icon-button-theme($apartments-app-theme);
+@include mat.form-field-theme($apartments-app-theme);
+@include mat.input-theme($apartments-app-theme);
+@include mat.select-theme($apartments-app-theme);
+@include mat.datepicker-theme($apartments-app-theme);
+@include mat.dialog-theme($apartments-app-theme);
 
 // Keep the form and dialog look the site had before Angular Material 15: underlined fields
 // with no grey box, the same heights, and padded dialogs.
