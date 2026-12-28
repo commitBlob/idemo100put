@@ -143,3 +143,20 @@ Both reported by the owner; neither came from the upgrades.
 - Found in that comparison, older than this upgrade: swiping does not work (see [architecture](architecture.md)).
 - Swiping fixed in the same pull request: a small directive replaces HammerJS, in the direction the old code had.
   Tests first: unit tests and a real-touch step in the browser walk failed before the fix. 64 tests. Main 973 to 952 kB.
+
+## 2026-12-28: Angular 21 to 22
+
+- Angular, CDK, Material and CLI 22.3, TypeScript 6.0, angular-eslint 22.9, ESLint 10. Node unchanged (22.24.0).
+- Before the update, on 21: Playwright end-to-end tests replaced Protractor; lint moved to flat config, with the same
+  findings as before on a file of deliberate violations (95 of 95).
+- HTTP now uses `fetch`. The end-to-end form test fails on the Angular 21 build (`xhr`) and passes on 22.
+- Verified: lint, 65 unit tests, 21 end-to-end tests (five runs in a row on 21), planted bugs 15 of 15 (unit) and
+  5 of 5 (end-to-end). `npm audit`: 68 findings to 5, none critical; production 0.
+- Screens: 90 compared with Angular 21. Two mobile dialog shots differed above 0.5%: the focus highlight on the OK
+  button was caught in one shot and not the other. Fresh shots of that dialog from both builds are identical.
+- Main script 952 to 975 kB (gzip 195 to 201 kB).
+- Not verified: real phones, Safari, Firefox, older browsers; real maps and charts (Google hosts blocked where the
+  work was done); a real enquiry.
+- Business rules: no rule affected.
+- Older than this upgrade, unchanged: the hidden About Us page throws (now reported as NG0957); `du-facts` errors
+  without charts.
