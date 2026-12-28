@@ -1,5 +1,5 @@
 // Core
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 // App specific
@@ -12,6 +12,7 @@ import { Cards } from './cards.interface';
 @Component({
   selector: 'app-cards',
   templateUrl: './cards.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CardsComponent implements OnInit {

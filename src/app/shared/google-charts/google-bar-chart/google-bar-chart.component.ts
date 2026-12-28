@@ -1,5 +1,5 @@
 // Core
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 // App specific
 declare const google: any;
@@ -7,6 +7,7 @@ declare const google: any;
 @Component({
   selector: 'app-bar-chart',
   templateUrl: './google-bar-chart.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GoogleBarChartComponent implements OnInit {

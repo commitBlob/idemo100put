@@ -1,5 +1,5 @@
 // Core
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 // App specific
 import { TabsNavigationService } from './tabs_navigation.service';
@@ -7,6 +7,7 @@ import { TabsNavigationService } from './tabs_navigation.service';
 @Component({
   selector: 'app-tabs-nav',
   templateUrl: './tabs_navigation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class TabsNavigationComponent implements OnInit {

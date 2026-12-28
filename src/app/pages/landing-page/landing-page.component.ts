@@ -1,5 +1,5 @@
 // Core
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Subscription } from 'rxjs';
 
 // App specific
@@ -10,6 +10,7 @@ import { LanguagesService } from '../../shared/languages/languages.service';
 @Component({
   selector: 'app-landing-page',
   templateUrl: './landing-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class LandingPageComponent implements OnInit, OnDestroy {

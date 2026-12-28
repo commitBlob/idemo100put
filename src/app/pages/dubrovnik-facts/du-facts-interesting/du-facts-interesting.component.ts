@@ -1,5 +1,5 @@
 // Core
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { interval, Subscription } from 'rxjs';
 
 // App specific
@@ -13,6 +13,7 @@ import { Content } from '../../../shared/content-service/content.interface';
 @Component({
   selector: 'app-du-interesting',
   templateUrl: './du-facts-interesting.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class DuFactsInterestingComponent implements OnInit, OnDestroy {

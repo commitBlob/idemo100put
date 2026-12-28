@@ -1,5 +1,5 @@
 // Core
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 
@@ -15,6 +15,7 @@ import { ThingsToDo } from '../things-to-do/things-to-do.interface';
 @Component({
   selector: 'app-ttd-details',
   templateUrl: './things-to-do-details.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ThingsToDoDetailsComponent implements OnInit, OnDestroy {

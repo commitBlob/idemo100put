@@ -1,5 +1,5 @@
 // Core
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 // App specific
 import { GlobalVariables } from '../../globals';
@@ -8,6 +8,7 @@ import { LanguagesService } from './languages.service';
 @Component({
   selector: 'app-lang',
   templateUrl: './languages.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class LanguagesComponent {

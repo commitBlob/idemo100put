@@ -1,5 +1,5 @@
 // Core
-import { Component, Input, OnInit, ViewContainerRef } from '@angular/core';
+import { Component, Input, OnInit, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
 
 // App specific
 import { GalleryService } from '../gallery-service/gallery.service';
@@ -10,6 +10,7 @@ import { GlobalVariables } from '../../../../globals';
   selector: 'app-gallery-list',
   templateUrl: './gallery-list.component.html',
   styleUrls: ['./gallery-list.component.scss'],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class GalleryListComponent implements OnInit {

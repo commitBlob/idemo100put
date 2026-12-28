@@ -1,5 +1,5 @@
 // Core
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 // App specific
 import { CroatiaFactsWordsService } from './croatia-facts-words.service';
@@ -10,6 +10,7 @@ import { Words } from './croatia-facts-words.interface';
 @Component({
   selector: 'app-cro-words',
   templateUrl: './croatia-facts-words.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false,
 })
 export class CroatiaFactsWordsComponent implements OnInit {

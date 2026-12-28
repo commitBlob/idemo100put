@@ -34,7 +34,7 @@ async function mailScript(page, status) {
   const sent = [];
   await page.route('**/api/contactform.php', route => {
     const request = route.request();
-    sent.push({ method: request.method(), type: request.headers()['content-type'], body: request.postDataJSON() });
+    sent.push({ via: request.resourceType(), method: request.method(), type: request.headers()['content-type'], body: request.postDataJSON() });
     return route.fulfill({ status, contentType: 'application/json', body: '{}' });
   });
   return sent;
@@ -49,6 +49,8 @@ test('an enquiry is sent once, with the days picked, and the form is cleared', a
 
   await expect(page.locator('.dialog-wrapper .heading')).toHaveText('Message sent');
   expect(sent).toEqual([{
+    // Angular's default since 22.
+    via: 'fetch',
     method: 'POST',
     type: 'application/json',
     body: {
