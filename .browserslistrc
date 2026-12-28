@@ -1,8 +1,8 @@
-# Browsers the build supports: releases from about 2021 on.
+# Browsers the build supports: releases from about 2023 on. Material colours use color-mix(), which older ones lack.
 # Without this file Angular picks its own, newer set, and guests also book from older phones.
-Chrome >= 100
-Edge >= 100
+Chrome >= 111
+Edge >= 111
 Firefox ESR
-Safari >= 15
-iOS >= 15
-Samsung >= 16
+Safari >= 16.2
+iOS >= 16.2
+Samsung >= 22

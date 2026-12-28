@@ -6,7 +6,6 @@ import { By } from '@angular/platform-browser';
 import { NoopAnimationsModule } from '@angular/platform-browser/animations';
 import { Router } from '@angular/router';
 
-import * as moment from 'moment/moment';
 
 import { AppComponent } from './app.component';
 import { AppModule } from './app.module';
@@ -205,11 +204,33 @@ describe('Website pages', () => {
       const form = fixture.debugElement.query(By.directive(ContactFormComponent)).componentInstance;
       form.contactForm.patchValue({
         contactName: 'Ana', email: 'ana@example.com', message: 'Hello', apartment: 'Lavanda',
-        bookingStart: moment([2027, 6, 10]), bookingEnd: moment([2027, 6, 17])
+        bookingStart: new Date(2027, 6, 10), bookingEnd: new Date(2027, 6, 17)
       });
       form.save();
       const body = JSON.parse(TestBed.inject(HttpTestingController).expectOne('./api/contactform.php').request.body);
       expect([body.bookingStart, body.bookingEnd]).toEqual(['2027-07-10', '2027-07-17']);
+      discardPeriodicTasks();
+    }));
+
+    it('reads a typed booking date as day, then month', angularFakeAsync(() => {
+      open('/contact-us');
+      const form = fixture.debugElement.query(By.directive(ContactFormComponent)).componentInstance;
+      form.contactForm.patchValue({ apartment: 'Lavanda' });
+      render();
+      const input: HTMLInputElement = page().querySelector('input.mat-datepicker-input');
+      const type = (text: string) => {
+        input.value = text;
+        input.dispatchEvent(new Event('input'));
+        return form.contactForm.value.bookingStart;
+      };
+      for (const text of ['5/7/2027', '05/07/27', '5.7.2027.', '5-7-2027']) {
+        expect(type(text)).withContext(text).toEqual(new Date(2027, 6, 5));
+      }
+      expect(type('7/27/2027')).withContext('American order').toBeNull();
+      type('5/7/2027');
+      input.dispatchEvent(new Event('change'));
+      input.dispatchEvent(new Event('blur'));
+      expect(input.value).toBe('5/7/2027');
       discardPeriodicTasks();
     }));
 

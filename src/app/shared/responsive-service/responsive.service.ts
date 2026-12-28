@@ -1,7 +1,7 @@
 // Core
 import { Injectable } from '@angular/core';
 import { Subject, BehaviorSubject, Observable } from 'rxjs';
-import 'rxjs/add/operator/distinctUntilChanged';
+import { distinctUntilChanged, pluck } from 'rxjs/operators';
 
 // App specific
 import { WindowRef } from './window.service';
@@ -32,7 +32,7 @@ export class ResponsiveService {
   public responsiveModeAnnounced$ = this.responsiveModeSource.asObservable();
 
   private subject = new BehaviorSubject<ResponsiveMode>(currentMode);
-  private responsiveStore = this.subject.asObservable().distinctUntilChanged();
+  private responsiveStore = this.subject.asObservable().pipe(distinctUntilChanged());
 
   constructor(private winRef: WindowRef) {
     this.win = winRef.nativeWindow;
@@ -43,7 +43,7 @@ export class ResponsiveService {
   }
 
   select<T>(name: string): Observable<T> {
-    return this.responsiveStore.pluck(name);
+    return this.responsiveStore.pipe(pluck(name));
   }
 
   set() {

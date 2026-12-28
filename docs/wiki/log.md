@@ -84,3 +84,29 @@ No architectural change, so no new picture; `docs/architecture/angular-15.html` 
 - Not done: full mutation run (the owner chose planted bugs).
 - Not verified: real phones; maps and charts (Google hosts blocked where the work was done).
 - Business rules: no rule affected.
+
+## 2026-12-28: Angular 19 to 20
+
+No new picture; `docs/architecture/angular-15.html` still describes the structure. The build tool changed.
+
+- Angular 20.3, Material 20.2, angular-eslint 20.7, karma 6.4; TypeScript 5.8, Zone.js 0.15, Node 22.24.0 unchanged.
+- `application` builder instead of the webpack `browser` builder. Start-up scripts 1,433 to 1,078 kB (main 1,396 to
+  1,043 kB); CSS 71 to 83 kB.
+- The new builder dropped the RxJS patching imports: 47 tests passed while no page of the built site worked. Rewritten
+  to pipeable operators; `rxjs-compat` removed. `platform-browser-dynamic` removed.
+- Browser floor raised to Chrome 111 and Safari 16.2 (owner's choice) because of `color-mix()`. iPhones that stop at
+  iOS 15 will show wrong colours in places.
+- The deploy script on the server would have rejected the package (`prerendered-routes.json`); the file is deleted
+  after the build.
+- Google Fonts CSS is now copied into the built styles, so pages no longer wait for `fonts.googleapis.com`.
+- Verified: clean `npm ci`, lint (two new deprecation warnings for the animations modules), 47 tests, build,
+  release-script test with the real package, planted bugs 11 of 11, dev server pages and date picker.
+- Screens: 85 of 90 within 0.5% of Angular 19. Five differ by 1.0 to 5.2%: Material 20's own styling (select arrow
+  turns when open, darker focused option and button). Text, addresses and form posts identical.
+- `moment` replaced by `date-fns` (owner's choice: `moment` is in maintenance only). Typed dates are read day first,
+  with slashes, dots or dashes; a date typed without a year is no longer accepted. Screens, text and posted dates
+  unchanged by the swap. Main 1,043 to 1,026 kB.
+- `npm audit --omit=dev`: 13 findings before, 0 after.
+- Not done: full mutation run (the owner chose planted bugs).
+- Not verified: real phones, older browsers; maps and charts (Google hosts blocked where the work was done).
+- Business rules: no rule affected.
