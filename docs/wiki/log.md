@@ -67,3 +67,20 @@ No architectural change, so no new picture; `docs/architecture/angular-15.html` 
 - Not done: full mutation run (the owner chose planted bugs).
 - Not verified: real phones; maps and charts (Google hosts blocked where the work was done).
 - Business rules: no rule affected.
+
+## 2026-12-28: Angular 18 to 19
+
+No architectural change, so no new picture; `docs/architecture/angular-15.html` still describes the structure.
+
+- Angular and Material 19.2, angular-eslint 19, TypeScript 5.8, Zone.js 0.15; Node 22.24.0 unchanged.
+- Source changes: `standalone: false` on 40 declarations; the Material theme replaces `mat.core()` with
+  `elevation-classes` and `app-background`. Material's migration had also removed `mat.core-theme`; restored by hand.
+- Test guard restored: `fakeAsync` now drains pending timers by default, so the specs pass `flush: false`.
+- Verified: clean `npm ci`, lint, 47 tests, production build. Screens: all 90 within 0.01% of Angular 18; text,
+  addresses and form posts identical. The browser walk gives the same results on 18 and 19 (it cannot pass where
+  Google Charts is blocked). Main script 1,380 to 1,396 kB, CSS 73 to 71 kB.
+- Planted bugs: 10 of 10 caught. The first run caught 9: the timer bug passed until `flush: false` was added.
+  `npm audit --omit=dev`: 13 findings before and after.
+- Not done: full mutation run (the owner chose planted bugs).
+- Not verified: real phones; maps and charts (Google hosts blocked where the work was done).
+- Business rules: no rule affected.

@@ -10,6 +10,7 @@ import { Words } from './croatia-facts-words.interface';
 @Component({
   selector: 'app-cro-words',
   templateUrl: './croatia-facts-words.component.html',
+  standalone: false,
 })
 export class CroatiaFactsWordsComponent implements OnInit {
 

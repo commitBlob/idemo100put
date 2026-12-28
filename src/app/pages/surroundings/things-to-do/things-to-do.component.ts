@@ -13,7 +13,8 @@ import { ThingsToDo } from './things-to-do.interface';
 
 @Component({
   selector: 'app-things-to-do',
-  templateUrl: './things-to-do.component.html'
+  templateUrl: './things-to-do.component.html',
+  standalone: false
 })
 export class ThingsToDoComponent implements OnInit, OnDestroy {
 

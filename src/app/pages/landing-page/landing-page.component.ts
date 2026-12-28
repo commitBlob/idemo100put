@@ -10,6 +10,7 @@ import { LanguagesService } from '../../shared/languages/languages.service';
 @Component({
   selector: 'app-landing-page',
   templateUrl: './landing-page.component.html',
+  standalone: false,
 })
 export class LandingPageComponent implements OnInit, OnDestroy {
   landingPageContent: any;

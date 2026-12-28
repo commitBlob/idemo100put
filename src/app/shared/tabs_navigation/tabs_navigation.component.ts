@@ -6,7 +6,8 @@ import { TabsNavigationService } from './tabs_navigation.service';
 
 @Component({
   selector: 'app-tabs-nav',
-  templateUrl: './tabs_navigation.component.html'
+  templateUrl: './tabs_navigation.component.html',
+  standalone: false
 })
 export class TabsNavigationComponent implements OnInit {
   apartmentList: any;

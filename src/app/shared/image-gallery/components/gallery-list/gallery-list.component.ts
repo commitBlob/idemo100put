@@ -9,7 +9,8 @@ import { GlobalVariables } from '../../../../globals';
 @Component({
   selector: 'app-gallery-list',
   templateUrl: './gallery-list.component.html',
-  styleUrls: ['./gallery-list.component.scss']
+  styleUrls: ['./gallery-list.component.scss'],
+  standalone: false
 })
 export class GalleryListComponent implements OnInit {
 

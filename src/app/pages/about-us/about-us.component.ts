@@ -11,6 +11,7 @@ import { Content } from '../../shared/content-service/content.interface';
 
 @Component({
   templateUrl: './about-us.component.html',
+  standalone: false,
 })
 export class AboutUsComponent implements OnInit, OnDestroy {
   public aboutUsContent: Content[];

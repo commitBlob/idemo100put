@@ -12,6 +12,7 @@ import { Cards } from './cards.interface';
 @Component({
   selector: 'app-cards',
   templateUrl: './cards.component.html',
+  standalone: false,
 })
 export class CardsComponent implements OnInit {
   cards: Cards[];

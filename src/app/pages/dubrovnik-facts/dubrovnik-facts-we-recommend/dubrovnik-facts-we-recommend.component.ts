@@ -12,6 +12,7 @@ import { Content } from '../../../shared/content-service/content.interface';
 @Component({
   selector: 'app-du-recommend',
   templateUrl: './dubrovnik-facts-we-recommend.component.html',
+  standalone: false,
 })
 export class DubrovnikFactsWeRecommendComponent implements OnInit, OnDestroy {
 

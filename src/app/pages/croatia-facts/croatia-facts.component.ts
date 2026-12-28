@@ -10,6 +10,7 @@ import { Content } from '../../shared/content-service/content.interface';
 
 @Component({
   templateUrl: './croatia-facts.component.html',
+  standalone: false,
 })
 export class CroatiaFactsComponent implements OnInit, OnDestroy {
 

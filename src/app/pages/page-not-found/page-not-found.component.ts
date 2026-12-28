@@ -8,6 +8,7 @@ import { LanguagesService } from '../../shared/languages/languages.service';
 @Component({
   selector: 'app-404',
   templateUrl: './page-not-found.component.html',
+  standalone: false,
 })
 export class PageNotFoundComponent implements OnInit {
   @HostListener('mousemove', ['$event'])

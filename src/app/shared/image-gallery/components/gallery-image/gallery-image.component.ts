@@ -3,7 +3,8 @@ import { Component, Input, OnInit } from '@angular/core';
 @Component({
   selector: 'app-gallery-image',
   templateUrl: './gallery-image.component.html',
-  styleUrls: ['./gallery-image.component.scss']
+  styleUrls: ['./gallery-image.component.scss'],
+  standalone: false
 })
 export class GalleryImageComponent implements OnInit {
 

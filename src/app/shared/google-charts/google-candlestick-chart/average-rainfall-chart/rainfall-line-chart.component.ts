@@ -8,7 +8,8 @@ declare const google: any;
 
 @Component({
   selector: 'app-rainfall-chart',
-  templateUrl: './rainfall-line-chart.component.html'
+  templateUrl: './rainfall-line-chart.component.html',
+  standalone: false
 })
 export class RainfallLineChartComponent extends LocalisedChartDirective {
 

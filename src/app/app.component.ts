@@ -15,6 +15,7 @@ interface WindowEvent extends EventTarget {
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
+  standalone: false,
 })
 export class AppComponent implements OnInit {
   @HostBinding('class.menu_open') public menuOpen = false;

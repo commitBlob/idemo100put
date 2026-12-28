@@ -7,6 +7,7 @@ import { PricelistModel } from './pricelist.interface';
 @Component({
   selector: 'app-pricelist',
   templateUrl: './pricelist.component.html',
+  standalone: false,
 })
 export class PricelistComponent implements OnInit {
 

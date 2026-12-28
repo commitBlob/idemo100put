@@ -41,12 +41,13 @@ describe('Website pages', () => {
     (window as any).google = originalGoogle;
   });
 
-  // Pages are closed inside the test, so a page that leaves a timer running fails it
+  // Pages are closed inside the test, so a page that leaves a timer running fails it.
+  // flush: false keeps that: by default fakeAsync now drains pending timers and passes.
   function fakeAsync(test: () => void) {
     return angularFakeAsync(() => {
       test();
       fixture.destroy();
-    });
+    }, { flush: false });
   }
 
   function open(url: string, language = 'eng'): string {

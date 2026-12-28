@@ -14,7 +14,8 @@ import { ThingsToDo } from '../things-to-do/things-to-do.interface';
 
 @Component({
   selector: 'app-ttd-details',
-  templateUrl: './things-to-do-details.component.html'
+  templateUrl: './things-to-do-details.component.html',
+  standalone: false
 })
 export class ThingsToDoDetailsComponent implements OnInit, OnDestroy {
 
