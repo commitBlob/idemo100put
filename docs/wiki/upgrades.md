@@ -22,5 +22,11 @@ Material. Run `ng update` from a scratch install of the target CLI with `NG_DISA
 - 17 to 18: Node 22, angular-eslint 18. The update swaps `HttpClientModule` for `provideHttpClient` but reformats the
   whole `@NgModule`: put the old layout back. Material renames its theming functions with an `m2-` prefix.
   `eslint-plugin-deprecation` must be 3, or its old `typescript-eslint` utilities break angular-eslint's peers.
-- 19 next (check by lookup): TypeScript 5.5 or later, Zone.js 0.15, and `standalone` becomes the default, so the
-  update marks every component `standalone: false`. `rxjs-compat` and the old RxJS style are still here.
+- 18 to 19: TypeScript 5.8, Zone.js 0.15, angular-eslint 19. Declarations are marked `standalone: false`; the
+  migration also re-indents every decorator, so put the old layout back. angular-eslint 19 dropped
+  `no-host-metadata-property`; `no-restricted-syntax` keeps the ban. **Material 19's theme migration deletes
+  `mat.core-theme(...)`** (it matches any name starting `mat.core`): restore that line. Screens cannot show ripple or
+  option colours, so compare the `--mat-`/`--mdc-` variables in the built stylesheet.
+- 20 next (check by lookup): the webpack `browser` builder is deprecated and may ship Angular's compiler to visitors, so
+  compare bundle sizes and expect to move to the `application` builder. `rxjs-compat` and the old RxJS style are still
+  here.
