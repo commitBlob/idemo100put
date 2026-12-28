@@ -26,7 +26,8 @@ Material. Run `ng update` from a scratch install of the target CLI with `NG_DISA
   migration also re-indents every decorator, so put the old layout back. angular-eslint 19 dropped
   `no-host-metadata-property`; `no-restricted-syntax` keeps the ban. **Material 19's theme migration deletes
   `mat.core-theme(...)`** (it matches any name starting `mat.core`): restore that line. Screens cannot show ripple or
-  option colours, so compare the `--mat-`/`--mdc-` variables in the built stylesheet.
+  option colours, so compare the `--mat-`/`--mdc-` variables in the built stylesheet. Zone.js 0.15 makes `fakeAsync`
+  drain pending timers by default: the specs pass `flush: false` so a timer left running still fails them.
 - 20 next (check by lookup): the webpack `browser` builder is deprecated and may ship Angular's compiler to visitors, so
   compare bundle sizes and expect to move to the `application` builder. `rxjs-compat` and the old RxJS style are still
   here.
