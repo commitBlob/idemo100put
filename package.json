@@ -42,7 +42,7 @@
     "angular-eslint": "^22.9.0",
     "eslint": "^10.17.0",
     "eslint-plugin-jsdoc": "^65.10.4",
-    "playwright": "^1.66.1",
+    "playwright": "1.66.1",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.78.0",
     "vitest": "^4.1.12"
