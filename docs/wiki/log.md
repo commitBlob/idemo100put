@@ -61,7 +61,7 @@ No architectural change, so no new picture; `docs/architecture/angular-15.html` 
   unchanged. Node 18.20.8 to 22.24.0 (the owner's choice); the Angular 17 build was byte-identical on both.
 - Source changes: `provideHttpClient` and `provideHttpClientTesting` replace the deprecated HTTP modules; the Material
   theme functions take the `m2-` prefix.
-- Verified: clean `npm ci`, lint (same effective rules), 47 tests, production build.
+- Verified: clean `npm ci`, lint (same effective rules), 47 tests, production build, 10 of 10 planted bugs caught.
   Screens: all 90 within 0.25% of Angular 17 (text edges in the open date picker); addresses and form posts identical.
   `npm audit --omit=dev`: 13 findings before and after. Main script 1,397 to 1,380 kB, CSS 70 to 73 kB.
 - Not done: full mutation run (the owner chose planted bugs).
