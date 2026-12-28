@@ -14,5 +14,8 @@ Material. Run `ng update` from a scratch install of the target CLI with `NG_DISA
   `<mat-label>` for a floating label. The theme includes one mixin per component in use: add one when using another.
   The form overrides in `src/styles/mainStyle.scss` name internal `mdc-*` classes, so look at the contact form first
   after any Material upgrade.
-- 16 next (check by lookup): `rxjs-compat` and the old RxJS style are still here; Material 17 drops the `legacy-*`
-  components, which this site no longer uses.
+- 15 to 16: no source changes; Zone.js 0.13. angular-eslint 16 removed the `ng-cli-compat` presets, now copied into
+  `tools/eslint/`. Screens unchanged; Material's stylesheet shrank.
+- 17 next (check by lookup): it needs Node 18.13 or later. The copied lint presets use rules that newer
+  `typescript-eslint` majors remove, so expect to move them to their replacements. `rxjs-compat` and the old RxJS
+  style are still here.
