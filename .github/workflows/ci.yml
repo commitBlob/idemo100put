@@ -36,6 +36,9 @@ jobs:
       - run: npm run lint
       - run: node docs/wiki/lint.js
       - run: npm test
+        env:
+          # Vitest drives the Chrome already on the runner instead of downloading its own.
+          CHROME_BIN: /usr/bin/google-chrome
       - run: npm run build:prod
       # The server must accept the real package, so a new kind of file fails here and not after the release.
       - run: cd dist && zip -qr ../website.zip .

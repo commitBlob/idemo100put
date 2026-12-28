@@ -12,4 +12,4 @@ jobs:
   read:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS --max-time 30 https://www.apartmentsdubrovnik-center.com/ | grep -oE 'main\.[0-9a-f]+\.js' | head -n 1 | grep .
+      - run: curl -fsS --max-time 30 https://www.apartmentsdubrovnik-center.com/ | grep -oE 'main-[A-Z0-9]+\.js' | head -n 1 | grep .

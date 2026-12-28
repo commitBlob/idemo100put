@@ -121,3 +121,25 @@ Both reported by the owner; neither came from the upgrades.
   in both languages, and the departure calendar starts the day after arrival.
 - Guards: unit tests for the style rule and for the dates, and a hover step in CI's browser walk. Each was seen to
   fail before its fix.
+
+## 2026-12-28: Angular 21, Vitest
+
+- Angular, CLI and Material 21.2, TypeScript 5.9, angular-eslint 21.4. Node unchanged.
+- The owner chose: convert templates to `@if`/`@for`, move from Karma to Vitest in the same pull request, remove
+  `@angular/animations`, planted bugs instead of a mutation run.
+- The converted templates tracked list items by object. Two loops build their list on every check, so their elements
+  were rebuilt each time; six tests failed. They now track the key.
+- Vitest: `fakeAsync` could not be kept (see [testing](testing.md)); the 56 tests keep their assertions.
+- Production main 1,027 to 973 kB, mostly the animations package.
+- Verified: clean `npm ci` and CI's steps, lint (no warnings left), 56 tests, planted bugs 14 of 14.
+- Screens: 90 compared with Angular 20; see the pull request for the result.
+- `npm audit --omit=dev`: 0. Development tools: 68 findings before and after; removing Protractor and
+  `@angular-devkit/build-angular` would leave 32 (measured on a copy of the lockfile, not done).
+- Not verified: real phones, older browsers; maps and charts (Google hosts blocked where the work was done).
+- Business rules: no rule affected.
+- Before merging, the built Angular 20 and 21 sites were compared on what screenshots had not touched: article pages,
+  live language change, gallery arrows and dots, menu, back buttons. No difference apart from the randomly chosen
+  fact. Those clicks are now unit tests (62 in all), each seen to fail with its feature broken.
+- Found in that comparison, older than this upgrade: swiping does not work (see [architecture](architecture.md)).
+- Swiping fixed in the same pull request: a small directive replaces HammerJS, in the direction the old code had.
+  Tests first: unit tests and a real-touch step in the browser walk failed before the fix. 64 tests. Main 973 to 952 kB.

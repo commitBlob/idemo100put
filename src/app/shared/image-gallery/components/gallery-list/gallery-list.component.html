@@ -1,6 +1,10 @@
-<div class="row_wrapper" *ngIf="galleryData">
-  <div class="image_container" *ngFor="let imageData of galleryData.slice(0,6); let i = index" [class]="'image-'+ i"  (click)="openGallery(i)">
-    <img class="image_element" [src]="imageData" alt="Image">
+@if (galleryData) {
+  <div class="row_wrapper">
+    @for (imageData of galleryData.slice(0,6); track imageData; let i = $index) {
+      <div class="image_container" [class]="'image-'+ i"  (click)="openGallery(i)">
+        <img class="image_element" [src]="imageData" alt="Image">
+      </div>
+    }
   </div>
-</div>
+}
 <p class="gallery_note">{{'gallery.hint' | label}}</p>

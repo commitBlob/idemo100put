@@ -1,12 +1,16 @@
 <h3>{{'pricelist.title' | label}}</h3>
-<div class="pricelist-wrapper" *ngIf="priceList">
-  <div class="pricelist">
-    <div class="pricelist-element" *ngFor="let monthPr of generateArray(tempPricelist)">
-      <div class="pricelist-elements-container">
-        <div class="pricelist-circle">{{'month.' + monthPr.key | label}}</div>
-        <div class="pricelist-text">{{monthPr.value}} €</div>
-      </div>
+@if (priceList) {
+  <div class="pricelist-wrapper">
+    <div class="pricelist">
+      @for (monthPr of generateArray(tempPricelist); track monthPr.key) {
+        <div class="pricelist-element">
+          <div class="pricelist-elements-container">
+            <div class="pricelist-circle">{{'month.' + monthPr.key | label}}</div>
+            <div class="pricelist-text">{{monthPr.value}} €</div>
+          </div>
+        </div>
+      }
     </div>
+    <p class="pricelist-note">{{'pricelist.perNight' | label}}</p>
   </div>
-  <p class="pricelist-note">{{'pricelist.perNight' | label}}</p>
-</div>
+}

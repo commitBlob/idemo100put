@@ -4,7 +4,7 @@
 |---|---|
 | Generated | 2026-12-27 |
 | Model | Claude (see the pull request session) |
-| Test suite | 56 unit tests (Karma and Jasmine) and a release-script test |
+| Test suite | 65 unit tests (Vitest) and a release-script test |
 | Confidence ceiling | **High** (tests cover prices, form sending, pages and releases; much else rests on code alone) |
 
 ## Contents
@@ -282,12 +282,12 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 **Status:** Active
       
 **GUIDE-LH-001**      
-**Rule:** Swiping works backwards from the usual: a swipe to the right goes forward, to the left goes back (facts and photos).      
-**Why (inferred):** Inferred: a mistake.      
-**Confidence:** Medium      
+**Rule:** Swiping works as a carousel: a swipe to the right goes to the next item, or the first after the last; to the left goes to the previous, or the last before the first (facts and photos).      
+**Why (inferred):** Decided by the owner on 2026-12-28.      
+**Confidence:** High      
 **Status:** Active      
-**Likely original problem:** Unknown.      
-**Workaround context:** Changing it alters what returning visitors are used to.
+**Likely original problem:** None; this is intended.      
+**Workaround context:** None.
     
 **GUIDE-BR-005**    
 **Rule:** Croatia facts state that the euro is the official currency and give visa advice; Covid-19 advice is no longer shown.    
@@ -356,7 +356,6 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 | OQ-2 | Who is responsible for guests' data, and how long are enquiries kept? | BOOK | High |
 | OQ-3 | Do the nightly prices include taxes and cleaning? | APT | Medium |
 | OQ-4 | Are the access warnings complete for all four apartments? | APT | Medium |
-| OQ-5 | Is the swipe direction intended? | GUIDE | Low |
 
 ## Coverage
 
@@ -418,7 +417,7 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 | GUIDE-EC-001 | `src/app/shared/google-maps/google-maps.component.ts` | coordinates |
 | GUIDE-BR-003 | `src/app/shared/google-charts/localised-chart.ts`, `src/app/app.spec.ts` | chart redraw test |
 | GUIDE-BR-004 | `src/app/pages/dubrovnik-facts/du-facts-interesting/du-facts-interesting.component.ts` | timer |
-| GUIDE-LH-001 | `src/app/pages/dubrovnik-facts/du-facts-interesting/du-facts-interesting.component.ts`, `src/app/shared/image-gallery/components/gallery-image/gallery-image.component.ts` | swipe mapping |
+| GUIDE-LH-001 | `src/app/pages/dubrovnik-facts/du-facts-interesting/du-facts-interesting.component.ts`, `src/app/shared/image-gallery/components/gallery-image/gallery-image.component.ts`, `src/app/shared/swipe/swipe.directive.ts`, `src/app/app.spec.ts` | swipe and carousel tests |
 | GUIDE-BR-005 | `src/app/pages/croatia-facts/croatia-facts-money/croatia-facts-money.component.ts`, `src/app/pages/croatia-facts/croatia-facts-visa/croatia-facts-visa.component.ts`, `src/app/app.spec.ts` | currency test |
 | GUIDE-LH-002 | `src/app/pages/dubrovnik-facts/du-facts-busiest-months/du-facts-busiest-months.component.ts`, `src/app/pages/croatia-facts/croatia-facts-words/croatia-facts-words.component.ts` | commented-out loading |
 | REL-BR-001 | `.github/workflows/ci.yml`, `.releaserc.json` | pipeline |

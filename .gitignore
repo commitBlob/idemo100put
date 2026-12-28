@@ -47,3 +47,7 @@ testem.log
 #System Files
 .DS_Store
 Thumbs.db
+
+# Screenshots Vitest saves when a browser test fails
+/.vitest-attachments
+__screenshots__/

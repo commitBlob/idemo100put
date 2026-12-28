@@ -1,6 +1,5 @@
 // Core
 import { BrowserModule } from '@angular/platform-browser';
-import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { FormsModule } from '@angular/forms';
 import { provideHttpClient } from '@angular/common/http';
 import { NgModule } from '@angular/core';
@@ -19,16 +18,12 @@ import { ResponsiveService } from './shared/responsive-service/responsive.servic
 import { SharedModule } from './shared/shared.module';
 import { WindowRef } from './shared/responsive-service/window.service';
 
-// External
-import 'hammerjs';
-
 @NgModule({
   declarations: [
     AppComponent,
     LandingPageComponent,
   ],
   imports: [
-    BrowserAnimationsModule,
     BrowserModule,
     FormsModule,
     RouterModule.forRoot(appRoutes),

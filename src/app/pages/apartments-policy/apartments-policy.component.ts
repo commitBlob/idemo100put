@@ -9,6 +9,7 @@ import { LanguagesService } from '../../shared/languages/languages.service';
 import { Content } from '../../shared/content-service/content.interface';
 
 @Component({
+  selector: 'app-policy',
   templateUrl: './apartments-policy.component.html',
   standalone: false,
 })
