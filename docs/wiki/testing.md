@@ -12,6 +12,9 @@ Do not use `fakeAsync`: Vitest loads Angular's packages with native `async`/`awa
 navigation never finishes and pages stay empty. `app.spec.ts` uses Vitest's fake clock instead, and `closingPages`
 fails a test whose page leaves a timer running.
 
+`npm run build:prod` ends with `scripts/check-workflow-patterns.js`: the script names the workflows look for must
+match what was built. The host check still looked for `main.HASH.js` a whole upgrade after the build stopped writing it.
+
 The browser walk is the only repository gate that runs the production build. Unit tests are compiled differently and
 stayed green on Angular 20 while every page of the built site was broken. The walk also hovers the booking date
 picker: unit tests cannot hover.

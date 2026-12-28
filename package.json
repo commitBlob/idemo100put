@@ -9,7 +9,7 @@
     "start": "ng serve --open --port 8888",
     "build": "ng build",
     "build:prod": "ng build --configuration production",
-    "postbuild:prod": "node -e \"require('fs').rmSync('dist/prerendered-routes.json', { force: true })\"",
+    "postbuild:prod": "node -e \"require('fs').rmSync('dist/prerendered-routes.json', { force: true })\" && node scripts/check-workflow-patterns.js",
     "serve-dev": "ng serve --open --port 4100",
     "test": "ng test --watch=false",
     "lint": "ng lint",
