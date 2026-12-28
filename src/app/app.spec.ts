@@ -1,7 +1,7 @@
 import { Location } from '@angular/common';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { NgZone } from '@angular/core';
-import { ComponentFixture, discardPeriodicTasks, fakeAsync as angularFakeAsync, TestBed, tick } from '@angular/core/testing';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { MATERIAL_ANIMATIONS } from '@angular/material/core';
 import { By } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -26,6 +26,8 @@ describe('Website pages', () => {
     drawnTitles = [];
     originalGoogle = (window as any).google;
     (window as any).google = fakeGoogle(drawnTitles);
+    // Angular's packages reach Vitest with native async/await, which fakeAsync cannot control.
+    vi.useFakeTimers();
 
     TestBed.configureTestingModule({
       imports: [AppModule],
@@ -37,28 +39,34 @@ describe('Website pages', () => {
 
   afterEach(() => {
     fixture.destroy();
+    vi.useRealTimers();
     (window as any).google = originalGoogle;
   });
 
   // Pages are closed inside the test, so a page that leaves a timer running fails it.
-  // flush: false keeps that: by default fakeAsync now drains pending timers and passes.
-  function fakeAsync(test: () => void) {
-    return angularFakeAsync(() => {
-      test();
+  function closingPages(test: () => Promise<void>) {
+    return async () => {
+      await test();
       fixture.destroy();
-    }, { flush: false });
+      expect(vi.getTimerCount(), 'timers still running after the page was closed').toBe(0);
+    };
   }
 
-  function open(url: string, language = 'eng'): string {
+  // Lets pending promises and the timers that are due run, on the fake clock
+  async function pass(milliseconds = 0): Promise<void> {
+    await vi.advanceTimersByTimeAsync(milliseconds);
+  }
+
+  async function open(url: string, language = 'eng'): Promise<string> {
     TestBed.inject(LanguagesService).languageChange(language);
     TestBed.inject(NgZone).run(() => router.navigateByUrl(url));
     return render();
   }
 
-  function render(): string {
-    tick();
+  async function render(): Promise<string> {
+    await pass();
     fixture.detectChanges();
-    tick();
+    await pass();
     fixture.detectChanges();
     return page().textContent.replace(/\s+/g, ' ');
   }
@@ -78,20 +86,20 @@ describe('Website pages', () => {
   ];
 
   expected.forEach(({ url, eng, cro }) => {
-    it(`shows ${url} in both languages`, fakeAsync(() => {
-      expect(open(url, 'eng')).toContain(eng);
+    it(`shows ${url} in both languages`, closingPages(async () => {
+      expect(await open(url, 'eng')).toContain(eng);
       TestBed.inject(LanguagesService).languageChange('cro');
-      expect(render()).toContain(cro);
+      expect(await render()).toContain(cro);
     }));
   });
 
   ['lokrum', 'cavtat', 'peljesac', 'mljet', 'korcula', 'elafiti', 'konavle', 'mostar'].forEach(name => {
     ['eng', 'cro'].forEach(language => {
-      it(`opens the ${name} article from its card (${language})`, fakeAsync(() => {
-        open('/surroundings', language);
+      it(`opens the ${name} article from its card (${language})`, closingPages(async () => {
+        await open('/surroundings', language);
         const image = page().querySelector(`.module_card_img[src*="${name}"]`) as HTMLElement;
         TestBed.inject(NgZone).run(() => image.click());
-        render();
+        await render();
         expect(TestBed.inject(Location).path()).toBe(`/surroundings/${name}`);
         expect(page().querySelector('.article_container')).not.toBeNull();
       }));
@@ -107,61 +115,61 @@ describe('Website pages', () => {
   };
 
   Object.keys(prices).forEach(name => {
-    it(`shows prices per night for ${name}`, fakeAsync(() => {
+    it(`shows prices per night for ${name}`, closingPages(async () => {
       const [winter, april, summer, peak] = prices[name];
-      const text = open(`/apartments/${name}`);
+      const text = await open(`/apartments/${name}`);
       const shown = Array.from(page().querySelectorAll('.pricelist-text')).map(el => parseInt(el.textContent, 10));
       expect(shown).toEqual([
         winter, winter, winter, april, summer, summer, peak, peak, summer, summer, winter, winter
       ]);
       expect(text).toContain('Prices are per night.');
-      expect(open(`/apartments/${name}`, 'cro')).toContain('Cijene su po noćenju.');
+      expect(await open(`/apartments/${name}`, 'cro')).toContain('Cijene su po noćenju.');
     }));
   });
 
-  it('includes the last photo of an apartment in the gallery', fakeAsync(() => {
-    open('/apartments/lavanda');
-    const openGallery = spyOn(TestBed.inject(DialogsService), 'openGallery');
+  it('includes the last photo of an apartment in the gallery', closingPages(async () => {
+    await open('/apartments/lavanda');
+    const openGallery = vi.spyOn(TestBed.inject(DialogsService), 'openGallery').mockImplementation(() => undefined as any);
     (page().querySelector('.image_container') as HTMLElement).click();
-    const images = openGallery.calls.mostRecent().args[0];
+    const images = openGallery.mock.lastCall[0];
     expect(images.length).toBe(10);
     expect(images[9]).toContain('10.jpg');
   }));
 
-  it('shows apartment page texts in Croatian', fakeAsync(() => {
-    const text = open('/apartments/love-and-hope', 'cro');
+  it('shows apartment page texts in Croatian', closingPages(async () => {
+    const text = await open('/apartments/love-and-hope', 'cro');
     ['Cjenik', 'Sadržaji', 'Klima uređaj', 'U blizini', 'Napomena'].forEach(label => expect(text).toContain(label));
   }));
 
   ['/nothing-here', '/apartments/nothing-here', '/surroundings/nothing-here'].forEach(url => {
-    it(`shows the not found page for ${url}`, fakeAsync(() => {
-      expect(open(url)).toContain('4-Oh-4');
+    it(`shows the not found page for ${url}`, closingPages(async () => {
+      expect(await open(url)).toContain('4-Oh-4');
     }));
   });
 
-  it('sends /apartments to the home page', fakeAsync(() => {
-    open('/apartments');
+  it('sends /apartments to the home page', closingPages(async () => {
+    await open('/apartments');
     expect(TestBed.inject(Location).path()).toBe('/welcome');
   }));
 
-  it('does not mention Covid-19 or present the kuna as current', fakeAsync(() => {
-    ['eng', 'cro'].forEach(language => {
-      ['/cro-facts', '/du-facts'].forEach(url => {
-        expect(open(url, language)).not.toMatch(/covid|korona|Kuna - Official/i);
-      });
-    });
+  it('does not mention Covid-19 or present the kuna as current', closingPages(async () => {
+    for (const language of ['eng', 'cro']) {
+      for (const url of ['/cro-facts', '/du-facts']) {
+        expect(await open(url, language)).not.toMatch(/covid|korona|Kuna - Official/i);
+      }
+    }
   }));
 
-  it('redraws charts when the language changes', fakeAsync(() => {
-    open('/du-facts');
+  it('redraws charts when the language changes', closingPages(async () => {
+    await open('/du-facts');
     expect(drawnTitles).toContain('Average Temperature');
     TestBed.inject(LanguagesService).languageChange('cro');
-    render();
+    await render();
     expect(drawnTitles).toContain('Prosječna temperatura');
   }));
 
-  it('translates the menu', fakeAsync(() => {
-    open('/welcome', 'cro');
+  it('translates the menu', closingPages(async () => {
+    await open('/welcome', 'cro');
     expect(fixture.nativeElement.querySelector('.navigation').textContent).toContain('Početna');
   }));
 
@@ -170,37 +178,36 @@ describe('Website pages', () => {
       return page().querySelector(`[formControlName="${name}"]`);
     }
 
-    function fill(name: string, value: string): void {
+    async function fill(name: string, value: string): Promise<void> {
       control(name).value = value;
       control(name).dispatchEvent(new Event('input'));
       control(name).dispatchEvent(new Event('blur'));
-      tick(800);
+      await pass(800);
       fixture.detectChanges();
     }
 
-    function send() {
-      open('/contact-us');
-      fill('contactName', 'Ana');
-      fill('email', 'ana@example.com');
-      fill('message', 'Is July free?');
-      const confirm = spyOn(TestBed.inject(DialogsService), 'confirm');
+    async function send() {
+      await open('/contact-us');
+      await fill('contactName', 'Ana');
+      await fill('email', 'ana@example.com');
+      await fill('message', 'Is July free?');
+      const confirm = vi.spyOn(TestBed.inject(DialogsService), 'confirm').mockImplementation(() => undefined as any);
       (page().querySelector('form button') as HTMLElement).click();
       const request = TestBed.inject(HttpTestingController).expectOne('./api/contactform.php');
       return { confirm, request };
     }
 
-    it('sends the message to the PHP script and clears the form', angularFakeAsync(() => {
-      const { confirm, request } = send();
+    it('sends the message to the PHP script and clears the form', async () => {
+      const { confirm, request } = await send();
       expect(JSON.parse(request.request.body).message).toBe('Is July free?');
       request.flush({ header: 'From the server', message: 'OK' });
-      render();
-      expect(confirm.calls.mostRecent().args[0]).toBe('Message sent');
+      await render();
+      expect(confirm.mock.lastCall[0]).toBe('Message sent');
       expect(control('message').value).toBe('');
-      discardPeriodicTasks();
-    }));
+    });
 
-    it('sends the booking days exactly as picked', angularFakeAsync(() => {
-      open('/contact-us');
+    it('sends the booking days exactly as picked', async () => {
+      await open('/contact-us');
       const form = fixture.debugElement.query(By.directive(ContactFormComponent)).componentInstance;
       form.contactForm.patchValue({
         contactName: 'Ana', email: 'ana@example.com', message: 'Hello', apartment: 'Lavanda',
@@ -209,14 +216,13 @@ describe('Website pages', () => {
       form.save();
       const body = JSON.parse(TestBed.inject(HttpTestingController).expectOne('./api/contactform.php').request.body);
       expect([body.bookingStart, body.bookingEnd]).toEqual(['2027-07-10', '2027-07-17']);
-      discardPeriodicTasks();
-    }));
+    });
 
-    it('reads a typed booking date as day, then month', angularFakeAsync(() => {
-      open('/contact-us');
+    it('reads a typed booking date as day, then month', async () => {
+      await open('/contact-us');
       const form = fixture.debugElement.query(By.directive(ContactFormComponent)).componentInstance;
       form.contactForm.patchValue({ apartment: 'Lavanda' });
-      render();
+      await render();
       const input: HTMLInputElement = page().querySelector('input.mat-datepicker-input');
       const type = (text: string) => {
         input.value = text;
@@ -224,23 +230,22 @@ describe('Website pages', () => {
         return form.contactForm.value.bookingStart;
       };
       for (const text of ['5/7/2027', '05/07/27', '5.7.2027.', '5-7-2027']) {
-        expect(type(text)).withContext(text).toEqual(new Date(2027, 6, 5));
+        expect(type(text), text).toEqual(new Date(2027, 6, 5));
       }
-      expect(type('7/27/2027')).withContext('American order').toBeNull();
+      expect(type('7/27/2027'), 'American order').toBeNull();
       type('5/7/2027');
       input.dispatchEvent(new Event('change'));
       input.dispatchEvent(new Event('blur'));
       expect(input.value).toBe('5/7/2027');
-      discardPeriodicTasks();
-    }));
+    });
 
-    function chooseDates(start: Date, end: Date, language = 'eng') {
-      open('/contact-us', language);
+    async function chooseDates(start: Date, end: Date, language = 'eng') {
+      await open('/contact-us', language);
       const form = fixture.debugElement.query(By.directive(ContactFormComponent)).componentInstance;
       form.contactForm.patchValue({ contactName: 'Ana', email: 'ana@example.com', message: 'Hello', apartment: 'Lavanda' });
-      render();
+      await render();
       form.contactForm.patchValue({ bookingStart: start, bookingEnd: end });
-      render();
+      await render();
       return form;
     }
 
@@ -251,61 +256,56 @@ describe('Website pages', () => {
     const arrival = new Date(2027, 6, 10);
     const refused = [['before arrival', new Date(2027, 6, 7)], ['on the arrival day', new Date(2027, 6, 10)]];
     for (const [when, departure] of refused as [string, Date][]) {
-      it(`refuses a departure ${when} and says why`, angularFakeAsync(() => {
-        const form = chooseDates(arrival, departure);
+      it(`refuses a departure ${when} and says why`, async () => {
+        const form = await chooseDates(arrival, departure);
         expect(page().textContent).toContain('Departure must be after arrival.');
-        expect(submitButton().disabled).toBeTrue();
+        expect(submitButton().disabled).toBe(true);
         form.save();
         TestBed.inject(HttpTestingController).expectNone('./api/contactform.php');
-        discardPeriodicTasks();
-      }));
+      });
     }
 
-    it('accepts a departure the day after arrival', angularFakeAsync(() => {
-      chooseDates(arrival, new Date(2027, 6, 11));
+    it('accepts a departure the day after arrival', async () => {
+      await chooseDates(arrival, new Date(2027, 6, 11));
       expect(page().textContent).not.toContain('Departure must be after arrival.');
-      expect(submitButton().disabled).toBeFalse();
-      discardPeriodicTasks();
-    }));
+      expect(submitButton().disabled).toBe(false);
+    });
 
-    it('refuses the dates when arrival is moved past departure', angularFakeAsync(() => {
-      const form = chooseDates(arrival, new Date(2027, 6, 17));
+    it('refuses the dates when arrival is moved past departure', async () => {
+      const form = await chooseDates(arrival, new Date(2027, 6, 17));
       form.contactForm.patchValue({ bookingStart: new Date(2027, 6, 20) });
-      render();
-      expect(submitButton().disabled).toBeTrue();
+      await render();
+      expect(submitButton().disabled).toBe(true);
       expect(page().textContent).toContain('Departure must be after arrival.');
-      discardPeriodicTasks();
-    }));
+    });
 
-    it('greys out the arrival day and earlier in the departure calendar', angularFakeAsync(() => {
-      chooseDates(arrival, null);
+    it('greys out the arrival day and earlier in the departure calendar', async () => {
+      await chooseDates(arrival, null);
       const [start, end] = Array.from(page().querySelectorAll('input.mat-datepicker-input'));
       expect(end.getAttribute('min')).toBe('2027-07-11');
       expect(start.getAttribute('min')).not.toBe('2027-07-11');
-      discardPeriodicTasks();
-    }));
+    });
 
-    it('explains a wrong departure in Croatian too', angularFakeAsync(() => {
-      chooseDates(arrival, arrival, 'cro');
+    it('explains a wrong departure in Croatian too', async () => {
+      await chooseDates(arrival, arrival, 'cro');
       expect(page().textContent).toContain('Odlazak mora biti nakon dolaska.');
-      discardPeriodicTasks();
-    }));
+    });
 
-    it('keeps the message and explains when sending fails', angularFakeAsync(() => {
-      const { confirm, request } = send();
+    it('keeps the message and explains when sending fails', async () => {
+      const { confirm, request } = await send();
       request.flush('', { status: 500, statusText: 'Server error' });
-      render();
-      expect(confirm.calls.mostRecent().args[0]).toBe('Message not sent');
+      await render();
+      expect(confirm.mock.lastCall[0]).toBe('Message not sent');
       expect(control('message').value).toBe('Is July free?');
-    }));
+    });
 
-    it('explains an invalid email in the selected language', angularFakeAsync(() => {
-      open('/contact-us');
-      fill('email', 'not-an-email');
+    it('explains an invalid email in the selected language', async () => {
+      await open('/contact-us');
+      await fill('email', 'not-an-email');
       expect(page().textContent).toContain('Please enter a valid email address.');
       TestBed.inject(LanguagesService).languageChange('cro');
-      expect(render()).toContain('Molimo unesite ispravnu email adresu.');
-    }));
+      expect(await render()).toContain('Molimo unesite ispravnu email adresu.');
+    });
   });
 });
 

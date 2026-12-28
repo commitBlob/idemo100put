@@ -4,8 +4,10 @@ Website for https://www.apartmentsdubrovnik-center.com, built with Angular and h
 
 ## Development
 
-- Angular 20. The Node version that builds the app is in `.nvmrc`; CI uses Node 22 for the release and browser-check tools.
+- Angular 21. The Node version that builds the app is in `.nvmrc`; CI uses Node 22 for the release and browser-check tools.
 - `npm ci`, then `npm start` (development server), `npm test` (unit tests), `npm run lint`, `npm run build:prod` (build into `dist/`).
+- Unit tests run with Vitest in a headless browser. Set `CHROME_BIN` to use an installed Chrome, or run
+  `npx playwright install chromium` once.
 
 Notes on the code: `docs/wiki/`. Business rules: `docs/BUSINESS_LOGIC.md`.
 
