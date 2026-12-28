@@ -11,4 +11,4 @@ files: [karma.conf.js, src/test.ts, src/app/app.spec.ts, scripts/server-fetch-re
   image resampling gives small differences between identical runs.
 - Mutation testing with StrykerJS 7.3.0 and the Karma runner, **coverage analysis off**. With `perTest`, the old
   Jasmine hangs and every mutant times out. About half an hour per run.
-- Baseline: **29.07%** (684 of 2353) on Angular 13 and 14, **29.11%** (685 of 2353) on 15. Most survivors are content that no test reads.
+- Baseline: **29.07%** (684 of 2353) on Angular 13 and 14, **29.11%** (685 of 2353) on 15 and 16. Most survivors are content that no test reads.

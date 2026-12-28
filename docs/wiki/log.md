@@ -26,3 +26,14 @@ Architecture page: `docs/architecture/angular-15.html`.
   the owner.
 - Not verified: real phones; maps and charts (Google hosts were blocked where the work was done), so the browser
   walk reported chart errors on Angular 14 and 15 alike.
+
+## 2026-12-28: Angular 15 to 16
+
+No architectural change (same builder, test runner, deploy flow, Node and runtime packages), so no new picture;
+`docs/architecture/angular-15.html` still describes the structure.
+
+- Angular and Material 16.2, Zone.js 0.13; TypeScript 4.9 and Node 18.20.8 unchanged. No source changes.
+- angular-eslint 16 removed two lint presets; copied to `tools/eslint/`. The effective rules are identical.
+- Verified: lint, 47 tests, production build, clean `npm ci`, release-script test; 70 screens against Angular 15
+  (worst 0.011%); mutation score 29.11% before and after. Stylesheet 89 kB to 68 kB, main script 1,350 kB to 1,370 kB.
+- Not verified: real phones; maps and charts (Google hosts blocked), with the same chart errors on 15 and 16.
