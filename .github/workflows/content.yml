@@ -1,0 +1,68 @@
+name: Publish content
+
+# Editors save to the content branch through Pages CMS. This checks the changes, moves them to master (which releases
+# them, see ci.yml), and brings changes on master back to content.
+# "workflow_run" always uses this file as it is on master, whatever the content branch holds.
+on:
+  workflow_run:
+    workflows: [Content saved]
+    types: [completed]
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish-content
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    # RELEASE_PAT lives in this environment, which is restricted to the master branch.
+    environment: release
+    permissions:
+      contents: read
+      issues: write
+    env:
+      REPORT: ${{ github.workspace }}/../report.txt
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: master
+          fetch-depth: 0
+          # Pushes to protected master, like the release job. A push with the default token would also start no release.
+          token: ${{ secrets.RELEASE_PAT }}
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          bash scripts/publish-content.sh
+      # Nobody watches these runs, and Pages CMS does not show them. One issue at a time, closed once all is well.
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TITLE: Edited content could not be published
+          RESULT: ${{ job.status }}
+          OWNER: ${{ github.repository_owner }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          issue=$(gh issue list --state open --limit 100 --json number,title --jq "map(select(.title == \"$TITLE\"))[0].number // empty")
+          if [ "$RESULT" = success ]; then
+            [ -z "$issue" ] || gh issue close "$issue" --comment "Solved: $RUN"
+          elif [ "$RESULT" = failure ]; then
+            {
+              echo 'The live site is unchanged. The edit waits on the `content` branch until this is fixed:'
+              echo '```'
+              tr -d '`' 2> /dev/null < "$REPORT" || echo 'No details, see the run.'
+              echo '```'
+              echo "$RUN"
+            } > "$RUNNER_TEMP/body"
+            if [ -n "$issue" ]; then
+              gh issue comment "$issue" --body-file "$RUNNER_TEMP/body"
+            else
+              gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/body" --assignee "$OWNER"
+            fi
+          fi

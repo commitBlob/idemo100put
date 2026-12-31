@@ -1,0 +1,15 @@
+name: Content saved
+
+# Only a signal: it starts content.yml, which runs from master. This file is read from the content branch, so it must
+# hold no secret and do no work.
+on:
+  push:
+    branches: [content]
+
+permissions: {}
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo 'Saved. The "Publish content" workflow takes over.'

@@ -1,5 +1,6 @@
 # What editors can change in Pages CMS (https://app.pagescms.org). See "Editing content" in README.md.
-# Every save is a commit on master, which publishes the website after the checks pass.
+# Editors save to the "content" branch. .github/workflows/content.yml checks that and publishes it.
+# Change this file on master, by pull request: on "content" it is refused, like everything but texts and photos.
 media:
   - name: photos
     label: Photos
@@ -223,6 +224,8 @@ components:
     options: { maxlength: 120 }
 
 settings:
+  # Hides the editor of this file in Pages CMS.
+  config: false
   site:
     url: https://www.apartmentsdubrovnik-center.com
   content:

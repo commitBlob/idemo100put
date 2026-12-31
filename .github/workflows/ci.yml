@@ -53,6 +53,7 @@ jobs:
       # The server must accept the real package, so a new kind of file fails here and not after the release.
       - run: cd dist && zip -qr ../website.zip .
       - run: bash scripts/server-fetch-release.test.sh website.zip
+      - run: bash scripts/publish-content.test.sh
       # playwright-core is run on the tools Node, whatever .nvmrc builds the app with.
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:

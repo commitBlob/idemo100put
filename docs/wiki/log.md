@@ -173,4 +173,7 @@ Both reported by the owner; neither came from the upgrades.
   each apartment. It showed that upright photos pushed the gallery dots off the screen; fixed.
 - `.pages.yml` and the content files checked with the Pages CMS 3.12.0 source: no errors, and reading and writing a file
   gives the same bytes.
-- Not verified: Pages CMS itself on this repository, and whether its GitHub App gets past the protection of `master`.
+- Pages CMS writes to a `content` branch, not to `master`: a bypass for it would have let an outside service change the
+  live site's code. `publish-content.test.sh` tries code, workflows, links, renames and broken content (all refused), and
+  a release that moves `master` in the middle.
+- Not verified: Pages CMS itself on this repository, and the content workflows on GitHub (they run only from `master`).

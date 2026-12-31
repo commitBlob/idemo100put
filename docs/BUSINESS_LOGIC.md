@@ -33,7 +33,7 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 | `BOOK` | Booking Enquiry | 14 |
 | `SITE` | Site-wide Behaviour | 8 |
 | `GUIDE` | Visitor Guide | 8 |
-| `REL` | Release to the Live Site | 6 |
+| `REL` | Release to the Live Site | 7 |
 
 ## APT — Apartments and Prices
                       
@@ -74,7 +74,7 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 **Status:** Active
 
 **APT-BR-012**
-**Rule:** Content with a missing price, description or address, a missing photo or fewer than six photos is not published; the live site stays as it was.
+**Rule:** Content with a missing price, description or address, a missing photo or fewer than six photos is not published; the live site stays as it was and the owner is told.
 **Why (inferred):** Visitors never see a half-finished page.
 **Confidence:** High
 **Status:** Active
@@ -333,6 +333,12 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 **Confidence:** High  
 **Status:** Active
 
+**REL-BR-007**
+**Rule:** Editors' changes are published without approval, but only apartment texts, prices and photos; any other change arriving that way is refused and the owner is told.
+**Why (inferred):** Decided by the owner on 2026-12-31: the outside editing service must not be able to change the website itself.
+**Confidence:** High
+**Status:** Active
+
 ## Cross-Domain Findings
 
 | Finding | Domains | Suggested action |
@@ -417,5 +423,6 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 | REL-BR-004 | `scripts/server-fetch-release.sh`, `scripts/server-fetch-release.test.sh` | test |
 | REL-BR-005 | `scripts/server-fetch-release.sh`, `scripts/server-fetch-release.test.sh` | roll-back test |
 | REL-BR-006 | `scripts/server-fetch-release.sh` | rejection handling |
+| REL-BR-007 | `scripts/publish-content.sh`, `.github/workflows/content.yml`, `scripts/publish-content.test.sh` | refusal tests |
 
 <!-- baseline: 2d0b642 -->
