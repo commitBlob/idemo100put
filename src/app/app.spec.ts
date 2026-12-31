@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 
 import { AppComponent } from './app.component';
 import { AppModule } from './app.module';
+import { apartments, findApartment } from './shared/apartments/apartments';
 import { ContactFormComponent } from './shared/contact-form/contact-form.component';
 import { DialogsService } from './shared/dialogs/dialogs.service';
 import { LanguagesService } from './shared/languages/languages.service';
@@ -22,6 +23,7 @@ describe('Website pages', () => {
   let router: Router;
   let drawnTitles: string[];
   let originalGoogle: any;
+  let restoreNote: () => void = () => {};
 
   beforeEach(() => {
     drawnTitles = [];
@@ -42,6 +44,8 @@ describe('Website pages', () => {
     fixture.destroy();
     vi.useRealTimers();
     (window as any).google = originalGoogle;
+    restoreNote();
+    restoreNote = () => {};
   });
 
   // Pages are closed inside the test, so a page that leaves a timer running fails it.
@@ -70,6 +74,14 @@ describe('Website pages', () => {
     await pass();
     fixture.detectChanges();
     return page().textContent.replace(/\s+/g, ' ');
+  }
+
+  // An editor may clear the note, so tests that need one bring their own.
+  function withNote(shortName: string, note: string): void {
+    const apartment = findApartment(shortName);
+    const { eng, cro } = apartment;
+    Object.assign(apartment, { eng: { ...eng, note }, cro: { ...cro, note } });
+    restoreNote = () => Object.assign(apartment, { eng, cro });
   }
 
   function page(): HTMLElement {
@@ -107,39 +119,45 @@ describe('Website pages', () => {
     });
   });
 
-  // Prices per night in euros: Jan-Mar and Nov-Dec, Apr, May-Jun and Sep-Oct, Jul-Aug
-  const prices = {
-    lavanda: [90, 100, 150, 170],
-    'old-port': [90, 100, 150, 170],
-    'old-town': [80, 100, 135, 150],
-    'love-and-hope': [110, 140, 180, 200]
-  };
-
-  Object.keys(prices).forEach(name => {
-    it(`shows prices per night for ${name}`, closingPages(async () => {
-      const [winter, april, summer, peak] = prices[name];
-      const text = await open(`/apartments/${name}`);
-      const shown = Array.from(page().querySelectorAll('.pricelist-text')).map(el => parseInt(el.textContent, 10));
+  // Editors change prices, texts and photos at any time, so the tests compare with the content files, not fixed values.
+  apartments.forEach(({ shortName, prices, address }) => {
+    it(`shows the address and prices per night of ${shortName}`, closingPages(async () => {
+      const text = await open(`/apartments/${shortName}`);
+      const shown = Array.from(page().querySelectorAll('.pricelist-text')).map(el => parseFloat(el.textContent));
       expect(shown).toEqual([
-        winter, winter, winter, april, summer, summer, peak, peak, summer, summer, winter, winter
+        prices.jan, prices.feb, prices.mar, prices.apr, prices.may, prices.jun,
+        prices.jul, prices.aug, prices.sep, prices.oct, prices.nov, prices.dec
       ]);
+      expect(page().querySelector('.location_details').textContent).toContain(address);
       expect(text).toContain('Prices are per night.');
-      expect(await open(`/apartments/${name}`, 'cro')).toContain('Cijene su po noćenju.');
+      expect(await open(`/apartments/${shortName}`, 'cro')).toContain('Cijene su po noćenju.');
     }));
   });
+
+  it('shows the cover photo of every apartment on the home page', closingPages(async () => {
+    await open('/welcome');
+    const covers = Array.from(page().querySelectorAll('.apartment_image')).map(image => image.getAttribute('src'));
+    expect(covers).toEqual(apartments.map(apartment => apartment.cover));
+  }));
 
   it('includes the last photo of an apartment in the gallery', closingPages(async () => {
     await open('/apartments/lavanda');
     const openGallery = vi.spyOn(TestBed.inject(DialogsService), 'openGallery').mockImplementation(() => undefined as any);
     (page().querySelector('.image_container') as HTMLElement).click();
     const images = openGallery.mock.lastCall[0];
-    expect(images.length).toBe(10);
-    expect(images[9]).toContain('10.jpg');
+    expect(images).toEqual(findApartment('lavanda').photos);
   }));
 
   it('shows apartment page texts in Croatian', closingPages(async () => {
+    const { cro, facilities } = findApartment('love-and-hope');
+    withNote('love-and-hope', 'Do ulaza vode stepenice.');
     const text = await open('/apartments/love-and-hope', 'cro');
-    ['Cjenik', 'Sadržaji', 'Klima uređaj', 'U blizini', 'Napomena'].forEach(label => expect(text).toContain(label));
+    ['Cjenik', 'Sadržaji', 'U blizini', 'Napomena: Do ulaza vode stepenice.'].forEach(label => expect(text).toContain(label));
+    const names = Array.from(page().querySelectorAll('.facilities_icon_name')).map(el => el.textContent.trim());
+    expect(names).toEqual(facilities.map(facility => facility.cro.trim()));
+    const description = document.createElement('div');
+    description.innerHTML = cro.description;
+    expect(page().querySelector('.apartment_description').textContent).toBe(description.textContent);
   }));
 
   ['/nothing-here', '/apartments/nothing-here', '/surroundings/nothing-here'].forEach(url => {
@@ -175,6 +193,9 @@ describe('Website pages', () => {
   }));
 
   describe('clicks', () => {
+    const photos = findApartment('lavanda').photos;
+    const last = photos[photos.length - 1];
+
     async function click(selector: string, index = 0): Promise<void> {
       (document.querySelectorAll(selector)[index] as HTMLElement).click();
       await render();
@@ -185,20 +206,20 @@ describe('Website pages', () => {
 
     it('moves through the photos with the arrows and dots', closingPages(async () => {
       await open('/apartments/lavanda');
-      const photo = () => document.querySelector('.gallery_active_image img').getAttribute('src').split('/').pop();
+      const photo = () => document.querySelector('.gallery_active_image img').getAttribute('src');
       await click('.image_container', 1);
-      expect(photo()).toBe('2.jpg');
+      expect(photo()).toBe(photos[1]);
       await click('.gallery_chevron_right');
-      expect(photo()).toBe('3.jpg');
+      expect(photo()).toBe(photos[2]);
       await click('.gallery_chevron_left');
       await click('.gallery_chevron_left');
-      expect(photo()).toBe('1.jpg');
+      expect(photo()).toBe(photos[0]);
       await click('.gallery_chevron_left');
-      expect(photo()).toBe('10.jpg');
+      expect(photo()).toBe(last);
       await click('.gallery_chevron_right');
-      expect(photo()).toBe('1.jpg');
+      expect(photo()).toBe(photos[0]);
       await click('.dot', 5);
-      expect(photo()).toBe('6.jpg');
+      expect(photo()).toBe(photos[5]);
       TestBed.inject(MatDialog).closeAll();
       await pass(500);
     }));
@@ -217,23 +238,23 @@ describe('Website pages', () => {
     it('moves through the photos by swiping', closingPages(async () => {
       await open('/apartments/lavanda');
       const image = '.gallery_active_image img';
-      const photo = () => document.querySelector(image).getAttribute('src').split('/').pop();
+      const photo = () => document.querySelector(image).getAttribute('src');
       await click('.image_container', 1);
       await swipe(image, 120);
-      expect(photo(), 'swipe right shows the next photo').toBe('3.jpg');
+      expect(photo(), 'swipe right shows the next photo').toBe(photos[2]);
       await swipe(image, -120);
-      expect(photo(), 'swipe left shows the previous photo').toBe('2.jpg');
+      expect(photo(), 'swipe left shows the previous photo').toBe(photos[1]);
       await swipe('.gallery_chevron_right', 120);
-      expect(photo(), 'a swipe may start on an arrow').toBe('3.jpg');
+      expect(photo(), 'a swipe may start on an arrow').toBe(photos[2]);
       await swipe('.gallery_chevron_left', -120);
       expect(getComputedStyle(document.querySelector('.gallery_active_image')).touchAction,
         'up and down still scrolls, pinching still zooms').toBe('pan-y pinch-zoom');
       await swipe(image, -20);
-      expect(photo(), 'a tap that slips is not a swipe').toBe('2.jpg');
+      expect(photo(), 'a tap that slips is not a swipe').toBe(photos[1]);
       await swipe(image, -60, -200);
-      expect(photo(), 'scrolling up or down is not a swipe').toBe('2.jpg');
+      expect(photo(), 'scrolling up or down is not a swipe').toBe(photos[1]);
       await swipe(image, -120, 0, 'mouse');
-      expect(photo(), 'dragging with a mouse is not a swipe').toBe('2.jpg');
+      expect(photo(), 'dragging with a mouse is not a swipe').toBe(photos[1]);
 
       const element = document.querySelector(image);
       const finger = (type: string, id: number, x: number) => element.dispatchEvent(
@@ -242,7 +263,7 @@ describe('Website pages', () => {
       finger('pointerdown', 2, 260);
       finger('pointerup', 1, 60);
       TestBed.tick();
-      expect(photo(), 'two fingers zoom, they do not swipe').toBe('2.jpg');
+      expect(photo(), 'two fingers zoom, they do not swipe').toBe(photos[1]);
 
       TestBed.inject(MatDialog).closeAll();
       await pass(500);
@@ -251,12 +272,12 @@ describe('Website pages', () => {
     it('swipes through the photos like a carousel, round both ends', closingPages(async () => {
       await open('/apartments/lavanda');
       const image = '.gallery_active_image img';
-      const photo = () => document.querySelector(image).getAttribute('src').split('/').pop();
+      const photo = () => document.querySelector(image).getAttribute('src');
       await click('.image_container', 0);
       await swipe(image, -120);
-      expect(photo(), 'back from the first photo is the last one').toBe('10.jpg');
+      expect(photo(), 'back from the first photo is the last one').toBe(last);
       await swipe(image, 120);
-      expect(photo(), 'on from the last photo is the first one').toBe('1.jpg');
+      expect(photo(), 'on from the last photo is the first one').toBe(photos[0]);
       TestBed.inject(MatDialog).closeAll();
       await pass(500);
     }));
@@ -276,7 +297,14 @@ describe('Website pages', () => {
       random.mockRestore();
     }));
 
+    it('shows no note box without a note', closingPages(async () => {
+      withNote('love-and-hope', undefined);
+      await open('/apartments/love-and-hope');
+      expect(page().querySelector('.warning_block')).toBeNull();
+    }));
+
     it('closes the note on an apartment page', closingPages(async () => {
+      withNote('love-and-hope', 'Stairs lead to the entrance.');
       await open('/apartments/love-and-hope');
       const note = page().querySelector('.warning_block');
       expect(getComputedStyle(note).animationName).toBe('none');

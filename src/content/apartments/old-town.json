@@ -1,0 +1,72 @@
+{
+  "address": "Zvijezdićeva ul. 15, 20000 Dubrovnik, Croatia",
+  "cover": "/assets/images/apartments/old-town/cover.jpg",
+  "photos": [
+    "/assets/images/apartments/old-town/1.jpg",
+    "/assets/images/apartments/old-town/2.jpg",
+    "/assets/images/apartments/old-town/3.jpg",
+    "/assets/images/apartments/old-town/4.jpg",
+    "/assets/images/apartments/old-town/5.jpg",
+    "/assets/images/apartments/old-town/6.jpg",
+    "/assets/images/apartments/old-town/7.jpg",
+    "/assets/images/apartments/old-town/8.jpg",
+    "/assets/images/apartments/old-town/9.jpg",
+    "/assets/images/apartments/old-town/10.jpg",
+    "/assets/images/apartments/old-town/11.jpg",
+    "/assets/images/apartments/old-town/12.jpg",
+    "/assets/images/apartments/old-town/13.jpg",
+    "/assets/images/apartments/old-town/14.jpg",
+    "/assets/images/apartments/old-town/15.jpg",
+    "/assets/images/apartments/old-town/16.jpg",
+    "/assets/images/apartments/old-town/17.jpg"
+  ],
+  "prices": {
+    "jan": 80,
+    "feb": 80,
+    "mar": 80,
+    "apr": 100,
+    "may": 135,
+    "jun": 135,
+    "jul": 150,
+    "aug": 150,
+    "sep": 135,
+    "oct": 135,
+    "nov": 80,
+    "dec": 80
+  },
+  "facilities": [
+    {
+      "icon": "ac_unit",
+      "eng": "AC",
+      "cro": "Klima uređaj"
+    },
+    {
+      "icon": "wifi",
+      "eng": "WiFi",
+      "cro": "WiFi"
+    },
+    {
+      "icon": "whatshot",
+      "eng": "Heating",
+      "cro": "Grijanje"
+    },
+    {
+      "icon": "tv",
+      "eng": "SAT TV",
+      "cro": "SAT TV"
+    },
+    {
+      "icon": "smoke_free",
+      "eng": "No smoking",
+      "cro": "Zabranjeno pušenje"
+    }
+  ],
+  "eng": {
+    "description": "<p>The apartment is situated in the Old Town of Dubrovnik, surrounded by the city walls, just a couple of stairs away from the Stradun – the centre of all events.</p><p>The apartment is part of an old stone house that has been the Šutalo family’s property since the 16th century. During your stay at our apartment you will be surrounded by over a hundred years of history related to the city’s Old Town.</p><p>The closest beach Buža 1 - where you can buy a cold drink, relax, and enjoy the sunshine by the sea - is only 50 meters from the apartment, and it happens to be one of the most romantic spots in the city. Another beach - Buža 2 - is just 200 meters away, while the long sandy beach of Banje with many facilities is a 10-minute walk from the apartment. The nearest green market and grocery store is only 100 meters from the apartment, while banks, exchange offices, post offices, shops, and the local bus station can be found within 200 meters.</p><p>We can also help you organize transfer from and to Dubrovnik Airport if necessary.</p>",
+    "note": "As there are a couple of sets of stairs leading to the entrance we don't recommend it for guests with walking disabilities."
+  },
+  "cro": {
+    "description": "<p>Apartman se nalazi u srcu Dubrovnika, svega nekoliko skalina od centra svih događanja - Straduna.</p><p>Dio je kamene kuće koja je u vlasništvu obitelji Šutalo od 16. stoljeća.</p> <p>Najbliže mjesto za kupanje su Buža stijene gdje se nalazi i Buža bar, koji je poznat kao jedno od najromantičnijih mjesta u Gradu. 200 metara od apartmana nalazi se Buža 2 na kojoj se možete također okupati i uživati u koktelu ili hladnom piću. Pješčana plaža Banje je svega 10 minuta hoda. Najbliža butiga i placa su udaljeni 100 metara. Banke, mjenjačnice, pošta, različiti restorani i kafići nalaze se u radijusu od 200 metara.</p><p>Po potrebi vam možemo pomoći organizirati prijevoz od Zračne luke Dubrovnik i natrag.</p>",
+    "note": "Za goste s poteškoćama u kretanju ne preporučavamo ovaj apartman jer do apartmana ima puno skalina kao i svugdje u Starome Gradu."
+  }
+}

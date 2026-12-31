@@ -3,8 +3,12 @@ import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/
 
 // Models
 import { Markers } from './markers/markers.interface';
+import { findApartment } from '../apartments/apartments';
 
 declare var google: any;
+
+// Google shows the description as HTML, and editors type the address.
+const addressOf = (shortName: string) => findApartment(shortName).address.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
 @Component({
   selector: 'app-maps',
@@ -21,28 +25,28 @@ export class GoogleMapsComponent implements OnInit, OnDestroy {
       latitude: 42.641656,
       longitude: 18.118510,
       title: 'Lavanda',
-      description: '<h3>Lavanda</h3><p>Address: Ul. Vicka Lovrina 2, 20000 Dubrovnik, Croatia</p>'
+      description: `<h3>Lavanda</h3><p>Address: ${addressOf('lavanda')}</p>`
     },
     {
       label: 'B',
       latitude: 42.6420,
       longitude: 18.1209,
       title: 'Love & Hope',
-      description: '<h3>Love & Hope</h3><p>Address: Dubrovačkog odreda 16, 20000 Dubrovnik, Croatia</p>'
+      description: `<h3>Love & Hope</h3><p>Address: ${addressOf('love-and-hope')}</p>`
     },
     {
       label: 'C',
       latitude: 42.641666,
       longitude: 18.118516,
       title: 'Old Port',
-      description: '<h3>Old Port</h3><p>Address: Ul. Vicka Lovrina 2, 20000 Dubrovnik, Croatia</p>'
+      description: `<h3>Old Port</h3><p>Address: ${addressOf('old-port')}</p>`
     },
     {
       label: 'D',
       latitude: 42.639793,
       longitude: 18.107729,
       title: 'Apartment Dubrovnik Center',
-      description: '<h3>Apartment Dubrovnik Center</h3><p>Address: Zvijezdićeva ul. 15, 20000 Dubrovnik, Croatia</p>'
+      description: `<h3>Apartment Dubrovnik Center</h3><p>Address: ${addressOf('old-town')}</p>`
     }
   ];
 

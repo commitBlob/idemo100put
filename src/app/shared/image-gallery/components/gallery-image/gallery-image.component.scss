@@ -9,7 +9,8 @@
 
     img {
       max-width: 100%;
-      max-height: 100%;
+      // Upright phone photos would push the dots off the screen.
+      max-height: calc(100vh - 150px);
     }
 
     .gallery_chevron_left, .gallery_chevron_right {

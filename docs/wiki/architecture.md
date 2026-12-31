@@ -1,5 +1,5 @@
 ---
-files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/app/shared/languages/languages.service.ts, src/app/shared/labels/labels.data.ts, src/index.html, src/main.ts]
+files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/app/shared/languages/languages.service.ts, src/app/shared/labels/labels.data.ts, src/index.html, src/main.ts, src/app/shared/apartments/apartments.ts, src/content/apartments/lavanda.json, .pages.yml]
 ---
 # Architecture
 
@@ -8,7 +8,10 @@ files: [src/app/app.module.ts, src/app/shared/routes/route-definitions.ts, src/a
   the production build. CI's browser walk does.
 - Templates use `@if` and `@for`. A loop over a list built on every check (`generateArray`) must track a key,
   not the object, or its elements are rebuilt each time.
-- Content is in TypeScript files; there is no content server. Services that call `./api/...` for content are left over
+- Apartment content (prices, texts, facilities, address, photo lists, covers) is JSON in `src/content/apartments/`, edited
+  through Pages CMS and compiled into the build. `apartments.ts` adds the names, which the form does not offer: they are
+  also in the enquiry form and the map. Adding an apartment still needs code.
+- Other content is in TypeScript files; there is no content server. Services that call `./api/...` for content are left over
   and unused or failing (About Us page).
 - The only server call that works is `POST ./api/contactform.php`. That script is not in the repository.
 - Language: `LanguagesService` pushes `eng` or `cro`; components pick their own text, shared labels use the `label` pipe.

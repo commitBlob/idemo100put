@@ -3,7 +3,7 @@ files: [angular.json, src/app/app.spec.ts, src/styles/buttons.spec.ts, scripts/s
 ---
 # Testing
 
-`npm run lint`, `npm test` (65 tests), `npm run build:prod`, then CI's end-to-end tests, browser walk and
+`npm run lint`, `npm test` (68 tests), `npm run build:prod`, then CI's end-to-end tests, browser walk and
 release-script test.
 
 Unit tests run with Vitest (`@angular/build:unit-test`) in headless Chromium. `CHROME_BIN` points it at an installed
@@ -24,6 +24,10 @@ match what was built. The host check still looked for `main.HASH.js` a whole upg
 The browser walk runs the production build with the real Google scripts, and again after the release build. Unit
 tests are compiled differently and stayed green on Angular 20 while every page of the built site was broken. The walk
 also hovers the booking date picker and swipes the photos with real touches: unit tests cannot do either.
+
+**Never write today's prices, texts or photo names into a test.** Editors change them, a failing test blocks every
+release, and they cannot see why. Compare with the files in `src/content/apartments/`, or give the test its own content
+(`withNote` in `app.spec.ts`).
 
 ## Extra gates for an upgrade (not kept in the repository)
 

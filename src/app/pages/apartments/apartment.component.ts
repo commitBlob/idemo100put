@@ -8,9 +8,8 @@ import { ApartmentDetailsService } from './apartment-details/apartment-details.s
 import { LanguagesService } from '../../shared/languages/languages.service';
 
 // Models
-import { ApartmentDetails } from './apartment-details/apartment-details.interface';
+import { Apartment, findApartment } from '../../shared/apartments/apartments';
 import { NearbyPlaces } from './apartment-details/nearby-places.interface';
-import { apartmentsData } from './apartment-details/apartments.data';
 import { nearbyPlacesData } from './apartment-details/nearby-places.data';
 
 @Component({
@@ -23,8 +22,7 @@ export class ApartmentComponent implements OnInit, OnDestroy {
   private sub: any;
   langSubscription: Subscription;
   language: string;
-  allApartments: ApartmentDetails[] = apartmentsData;
-  apartmentsData: ApartmentDetails;
+  apartment: Apartment;
   nearbyPlaces: NearbyPlaces[];
 
   constructor(private route: ActivatedRoute,
@@ -34,7 +32,7 @@ export class ApartmentComponent implements OnInit, OnDestroy {
 
     this.sub = this.route.params.subscribe(params => {
       this.apartmentName = params['apartmentName'];
-      if (!apartmentsData.some(apartment => apartment.shortName === this.apartmentName)) {
+      if (!findApartment(this.apartmentName)) {
         this.router.navigate(['four-oh-four'], { skipLocationChange: true });
       }
     });
@@ -43,7 +41,7 @@ export class ApartmentComponent implements OnInit, OnDestroy {
       (value) => {
         if (this.language !== value) {
           this.language = value;
-          this.getApartmentData(this.apartmentName, this.language);
+          this.apartment = findApartment(this.apartmentName);
         }
       }
     );
@@ -59,16 +57,8 @@ export class ApartmentComponent implements OnInit, OnDestroy {
     this.langSubscription.unsubscribe();
   }
 
-  public getApartmentData(apName, lang) {
-    this.apartmentsData = apartmentsData.find((apartment) => apartment.language === lang && apartment.shortName === apName);
-  }
-
   public getNearbyPlaces(apartment) {
     this.nearbyPlaces = nearbyPlacesData.filter(place => place.apartmentName === apartment);
-  }
-
-  public generateArray(obj) {
-    return Object.keys(obj).map((key) => ({key, value: obj[key]}));
   }
 
   closeBlock(event) {

@@ -5,7 +5,6 @@ import { Observable, of, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 
 // App specific
-import { ApartmentDetails } from './apartment-details.interface';
 import { NearbyPlaces } from './nearby-places.interface';
 
 @Injectable()

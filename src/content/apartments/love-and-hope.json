@@ -1,0 +1,87 @@
+{
+  "address": "Dubrovačkog odreda 16, 20000 Dubrovnik, Croatia",
+  "cover": "/assets/images/apartments/love-and-hope/cover.jpg",
+  "photos": [
+    "/assets/images/apartments/love-and-hope/1.jpg",
+    "/assets/images/apartments/love-and-hope/2.jpg",
+    "/assets/images/apartments/love-and-hope/3.jpg",
+    "/assets/images/apartments/love-and-hope/4.jpg",
+    "/assets/images/apartments/love-and-hope/5.jpg",
+    "/assets/images/apartments/love-and-hope/6.jpg",
+    "/assets/images/apartments/love-and-hope/7.jpg",
+    "/assets/images/apartments/love-and-hope/8.jpg",
+    "/assets/images/apartments/love-and-hope/9.jpg",
+    "/assets/images/apartments/love-and-hope/10.jpg",
+    "/assets/images/apartments/love-and-hope/11.jpg",
+    "/assets/images/apartments/love-and-hope/12.jpg",
+    "/assets/images/apartments/love-and-hope/13.jpg",
+    "/assets/images/apartments/love-and-hope/14.jpg",
+    "/assets/images/apartments/love-and-hope/15.jpg",
+    "/assets/images/apartments/love-and-hope/16.jpg",
+    "/assets/images/apartments/love-and-hope/17.jpg",
+    "/assets/images/apartments/love-and-hope/18.jpg",
+    "/assets/images/apartments/love-and-hope/19.jpg",
+    "/assets/images/apartments/love-and-hope/20.jpg",
+    "/assets/images/apartments/love-and-hope/21.jpg",
+    "/assets/images/apartments/love-and-hope/22.jpg",
+    "/assets/images/apartments/love-and-hope/23.jpg",
+    "/assets/images/apartments/love-and-hope/24.jpg",
+    "/assets/images/apartments/love-and-hope/25.jpg",
+    "/assets/images/apartments/love-and-hope/26.jpg",
+    "/assets/images/apartments/love-and-hope/27.jpg"
+  ],
+  "prices": {
+    "jan": 110,
+    "feb": 110,
+    "mar": 110,
+    "apr": 140,
+    "may": 180,
+    "jun": 180,
+    "jul": 200,
+    "aug": 200,
+    "sep": 180,
+    "oct": 180,
+    "nov": 110,
+    "dec": 110
+  },
+  "facilities": [
+    {
+      "icon": "ac_unit",
+      "eng": "AC",
+      "cro": "Klima uređaj"
+    },
+    {
+      "icon": "wifi",
+      "eng": "WiFi",
+      "cro": "WiFi"
+    },
+    {
+      "icon": "whatshot",
+      "eng": "Heating",
+      "cro": "Grijanje"
+    },
+    {
+      "icon": "local_laundry_service",
+      "eng": "Laundry machine",
+      "cro": "Perilica rublja"
+    },
+    {
+      "icon": "tv",
+      "eng": "SAT TV",
+      "cro": "SAT TV"
+    },
+    {
+      "icon": "smoke_free",
+      "eng": "No smoking",
+      "cro": "Zabranjeno pušenje"
+    }
+  ],
+  "eng": {
+    "description": "<p>The apartment is situated in the most beautiful part of the city – Ploče, and it has a breathtaking view of the Old Town, as well as the endless sea with Island Lokrum.</p><p>Thanks to its great location Ploče Gate can be reached within 10 minutes on foot, while another entrance to the Old Town, Pile Gate is only 1.4 km away.</p><p>The nearest coffee shop and grocery store is 300 metres away, while ATMs, restaurants, and different beaches can be reached within 500 metres.</p><p>We can also help you organize transfer from and to Dubrovnik Airport if necessary.</p>",
+    "note": "Please note, that there are 4 sets of stairs leading to the entrance, hence it’s not wheelchair accessible."
+  },
+  "cro": {
+    "description": "<p>Apartman se nalazi u najljepšem dijelu Dubrovnika - Ploče, sa pogledom na Stari Grad, otok Lokrum, i kristalno čisto more.</p><p>Apartman je udaljen od Starog Grada svega 10 minuta pješačenja. Najbliža butiga je udaljena svega 300 metara, dok su razni restorani i plaže udaljeni 500 metara.</p><p>Po potrebi vam možemo pomoći organizirati prijevoz od Zračne luke Dubrovnik i natrag.</p>",
+    "note": "Do ulaza vode 4 niza stepenica, stoga apartman nije pristupačan osobama u invalidskim kolicima."
+  }
+}

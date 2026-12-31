@@ -6,6 +6,7 @@
     "sourceMap": true,
     "declaration": false,
     "moduleResolution": "bundler",
+    "resolveJsonModule": true,
     "strict": false,
     "experimentalDecorators": true,
     "target": "ES2022",

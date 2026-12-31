@@ -5,7 +5,6 @@ import { RouterModule } from '@angular/router';
 
 // App specific
 import { TabsNavigationComponent } from './tabs_navigation.component';
-import { TabsNavigationService } from './tabs_navigation.service';
 
 @NgModule({
   imports: [
@@ -17,9 +16,6 @@ import { TabsNavigationService } from './tabs_navigation.service';
   ],
   exports: [
     TabsNavigationComponent
-  ],
-  providers: [
-    TabsNavigationService
   ]
 })
 

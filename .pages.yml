@@ -1,0 +1,238 @@
+# What editors can change in Pages CMS (https://app.pagescms.org). See "Editing content" in README.md.
+# Editors save to the "content" branch. .github/workflows/content.yml checks that and publishes it.
+# Change this file on master, by pull request: on "content" it is refused, like everything but texts and photos.
+media:
+  - name: photos
+    label: Photos
+    icon: Image01
+    input: src/assets/images/apartments
+    output: /assets/images/apartments
+    extensions: [jpg, jpeg, png, webp]
+    maxsize: 15MB
+    # The server refuses file names with spaces or accents, and phones reuse names.
+    rename: random
+    commit:
+      templates:
+        create: 'chore(photos): add {filename}'
+        update: 'chore(photos): replace {filename}'
+        delete: 'chore(photos): delete {filename}'
+        rename: 'chore(photos): rename {oldFilename} to {newFilename}'
+
+content:
+  - name: love-and-hope
+    label: Love & Hope
+    icon: Building03
+    type: file
+    path: src/content/apartments/love-and-hope.json
+    operations: false
+    site:
+      path: /apartments/love-and-hope
+    fields:
+      - name: prices
+        component: prices
+      - name: photos
+        component: photos
+        options:
+          path: src/assets/images/apartments/love-and-hope
+          multiple: { min: 6, max: 60 }
+          unique: true
+      - name: cover
+        component: cover
+        options:
+          path: src/assets/images/apartments/love-and-hope
+      - name: eng
+        component: text
+        label: English
+      - name: cro
+        component: text
+        label: Croatian
+      - name: facilities
+        component: facilities
+      - name: address
+        component: address
+
+  - name: lavanda
+    label: Lavanda
+    icon: Building03
+    type: file
+    path: src/content/apartments/lavanda.json
+    operations: false
+    site:
+      path: /apartments/lavanda
+    fields:
+      - name: prices
+        component: prices
+      - name: photos
+        component: photos
+        options:
+          path: src/assets/images/apartments/lavanda
+          multiple: { min: 6, max: 60 }
+          unique: true
+      - name: cover
+        component: cover
+        options:
+          path: src/assets/images/apartments/lavanda
+      - name: eng
+        component: text
+        label: English
+      - name: cro
+        component: text
+        label: Croatian
+      - name: facilities
+        component: facilities
+      - name: address
+        component: address
+
+  - name: old-port
+    label: Old Port
+    icon: Building03
+    type: file
+    path: src/content/apartments/old-port.json
+    operations: false
+    site:
+      path: /apartments/old-port
+    fields:
+      - name: prices
+        component: prices
+      - name: photos
+        component: photos
+        options:
+          path: src/assets/images/apartments/old-port
+          multiple: { min: 6, max: 60 }
+          unique: true
+      - name: cover
+        component: cover
+        options:
+          path: src/assets/images/apartments/old-port
+      - name: eng
+        component: text
+        label: English
+      - name: cro
+        component: text
+        label: Croatian
+      - name: facilities
+        component: facilities
+      - name: address
+        component: address
+
+  - name: old-town
+    label: Dubrovnik Center
+    icon: Building03
+    type: file
+    path: src/content/apartments/old-town.json
+    operations: false
+    site:
+      path: /apartments/old-town
+    fields:
+      - name: prices
+        component: prices
+      - name: photos
+        component: photos
+        options:
+          path: src/assets/images/apartments/old-town
+          multiple: { min: 6, max: 60 }
+          unique: true
+      - name: cover
+        component: cover
+        options:
+          path: src/assets/images/apartments/old-town
+      - name: eng
+        component: text
+        label: English
+      - name: cro
+        component: text
+        label: Croatian
+      - name: facilities
+        component: facilities
+      - name: address
+        component: address
+
+components:
+  prices:
+    type: object
+    label: Prices per night (€)
+    required: true
+    fields:
+      - { name: jan, label: January, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: feb, label: February, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: mar, label: March, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: apr, label: April, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: may, label: May, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: jun, label: June, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: jul, label: July, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: aug, label: August, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: sep, label: September, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: oct, label: October, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: nov, label: November, type: number, required: true, options: { min: 1, max: 5000 } }
+      - { name: dec, label: December, type: number, required: true, options: { min: 1, max: 5000 } }
+  photos:
+    type: image
+    label: Photos
+    description: The first six are the preview on the apartment page. Drag to change the order. At least six are needed.
+    required: true
+  cover:
+    type: image
+    label: Cover photo
+    description: Shown on the home page. The edges may be cut off to fit; on phones it is a circle.
+    required: true
+  text:
+    type: object
+    required: true
+    fields:
+      - name: description
+        label: Description
+        type: rich-text
+        required: true
+        options:
+          format: html
+          switcher: false
+          media: false
+      - name: note
+        label: Note
+        description: Shown in a warning box, for example about stairs. Leave empty for no box.
+        type: text
+        options: { maxlength: 400 }
+  facilities:
+    type: object
+    label: Facilities
+    list:
+      collapsible: { collapsed: true, summary: '{eng}' }
+    fields:
+      - name: icon
+        label: Icon
+        type: select
+        required: true
+        options:
+          values:
+            - { value: ac_unit, label: Air conditioning }
+            - { value: wifi, label: WiFi }
+            - { value: whatshot, label: Heating }
+            - { value: local_laundry_service, label: Laundry }
+            - { value: local_parking, label: Parking }
+            - { value: tv, label: TV }
+            - { value: kitchen, label: Kitchen }
+            - { value: balcony, label: Balcony or terrace }
+            - { value: smoke_free, label: No smoking (red) }
+            - { value: check_circle, label: Anything else (tick) }
+      - { name: eng, label: English, type: string, required: true, options: { maxlength: 40 } }
+      - { name: cro, label: Croatian, type: string, required: true, options: { maxlength: 40 } }
+  address:
+    type: string
+    label: Address
+    description: Also shown on the map. The map pin does not move with it.
+    required: true
+    options: { maxlength: 120 }
+
+settings:
+  # Hides the editor of this file in Pages CMS.
+  config: false
+  site:
+    url: https://www.apartmentsdubrovnik-center.com
+  content:
+    # Keep anything in the files that this form does not know about.
+    merge: true
+  commit:
+    # This repository is public: "user" would publish editors' e-mail addresses.
+    identity: app
+    templates:
+      update: 'content({name}): update from Pages CMS'

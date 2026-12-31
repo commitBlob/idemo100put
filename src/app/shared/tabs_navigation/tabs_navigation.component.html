@@ -1,8 +1,8 @@
 
 <nav role='navigation' class="tabs_wrapper fade_in">
-  @for (links of apartmentList; track links) {
-    <div class="tab_button tabs" [routerLink]="['/apartments', links.apartmentShortName]">
-      <span>{{links.apartmentName}}</span>
+  @for (apartment of apartments; track apartment.shortName) {
+    <div class="tab_button tabs" [routerLink]="['/apartments', apartment.shortName]">
+      <span>{{apartment.fullName}}</span>
     </div>
   }
 </nav>
