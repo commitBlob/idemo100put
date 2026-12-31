@@ -1,5 +1,5 @@
 ---
-files: [.nvmrc, .browserslistrc, .github/workflows/ci.yml, .releaserc.json, scripts/set-version.js, scripts/server-fetch-release.sh, scripts/browser-walk.js]
+files: [.nvmrc, .browserslistrc, .github/workflows/ci.yml, .releaserc.json, scripts/set-version.js, scripts/server-fetch-release.sh, scripts/browser-walk.js, scripts/check-content.js, scripts/shrink-photos.js]
 ---
 # Build and release
 
@@ -8,6 +8,11 @@ files: [.nvmrc, .browserslistrc, .github/workflows/ci.yml, .releaserc.json, scri
   `.nvmrc`, so the two can move separately.
 - Browsers: see `.browserslistrc` (releases from about 2023). Zone.js is the only polyfill.
 - `build:prod` deletes `dist/prerendered-routes.json`: the server's script rejects `.json` files.
+- `check-content.js` runs before the unit tests and the production build. `shrink-photos.js` runs after the build, on `dist/`
+  only: longest side 1600 px, GPS data removed, other photos untouched.
+- Pages CMS gives uploads random names (`rename: random`), because one name with a space or an accent makes the server
+  refuse the whole release.
+- The server never deletes old photos: one removed from a gallery can still be opened by its address.
 - The build downloads Google Fonts CSS and copies it into the output, so it needs network access.
-- Merging to `master` publishes the live site: `feat`, `fix`, `perf`, `chore(upgrade)` and `chore(deps)` release.
+- Merging to `master` publishes the live site: `feat`, `fix`, `perf`, `content`, `chore(upgrade)` and `chore(deps)` release.
 - The server pulls releases itself; details and roll-back are in the root README.

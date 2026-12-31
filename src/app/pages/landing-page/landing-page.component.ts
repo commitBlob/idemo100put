@@ -4,7 +4,7 @@ import { Subscription } from 'rxjs';
 
 // App specific
 import { ApartmentService } from '../../shared/apartments-service/apartments.service';
-import { GlobalVariables } from '../../globals';
+import { apartments } from '../../shared/apartments/apartments';
 import { LanguagesService } from '../../shared/languages/languages.service';
 
 @Component({
@@ -17,28 +17,7 @@ export class LandingPageComponent implements OnInit, OnDestroy {
   landingPageContent: any;
   language: string;
   langSubscription: Subscription;
-  apartmentsData = [
-    {
-      apartmentShortName: 'love-and-hope',
-      apartmentImage: `${GlobalVariables.imagesPath}/ap_LandH.jpg`,
-      apartmentName: 'Love & Hope'
-    },
-    {
-      apartmentShortName: 'lavanda',
-      apartmentImage: `${GlobalVariables.imagesPath}/ap_lavanda.jpg`,
-      apartmentName: 'Lavanda'
-    },
-    {
-      apartmentShortName: 'old-port',
-      apartmentImage: `${GlobalVariables.imagesPath}/ap_old_port.jpg`,
-      apartmentName: 'Old Port'
-    },
-    {
-      apartmentShortName: 'old-town',
-      apartmentImage: `${GlobalVariables.imagesPath}/ap_old_town.jpg`,
-      apartmentName: 'Apartment Dubrovnik Center'
-    },
-  ];
+  apartments = apartments;
   errorMessage: string;
 
   constructor(private  aptSer: ApartmentService,
@@ -55,7 +34,6 @@ export class LandingPageComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.languageService.getLanguage();
-    sessionStorage.setItem('apartmentsData', JSON.stringify(this.apartmentsData));
   }
 
   getContent(language): void {

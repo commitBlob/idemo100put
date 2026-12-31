@@ -120,6 +120,8 @@ const pages = ['welcome', 'cro-facts', 'du-facts', 'apartments/lavanda', 'locati
   const photoSwipe = walk(async (page, report) => {
     const problems = [];
     await page.goto(`${base}/apartments/lavanda`);
+    // The preview shows the first photos in order. Editors change them, so read them from the page.
+    const [, second, third] = await page.locator('.image_element').evaluateAll(images => images.map(image => image.getAttribute('src')));
     await page.click('.image_container >> nth=1');
     const photo = page.locator('.gallery_active_image img');
     await photo.waitFor();
@@ -136,12 +138,12 @@ const pages = ['welcome', 'cro-facts', 'du-facts', 'apartments/lavanda', 'locati
       }
       await send('touchEnd');
       await page.waitForTimeout(500);
-      return (await photo.getAttribute('src')).split('/').pop();
+      return photo.getAttribute('src');
     };
     // Right goes forward, left goes back (starting on the second photo).
     const after = [await swipe(1), await swipe(-1)];
-    if (after.join() !== '3.jpg,2.jpg') {
-      problems.push(`swiping the photos showed ${after.join(' then ')}, not 3.jpg then 2.jpg`);
+    if (!third || after.join() !== `${third},${second}`) {
+      problems.push(`swiping the photos showed ${after.join(' then ')}, not ${third} then ${second}`);
     }
     await report('photo swipe', problems);
   }, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

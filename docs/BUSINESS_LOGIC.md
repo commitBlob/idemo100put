@@ -4,7 +4,7 @@
 |---|---|
 | Generated | 2026-12-27 |
 | Model | Claude (see the pull request session) |
-| Test suite | 65 unit tests (Vitest), 21 end-to-end tests (Playwright) and a release-script test |
+| Test suite | 68 unit tests (Vitest), 21 end-to-end tests (Playwright) and a release-script test |
 | Confidence ceiling | **High** (tests cover prices, form sending, pages and releases; much else rests on code alone) |
 
 ## Contents
@@ -23,13 +23,13 @@
 
 ## What This System Is
 
-A public website for a family's four holiday apartments in Dubrovnik. It shows each apartment, its photos and nightly prices, and gives guests information about the town and its surroundings. Visitors can send an enquiry in English or Croatian. It does not take bookings or payments and has no accounts or administration screens. Changes to content are made by changing the site's code.
+A public website for a family's four holiday apartments in Dubrovnik. It shows each apartment, its photos and nightly prices, and gives guests information about the town and its surroundings. Visitors can send an enquiry in English or Croatian. It does not take bookings or payments and has no visitor accounts. The owners change apartment content (prices, texts, facilities, addresses and photos) in Pages CMS, an outside editing service; everything else is changed in the site's code.
 
 ## Domain Map
 
 | Mnemonic | Domain | Rules |
 |---|---|---|
-| `APT` | Apartments and Prices | 11 |
+| `APT` | Apartments and Prices | 10 |
 | `BOOK` | Booking Enquiry | 14 |
 | `SITE` | Site-wide Behaviour | 8 |
 | `GUIDE` | Visitor Guide | 8 |
@@ -56,37 +56,29 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 **Status:** Active
                 
 **APT-BR-004**                
-**Rule:** Lavanda and Old Port charge the same: 90 € January to March and November to December, 100 € April, 150 € May, June, September and October, 170 € July and August.                
-**Why (inferred):** Inferred: comparable flats in the same building.                
+**Rule:** Editors set the price of every apartment for every month; all twelve are required and must be above zero.                
+**Why (inferred):** Decided by the owner on 2026-12-31. The current prices are in the content files, not here.                
 **Confidence:** High                
 **Status:** Active
               
-**APT-BR-005**              
-**Rule:** Dubrovnik Center charges 80 €, 100 €, 135 € and 150 € for the same four periods.              
-**Why (inferred):** Inferred: Old Town flat priced below the others.              
-**Confidence:** High              
-**Status:** Active
-            
-**APT-BR-006**            
-**Rule:** Love & Hope charges 110 €, 140 €, 180 € and 200 € for the same four periods.            
-**Why (inferred):** Inferred: the premium flat.            
-**Confidence:** High            
-**Status:** Active
-          
 **APT-BR-007**          
-**Rule:** An apartment page previews the first six photos; opening one shows the whole set (Dubrovnik Center 17, Love & Hope 27, Old Port 11, Lavanda 10).          
+**Rule:** An apartment page previews the first six photos; opening one shows the whole set. Each apartment needs at least six photos.          
 **Why (inferred):** Inferred: keeps the page short.          
 **Confidence:** High          
 **Status:** Active
         
-**APT-LH-001**        
-**Rule:** The number of photos for each apartment is typed in by hand; a new photo is not shown until the number is raised.        
-**Why (inferred):** Not a policy.        
-**Confidence:** High        
-**Status:** Active        
-**Likely original problem:** A web page cannot list a folder of files by itself.        
-**Workaround context:** Numbered file names must have no gaps.
-      
+**APT-BR-011**
+**Rule:** Editors choose the photos, their order and the cover photo. Large photos are made smaller, and the place where a photo was taken is removed from the published copy.
+**Why (inferred):** Decided by the owner on 2026-12-31.
+**Confidence:** High
+**Status:** Active
+
+**APT-BR-012**
+**Rule:** Content with a missing price, description or address, a missing photo or fewer than six photos is not published; the live site stays as it was.
+**Why (inferred):** Visitors never see a half-finished page.
+**Confidence:** High
+**Status:** Active
+
 **APT-BR-008**      
 **Rule:** An apartment may carry an access warning (stairs, wheelchair access), which the visitor can dismiss.      
 **Why (inferred):** Inferred: sets expectations before booking.      
@@ -306,7 +298,7 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 ## REL — Release to the Live Site
             
 **REL-BR-001**            
-**Rule:** Every accepted change to the main line is tested and built; only changes marked as a feature, fix, speed improvement, upgrade or dependency update create a new release.            
+**Rule:** Every accepted change to the main line is tested and built; only changes marked as content, a feature, fix, speed improvement, upgrade or dependency update create a new release.            
 **Why (inferred):** Documentation changes need not republish.            
 **Confidence:** High            
 **Status:** Active
@@ -346,7 +338,7 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 | Finding | Domains | Suggested action |
 |---|---|---|
 | The enquiry form collects name, e-mail and message, but the site has no privacy notice and the policy page is empty. EU data protection law applies. | BOOK, SITE | Publish a short privacy notice. |
-| Apartment names, addresses and the apartment list are typed separately in the price list, galleries, map, enquiry form and apartment pages. The fourth flat is "Dubrovnik Center" in one place and "Apartment Dubrovnik Center" in others. | APT, BOOK, GUIDE | Keep one list. |
+| Apartment names are typed separately in the map, the enquiry form and the apartment list. The fourth flat is "Dubrovnik Center" in one place and "Apartment Dubrovnik Center" in others. | APT, BOOK, GUIDE | Keep one list. |
 | Several server requests remain for content that no server provides. | SITE, GUIDE | Remove them. |
 
 ## Open Questions
@@ -379,16 +371,15 @@ A public website for a family's four holiday apartments in Dubrovnik. It shows e
 
 | Rule ID | File(s) | Key lines / evidence |
 |---|---|---|
-| APT-BR-001 | `src/app/pages/apartments/apartment-details/apartments.data.ts`, `src/app/app.spec.ts` | apartment records |
+| APT-BR-001 | `src/content/apartments/`, `src/app/shared/apartments/apartments.ts`, `src/app/app.spec.ts` | apartment records |
 | APT-BR-002 | `src/app/shared/pricelist/pricelist.component.ts`, `src/app/shared/pricelist/pricelist.component.html`, `src/app/app.spec.ts` | price tests |
-| APT-BR-003 | `src/app/shared/pricelist/pricelist.component.ts` | fixed table |
-| APT-BR-004 | `src/app/shared/pricelist/pricelist.component.ts`, `src/app/app.spec.ts` | price tests |
-| APT-BR-005 | `src/app/shared/pricelist/pricelist.component.ts`, `src/app/app.spec.ts` | price tests |
-| APT-BR-006 | `src/app/shared/pricelist/pricelist.component.ts`, `src/app/app.spec.ts` | price tests |
+| APT-BR-003 | `src/content/apartments/` | one price per month |
+| APT-BR-004 | `.pages.yml`, `scripts/check-content.js`, `src/app/app.spec.ts` | price tests |
 | APT-BR-007 | `src/app/shared/image-gallery/components/gallery-list/gallery-list.component.ts`, `src/app/shared/image-gallery/components/gallery-list/gallery-list.component.html`, `src/app/app.spec.ts` | last-photo test |
-| APT-LH-001 | `src/app/shared/image-gallery/components/gallery-list/gallery-list.component.ts` | fixed counts |
-| APT-BR-008 | `src/app/pages/apartments/apartment-details/apartments.data.ts`, `src/app/pages/apartments/apartment.component.html` | note field |
-| APT-BR-009 | `src/app/pages/apartments/apartment-details/apartments.data.ts`, `src/app/pages/apartments/apartment.component.html` | facility list |
+| APT-BR-011 | `.pages.yml`, `scripts/shrink-photos.js` | photo fields |
+| APT-BR-012 | `scripts/check-content.js` | content check |
+| APT-BR-008 | `src/content/apartments/`, `src/app/shared/apartments/apartments.ts`, `src/app/pages/apartments/apartment.component.html` | note field |
+| APT-BR-009 | `src/content/apartments/`, `src/app/shared/apartments/apartments.ts`, `src/app/pages/apartments/apartment.component.html` | facility list |
 | APT-BR-010 | `src/app/pages/apartments/apartment-details/nearby-places.data.ts`, `src/app/shared/distance.pipe.ts` | distance formatting |
 | BOOK-BR-001 | `src/app/shared/contact-form/contact-form.component.ts` | only action is sending a message |
 | BOOK-BR-002 | `src/app/shared/contact-form/contact-form.component.ts` | validators |

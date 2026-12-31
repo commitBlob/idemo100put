@@ -160,3 +160,17 @@ Both reported by the owner; neither came from the upgrades.
 - Business rules: no rule affected.
 - Older than this upgrade, unchanged: the hidden About Us page throws (now reported as NG0957); `du-facts` errors
   without charts.
+
+## 2026-12-31: Editing through Pages CMS
+
+- Apartment content moved from TypeScript to `src/content/apartments/*.json`; `.pages.yml` defines the forms.
+- The tests held fixed prices and photo names, so the first price change would have blocked releases. They now read the
+  content files.
+- Verified: lint, 68 unit and 21 end-to-end tests, release-script test; browser walk with the same chart errors as 1.10.0
+  (Google hosts blocked where the work was done). Screens against 1.10.0: identical
+  except the photo dialog on low windows (now fits the window) and home page covers on phones (cropped, no longer squashed).
+- Edit drill on a copy: all prices, texts, facilities and photo orders changed and a 12-megapixel phone photo added to
+  each apartment. It showed that upright photos pushed the gallery dots off the screen; fixed.
+- `.pages.yml` and the content files checked with the Pages CMS 3.12.0 source: no errors, and reading and writing a file
+  gives the same bytes.
+- Not verified: Pages CMS itself on this repository, and whether its GitHub App gets past the protection of `master`.

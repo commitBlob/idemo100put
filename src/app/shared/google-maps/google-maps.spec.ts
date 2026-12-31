@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
+import { findApartment } from '../apartments/apartments';
 import { GoogleMapsComponent } from './google-maps.component';
 
 describe('Map', () => {
@@ -47,5 +48,12 @@ describe('Map', () => {
 
     mapsScriptArrives();
     expect(mapsDrawn).toBe(0);
+  });
+
+  it('shows the address an editor typed', () => {
+    const { markers } = TestBed.createComponent(GoogleMapsComponent).componentInstance;
+    const addresses = markers.map(marker => new DOMParser().parseFromString(marker.description, 'text/html').querySelector('p').textContent);
+    expect(addresses).toEqual(['lavanda', 'love-and-hope', 'old-port', 'old-town']
+      .map(shortName => `Address: ${findApartment(shortName).address}`));
   });
 });

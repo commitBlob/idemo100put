@@ -1,13 +1,13 @@
 <div class="content">
-  @if (apartmentsData) {
+  @if (apartment) {
     <div>
-      <h2 class="apartment_name">{{'apartment.title' | label}} {{apartmentsData.name}}</h2>
-      <p class="location_details"><i class="material-icons location_icon">place</i>{{apartmentsData.address}}</p>
+      <h2 class="apartment_name">{{'apartment.title' | label}} {{apartment.name}}</h2>
+      <p class="location_details"><i class="material-icons location_icon">place</i>{{apartment.address}}</p>
       <app-gallery-list [apartmentShortName]="apartmentName"></app-gallery-list>
-      <div class="apartment_description" [innerHTML]="apartmentsData.description"></div>
-      @if (apartmentsData.note) {
+      <div class="apartment_description" [innerHTML]="apartment[language].description"></div>
+      @if (apartment[language].note) {
         <div class="warning_block">
-          <p class="warning_message">{{'apartment.note' | label}}: {{apartmentsData.note}}</p>
+          <p class="warning_message">{{'apartment.note' | label}}: {{apartment[language].note}}</p>
           <i class="material-icons dismiss_icon" (click)="closeBlock($event)">close</i>
         </div>
       }
@@ -17,13 +17,13 @@
       <hr class="apartment_details_hr"/>
       <div class="facilities_container">
         <h3>{{'apartment.facilities' | label}}</h3>
-        @for (facility of generateArray(apartmentsData.facilities); track facility.key) {
+        @for (facility of apartment.facilities; track $index) {
           <div class="facilities_card">
-            <div class="facilities_icon_container" [ngClass]="{'red_container': facility.key === 'smoke_free'}">
-              <i class="material-icons facilities_icon">{{facility.key}}</i>
+            <div class="facilities_icon_container" [ngClass]="{'red_container': facility.icon === 'smoke_free'}">
+              <i class="material-icons facilities_icon">{{facility.icon}}</i>
             </div>
             <div class="facilities_icon_name">
-              <span>{{facility.value }}</span>
+              <span>{{facility[language]}}</span>
             </div>
           </div>
         }

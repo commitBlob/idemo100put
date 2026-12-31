@@ -1,12 +1,12 @@
 <h3>{{'pricelist.title' | label}}</h3>
-@if (priceList) {
+@if (prices) {
   <div class="pricelist-wrapper">
     <div class="pricelist">
-      @for (monthPr of generateArray(tempPricelist); track monthPr.key) {
+      @for (month of months; track month) {
         <div class="pricelist-element">
           <div class="pricelist-elements-container">
-            <div class="pricelist-circle">{{'month.' + monthPr.key | label}}</div>
-            <div class="pricelist-text">{{monthPr.value}} €</div>
+            <div class="pricelist-circle">{{'month.' + month | label}}</div>
+            <div class="pricelist-text">{{prices[month]}} €</div>
           </div>
         </div>
       }

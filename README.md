@@ -12,6 +12,29 @@ Website for https://www.apartmentsdubrovnik-center.com, built with Angular and h
 
 Notes on the code: `docs/wiki/`. Business rules: `docs/BUSINESS_LOGIC.md`.
 
+## Editing content
+
+Prices, texts, facilities, addresses, gallery and cover photos of the apartments are edited in
+[Pages CMS](https://app.pagescms.org), without touching code. `.pages.yml` defines the forms; the content is in
+`src/content/apartments/` and the photos in `src/assets/images/apartments/`.
+
+- **Saving publishes.** Each save is a commit on `master` (`content(lavanda): ...`), which releases like any other
+  change: about 10 to 15 minutes until it is live. Uploading a photo alone publishes nothing; saving the apartment does.
+- **Undo:** revert the commit on GitHub, or roll back the release (below).
+- **When a check fails,** the live site stays as it was, and nothing else is released until the content is fixed.
+  `npm run check-content` says what is wrong.
+- The build shrinks big photos and removes where they were taken. **The originals, with that information, stay visible in
+  this public repository**, so editors should not upload private photos.
+
+Set up once:
+
+1. Sign in to Pages CMS with GitHub and install its GitHub App for this repository only.
+2. `master` is protected, so let the app past it: repository Settings, then the branch rule for `master`, and add
+   the Pages CMS app to those who may bypass pull requests. Without this, saves by invited editors are refused.
+   It also means that app can publish to the live site.
+3. In Pages CMS, open the project, then Collaborators, and invite editors by e-mail. They need no GitHub account.
+   Make one small test edit before inviting others.
+
 ## Releasing
 
 Merging to `master` publishes the website. GitHub tests, builds and publishes a release with `website.zip`;
@@ -25,6 +48,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 | ------------------------------------------ | ------- |
 | `fix: ...` / `perf: ...`                   | patch   |
 | `chore(deps): ...` / `chore(upgrade): ...` | patch, listed under "Dependency Upgrades" in the notes |
+| `content(...): ...`                        | patch, listed under "Content". Written by Pages CMS |
 | `feat: ...`                                | minor. Angular upgrades are features: `feat(upgrade): ...` |
 | `feat!: ...` / `BREAKING CHANGE:` footer   | major   |
 

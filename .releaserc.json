@@ -4,6 +4,7 @@
     ["@semantic-release/commit-analyzer", {
       "preset": "conventionalcommits",
       "releaseRules": [
+        { "type": "content", "release": "patch" },
         { "type": "chore", "scope": "upgrade", "release": "patch" },
         { "type": "chore", "scope": "deps", "release": "patch" }
       ]
@@ -14,6 +15,7 @@
         "types": [
           { "type": "feat", "section": "Features" },
           { "type": "fix", "section": "Bug Fixes" },
+          { "type": "content", "section": "Content" },
           { "type": "perf", "section": "Performance Improvements" },
           { "type": "revert", "section": "Reverts" },
           { "type": "chore", "scope": "upgrade", "section": "Dependency Upgrades" },

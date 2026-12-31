@@ -22,6 +22,9 @@
       .apartment_image {
         width:100%;
         height: auto;
+        // Any photo can be a cover, so crop it to one shape.
+        aspect-ratio: 205 / 129;
+        object-fit: cover;
       }
 
       .apartment_container {
